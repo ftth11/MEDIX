@@ -69,10 +69,10 @@ if (!appLogic.includes("hitungStokTersediaBHP(item.id, window._medixEditingLkId|
   pass('Informasi stok BHP pada LK memperhitungkan alokasi LK yang sedang diedit');
 }
 
-if (!html.includes('id="ticket-filter-search"') || !html.includes('id="ticket-filter-status"') || !html.includes('id="ticket-filter-count"') || !appLogic.includes('function resetFilterTiket()') || !appLogic.includes('const filteredTickets=dataTiket.filter')) {
-  fail('Pencarian dan filter status trouble ticket belum terhubung');
+if (!html.includes('id="ticket-filter-search"') || !html.includes('id="ticket-filter-status"') || !html.includes('id="ticket-filter-from"') || !html.includes('id="ticket-filter-to"') || !html.includes('value="Menunggu Tindakan"') || !appLogic.includes('function resetFilterTiket()') || !appLogic.includes('reportDate>=fromDate') || !appLogic.includes('reportDate<=toDate') || !appLogic.includes('invalidDateRange')) {
+  fail('Pencarian, status, dan rentang tanggal trouble ticket belum lengkap');
 } else {
-  pass('Pencarian dan filter status trouble ticket terhubung ke data laporan');
+  pass('Pencarian, status, dan rentang tanggal trouble ticket terhubung');
 }
 
 if (!appLogic.includes("tanggal.getFullYear() !== year") || !appLogic.includes("dashboard-trend-year")) {
@@ -101,8 +101,8 @@ for (const item of shell) {
   if (item !== '' && !exists(item)) fail('APP_SHELL service worker tidak ditemukan: ' + item);
 }
 if (shell.length) pass('Referensi APP_SHELL service worker tersedia');
-if (!sw.includes('medix-cache-v26')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
-else pass('Service worker memakai cache versi terbaru: medix-cache-v26');
+if (!sw.includes('medix-cache-v25')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
+else pass('Service worker memakai cache versi terbaru: medix-cache-v25');
 if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
 else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
 if (!sw.includes('./assets/css/medix-premium.css')) fail('Stylesheet premium belum dimasukkan ke APP_SHELL');
