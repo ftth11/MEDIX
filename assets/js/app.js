@@ -3136,25 +3136,27 @@ function renderMaintenanceHistory() {
         // FITUR TAMBAHAN: Fungsi Render Grafik Tren Kerusakan
         function renderGrafikTrenKerusakan() {
             const ctxEl = document.getElementById('chartTrenKerusakan');
-            if (!ctxEl) return;
+            if (!ctxEl || typeof Chart === 'undefined') return;
 
-            const bulanCounts = { "Jan": 0, "Feb": 0, "Mar": 0, "Apr": 0, "Mei": 0, "Jun": 0, "Jul": 0, "Agt": 0, "Sep": 0, "Okt": 0, "Nov": 0, "Des": 0 };
+            const year = new Date().getFullYear();
             const namaBulan = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agt", "Sep", "Okt", "Nov", "Des"];
+            const bulanCounts = Array(12).fill(0);
 
-            if (dataPerbaikan && Array.isArray(dataPerbaikan)) {
-                dataPerbaikan.forEach(item => {
-                    if (item.textTgl) {
-                        let d = new Date(item.textTgl);
-                        if (!isNaN(d.getMonth())) {
-                            let bStr = namaBulan[d.getMonth()];
-                            bulanCounts[bStr] = (bulanCounts[bStr] || 0) + 1;
-                        }
-                    }
-                });
-            }
+            // Grafik hanya menghitung pekerjaan corrective pada tahun berjalan.
+            (Array.isArray(dataPerbaikan) ? dataPerbaikan : []).forEach(item => {
+                const tanggal = typeof tanggalRekapanEM === 'function'
+                    ? tanggalRekapanEM(item)
+                    : (item?.textTgl ? new Date(item.textTgl) : null);
+                if (!tanggal || Number.isNaN(tanggal.getTime()) || tanggal.getFullYear() !== year) return;
+                bulanCounts[tanggal.getMonth()] += 1;
+            });
 
-            const isDark = document.getElementById('main-app-body').classList.contains('dark-mode');
+            const isDark = document.getElementById('main-app-body')?.classList.contains('dark-mode');
             const textColor = isDark ? '#e2e8f0' : '#334155';
+            const yearLabel = document.getElementById('dashboard-trend-year');
+            if (yearLabel) yearLabel.textContent = String(year);
+            const caption = document.getElementById('dashboard-trend-caption');
+            if (caption) caption.textContent = 'Jumlah pekerjaan corrective maintenance per bulan pada tahun ' + year + '.';
 
             if (instanceChartTren) instanceChartTren.destroy();
             instanceChartTren = new Chart(ctxEl, {
@@ -3162,23 +3164,36 @@ function renderMaintenanceHistory() {
                 data: {
                     labels: namaBulan,
                     datasets: [{
-                        label: 'Jumlah Kerusakan / Perbaikan',
-                        data: Object.values(bulanCounts),
-                        borderColor: '#f43f5e',
-                        backgroundColor: 'rgba(244, 63, 94, 0.1)',
-                        borderWidth: 3,
+                        label: 'Pekerjaan corrective',
+                        data: bulanCounts,
+                        borderColor: '#d97757',
+                        backgroundColor: 'rgba(217, 119, 87, 0.12)',
+                        pointBackgroundColor: '#0f8b83',
+                        pointBorderColor: isDark ? '#14263a' : '#ffffff',
+                        pointRadius: 3,
+                        pointHoverRadius: 5,
+                        borderWidth: 2.5,
                         fill: true,
-                        tension: 0.3
+                        tension: 0.32
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    interaction: { intersect: false, mode: 'index' },
                     scales: {
-                        x: { grid: { color: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)' }, ticks: { color: textColor } },
-                        y: { grid: { color: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)' }, ticks: { color: textColor, precision: 0 } }
+                        x: { grid: { display: false }, ticks: { color: textColor } },
+                        y: {
+                            beginAtZero: true,
+                            suggestedMax: Math.max(3, ...bulanCounts),
+                            grid: { color: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,35,60,0.07)' },
+                            ticks: { color: textColor, precision: 0, stepSize: 1 }
+                        }
                     },
-                    plugins: { legend: { display: false } }
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { callbacks: { label: context => context.parsed.y + ' pekerjaan' } }
+                    }
                 }
             });
         }
