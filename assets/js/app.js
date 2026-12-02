@@ -4543,6 +4543,15 @@ function renderMaintenanceHistory() {
             const status = record.statusVerifikasi || (record.noLk ? 'Status Belum Dicatat' : 'Menunggu Verifikasi');
             const statusEl = document.getElementById('medix-lk-pdf-status');
             if (statusEl) statusEl.textContent = status;
+            const integrityEl = document.getElementById('medix-lk-pdf-integrity');
+            if (integrityEl) {
+                const hash = String(record.pdfSha256 || '');
+                const hashLabel = hash ? 'SHA-256 ' + hash.slice(0, 16) + '…' : 'Hash belum tersedia (arsip lama)';
+                const version = Number(record.pdfVersion) || 1;
+                const generated = record.pdfGeneratedAt ? medixFormatWaktuAudit(record.pdfGeneratedAt) : 'Waktu arsip tidak tercatat';
+                integrityEl.textContent = (record.pdfImmutable ? 'PDF final terkunci' : 'PDF arsip') + ' • v' + version + ' • ' + hashLabel + ' • ' + generated;
+                integrityEl.title = hash ? 'SHA-256 lengkap: ' + hash : 'Dokumen lama tidak menyimpan checksum SHA-256.';
+            }
             const verifyBtn = document.getElementById('medix-lk-pdf-verify');
             const addendumDetails = document.querySelector('#medix-lk-pdf-modal .medix-lk-pdf-audit');
             const isAdmin = canonicalRole(currentActiveRole) === 'Admin';
@@ -4567,6 +4576,9 @@ function renderMaintenanceHistory() {
             const note = String(input?.value || '').trim();
             if (!id) { showToast('Identitas LK tidak ditemukan.', 'error'); return; }
             if (note.length < 5) { showToast('Catatan addendum minimal 5 karakter.', 'warning'); return; }
+            const saveBtn = document.getElementById('medix-lk-pdf-addendum-save');
+            if (saveBtn?.dataset.busy === '1') return;
+            if (saveBtn) { saveBtn.dataset.busy = '1'; saveBtn.disabled = true; saveBtn.textContent = 'Menyimpan…'; }
             try {
                 const actor = medixNamaPenggunaAktif();
                 const now = new Date().toISOString();
@@ -4585,6 +4597,8 @@ function renderMaintenanceHistory() {
             } catch (error) {
                 console.error('Addendum PDF LK gagal:', error);
                 showToast('Gagal menyimpan addendum: ' + (error.message || error), 'error');
+            } finally {
+                if (saveBtn) { saveBtn.dataset.busy = '0'; saveBtn.disabled = false; saveBtn.textContent = 'Simpan Addendum'; }
             }
         }
 
