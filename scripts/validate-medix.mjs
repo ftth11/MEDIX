@@ -52,6 +52,11 @@ for (const marker of ["'asset-stat-total': dataAlat.length", "'ticket-stat-total
   if (!appLogic.includes(marker)) fail('Penghitung KPI berbasis data tidak ditemukan: ' + marker);
 }
 if (["'asset-stat-total': dataAlat.length", "'ticket-stat-total': dataTiket.length", "'doc-stat-total': docCountAll"].every((marker) => appLogic.includes(marker))) pass('KPI modul dihitung dari data aplikasi, bukan angka contoh');
+const emInsightMarkup = html.includes('id="em-insight-total"') && html.includes('id="em-insight-bars"');
+const emInsightLogic = appLogic.includes("const emDistribution = [") && appLogic.includes("emInsightBars.innerHTML");
+if (!emInsightMarkup || !emInsightLogic) fail('Visualisasi distribusi rekomendasi PM EM belum terhubung ke data');
+else pass('Visualisasi distribusi rekomendasi PM EM terhubung ke data live');
+
 if (!appLogic.includes("tanggal.getFullYear() !== year") || !appLogic.includes("dashboard-trend-year")) {
   fail('Grafik tren corrective maintenance belum dibatasi ke tahun berjalan');
 } else {
