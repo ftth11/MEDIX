@@ -119,3 +119,66 @@ body.dark-mode .medix-print-note{background:#0c1a29!important;border-color:#3650
  body.medix-label-printing .medix-label-print-page{grid-template-columns:repeat(3,78mm)!important;grid-template-rows:repeat(7,26mm)!important;gap:2mm!important;width:238mm!important;height:194mm!important;margin:8mm auto!important;align-content:start!important;justify-content:center!important}
  body.medix-label-printing .medix-label-card-print{width:78mm!important;height:26mm!important}
 }
+
+
+/* MEDIX navigation accessibility correction — high-contrast sidebar */
+#app-sidebar{
+  background:#ffffff!important;
+  color:#172b3a!important;
+  border-right:1px solid #dbe4ec!important;
+  box-shadow:8px 0 28px rgba(16,40,63,.08)!important;
+}
+#app-sidebar>div:first-child{background:#ffffff!important}
+#app-sidebar .border-b,#app-sidebar .border-t{border-color:#e2e8f0!important}
+#app-sidebar .bg-slate-50,#app-sidebar .bg-white,#app-sidebar .medix-sidebar-footer{
+  background:#f8fafc!important;border-color:#e2e8f0!important;
+}
+#app-sidebar .sidebar-item{
+  color:#263b4d!important;
+  background:transparent!important;
+  border-left:3px solid transparent!important;
+  border-radius:9px!important;
+  min-height:46px!important;
+  font-size:13px!important;
+  font-weight:650!important;
+}
+#app-sidebar .sidebar-item span{color:inherit!important}
+#app-sidebar .sidebar-item i{color:#526b80!important;opacity:1!important}
+#app-sidebar .sidebar-item:hover{
+  color:#10283f!important;background:#edf4f8!important;
+}
+#app-sidebar .sidebar-item:hover i{color:#0f766e!important}
+#app-sidebar .sidebar-item.active{
+  color:#10283f!important;
+  background:#e5f4f2!important;
+  border-left-color:#0f766e!important;
+  font-weight:800!important;
+}
+#app-sidebar .sidebar-item.active span{color:#10283f!important}
+#app-sidebar .sidebar-item.active i{color:#0f766e!important}
+#app-sidebar #sidebar-account-name,#app-sidebar #sidebar-footer-name{color:#172b3a!important;font-weight:750!important}
+#app-sidebar #sidebar-role-badge,#app-sidebar #sidebar-footer-role{color:#0f766e!important;font-weight:800!important}
+#app-sidebar .medix-sidebar-footer p{color:#526579!important}
+#app-sidebar .medix-sidebar-footer button[onclick*="logoutFirebase"]{
+  background:#fff1f2!important;border:1px solid #fecdd3!important;color:#be123c!important;
+}
+body.dark-mode #app-sidebar{
+  background:#10283f!important;color:#f8fafc!important;border-color:#29445b!important;
+}
+body.dark-mode #app-sidebar>div:first-child{background:#10283f!important}
+body.dark-mode #app-sidebar .border-b,body.dark-mode #app-sidebar .border-t{border-color:#365064!important}
+body.dark-mode #app-sidebar .bg-slate-50,
+body.dark-mode #app-sidebar .bg-white,
+body.dark-mode #app-sidebar .medix-sidebar-footer{background:#17354e!important;border-color:#365064!important}
+body.dark-mode #app-sidebar .sidebar-item{color:#e2edf5!important;background:transparent!important}
+body.dark-mode #app-sidebar .sidebar-item span{color:inherit!important}
+body.dark-mode #app-sidebar .sidebar-item i{color:#b6cbd9!important}
+body.dark-mode #app-sidebar .sidebar-item:hover{color:#ffffff!important;background:#1d405a!important}
+body.dark-mode #app-sidebar .sidebar-item.active{color:#ffffff!important;background:#14534f!important;border-left-color:#5eead4!important}
+body.dark-mode #app-sidebar .sidebar-item.active span{color:#ffffff!important}
+body.dark-mode #app-sidebar .sidebar-item.active i{color:#99f6e4!important}
+body.dark-mode #app-sidebar #sidebar-account-name,
+body.dark-mode #app-sidebar #sidebar-footer-name{color:#ffffff!important}
+body.dark-mode #app-sidebar #sidebar-role-badge,
+body.dark-mode #app-sidebar #sidebar-footer-role{color:#99f6e4!important}
+body.dark-mode #app-sidebar .medix-sidebar-footer p{color:#c0d0dc!important}
