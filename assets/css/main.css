@@ -4184,3 +4184,42 @@ body.dark-mode #medix-mobile-bottom-nav {
     background:rgba(15,157,150,.17) !important;
   }
 }
+
+
+/* MEDIX Premium Enterprise — dark-mode utility contrast refinement */
+body.dark-mode .text-slate-950,
+body.dark-mode .text-slate-900,
+body.dark-mode .text-slate-800,
+body.dark-mode .text-slate-700 {
+  color: #e6edf5 !important;
+}
+body.dark-mode .text-slate-600,
+body.dark-mode .text-slate-500 {
+  color: #b8c6d6 !important;
+}
+body.dark-mode .text-slate-400,
+body.dark-mode .text-slate-300 {
+  color: #94a8bd !important;
+}
+body.dark-mode .bg-slate-50,
+body.dark-mode .bg-slate-100 {
+  background-color: #17283c !important;
+  color: #e6edf5 !important;
+}
+body.dark-mode .bg-slate-200 {
+  background-color: #22364d !important;
+  color: #e6edf5 !important;
+}
+body.dark-mode .border-slate-100,
+body.dark-mode .border-slate-200,
+body.dark-mode .border-slate-300 {
+  border-color: #34465d !important;
+}
+body.dark-mode .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+body.dark-mode .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #2b3d53 !important;
+}
+body.dark-mode .placeholder-slate-400::placeholder,
+body.dark-mode .placeholder-slate-500::placeholder {
+  color: #8fa1b6 !important;
+}
