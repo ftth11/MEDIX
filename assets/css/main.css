@@ -4123,3 +4123,64 @@ body.dark-mode #medix-mobile-bottom-nav button[aria-current="page"] { color:#5ee
 @media print {
   #dashboard-welcome { background:#fff !important; color:#111827 !important; box-shadow:none !important; }
 }
+
+
+/* Tablet navigation: fixed dock, matching the mobile app shell. */
+@media (min-width:768px) and (max-width:1023px) {
+  #main-content-area > main { padding-bottom:6.75rem !important; }
+  #medix-mobile-bottom-nav {
+    position:fixed !important;
+    left:50% !important;
+    right:auto !important;
+    bottom:1rem !important;
+    transform:translateX(-50%);
+    width:min(560px,calc(100vw - 3rem)) !important;
+    height:66px !important;
+    display:grid !important;
+    grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+    gap:.35rem !important;
+    padding:.4rem !important;
+    border:1px solid #dce5ed !important;
+    border-radius:19px !important;
+    background:rgba(255,255,255,.97) !important;
+    box-shadow:0 12px 34px rgba(20,38,63,.16) !important;
+    backdrop-filter:blur(18px);
+    z-index:440 !important;
+  }
+  #medix-mobile-bottom-nav button {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    min-width:0 !important;
+    border:0 !important;
+    border-radius:13px !important;
+    background:transparent !important;
+    color:#718096 !important;
+    font-size:10px !important;
+    font-weight:750 !important;
+    gap:4px !important;
+  }
+  #medix-mobile-bottom-nav button i { font-size:17px !important; }
+  #medix-mobile-bottom-nav button.active,
+  #medix-mobile-bottom-nav button[aria-current="page"] {
+    color:#087f7a !important;
+    background:#e8f7f5 !important;
+  }
+  #medix-mobile-bottom-nav button.hidden { display:none !important; }
+}
+@media (min-width:768px) and (max-width:1023px) and (prefers-reduced-motion:no-preference) {
+  #medix-mobile-bottom-nav { transition:box-shadow .18s ease, background .18s ease; }
+}
+body.dark-mode #medix-mobile-bottom-nav {
+  background:rgba(17,30,47,.97) !important;
+  border-color:#26364a !important;
+}
+@media (min-width:768px) and (max-width:1023px) {
+  body.dark-mode #medix-mobile-bottom-nav button { color:#9aabc0 !important; }
+  body.dark-mode #medix-mobile-bottom-nav button.active,
+  body.dark-mode #medix-mobile-bottom-nav button[aria-current="page"] {
+    color:#5eead4 !important;
+    background:rgba(15,157,150,.17) !important;
+  }
+}
