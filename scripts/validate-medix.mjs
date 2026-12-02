@@ -74,6 +74,11 @@ if (!html.includes('id="ticket-filter-search"') || !html.includes('id="ticket-fi
 } else {
   pass('Pencarian, status, dan rentang tanggal trouble ticket terhubung');
 }
+if (!appLogic.includes('const fotoBeforeArg=escapeHtmlEquipment(JSON.stringify(String(t.fotoBefore||\'\')))') || !appLogic.includes('const safe = v => escapeHtmlEquipment(String(v ?? \'-\'))') || !appLogic.includes('const fotoSrc=/^(data:image')) {
+  fail('Keamanan output teks dan foto trouble ticket belum memadai');
+} else {
+  pass('Output teks dan foto trouble ticket menggunakan escaping dan validasi sumber');
+}
 
 if (!appLogic.includes("tanggal.getFullYear() !== year") || !appLogic.includes("dashboard-trend-year")) {
   fail('Grafik tren corrective maintenance belum dibatasi ke tahun berjalan');
@@ -101,8 +106,8 @@ for (const item of shell) {
   if (item !== '' && !exists(item)) fail('APP_SHELL service worker tidak ditemukan: ' + item);
 }
 if (shell.length) pass('Referensi APP_SHELL service worker tersedia');
-if (!sw.includes('medix-cache-v25')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
-else pass('Service worker memakai cache versi terbaru: medix-cache-v25');
+if (!sw.includes('medix-cache-v26')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
+else pass('Service worker memakai cache versi terbaru: medix-cache-v26');
 if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
 else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
 if (!sw.includes('./assets/css/medix-premium.css')) fail('Stylesheet premium belum dimasukkan ke APP_SHELL');
