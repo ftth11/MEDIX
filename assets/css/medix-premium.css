@@ -374,3 +374,35 @@ body.dark-mode #tab-ticket-system .mx-ticket-queue-banner{background:#1a3449;col
 body.dark-mode #tab-ticket-system .mx-ticket-submit{border-color:#294458}
 @media(max-width:900px){#tab-ticket-system .mx-ticket-layout{grid-template-columns:1fr}}
 @media(max-width:560px){#tab-ticket-system .mx-ticket-form-card,#tab-ticket-system .mx-ticket-queue-card{padding:15px}#tab-ticket-system .mx-ticket-submit{align-items:stretch;flex-direction:column}#tab-ticket-system .mx-ticket-submit button{justify-content:center;width:100%}}
+
+
+/* ==========================================================
+   Enterprise module surfaces: maintenance, inventory, records
+   ========================================================== */
+#tab-equipment,#tab-bhp,#tab-kalibrasi,#tab-kelola-akun{gap:20px!important}
+#tab-equipment>.mx-module-hero,#tab-bhp>.mx-module-hero,#tab-kalibrasi>.mx-module-hero,#tab-kelola-akun>.mx-module-hero{margin-bottom:2px}
+#tab-equipment>.mx-module-hero{background:linear-gradient(110deg,#eef4fb,#f2f8fb);border-color:#dce7f1}
+#tab-bhp>.mx-module-hero{background:linear-gradient(110deg,#eff8f3,#f4faf6);border-color:#dceee3}
+#tab-kalibrasi>.mx-module-hero{background:linear-gradient(110deg,#f2f1fb,#f8f7fc);border-color:#e4e0f3}
+#tab-kelola-akun>.mx-module-hero{background:linear-gradient(110deg,#f0f4f8,#f7f9fb);border-color:#e0e7ed}
+#tab-equipment .em-stat-card,#tab-bhp>.grid>div,#tab-kelola-akun .glass-panel{border-radius:16px!important;box-shadow:0 5px 18px rgba(16,40,63,.045)!important}
+#tab-equipment .em-stat-card{min-height:104px;background:#fff!important;border-color:#e2eaf0!important;padding:17px!important}
+#tab-equipment .em-stat-card h3,#tab-bhp [id^="bhp-stat-"]{font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+#tab-equipment .em-stat-card:hover{border-color:#8ed7cb!important;box-shadow:0 12px 24px rgba(16,40,63,.09)!important}
+#tab-bhp>.grid>div{background:#fff!important;border-color:#e2eaf0!important;padding:17px!important}
+#tab-bhp>.grid>div h3{font-size:28px!important;letter-spacing:-.04em}
+#tab-bhp table,#tab-equipment table,#tab-kalibrasi table,#tab-kelola-akun table{border-collapse:separate;border-spacing:0}
+#tab-bhp table thead th,#tab-equipment table thead th,#tab-kalibrasi table thead th,#tab-kelola-akun table thead th{background:#f0f5f7!important;color:#365267!important;font-size:9px!important;letter-spacing:.04em;padding-top:13px!important;padding-bottom:13px!important}
+#tab-bhp table tbody tr:hover,#tab-equipment table tbody tr:hover,#tab-kalibrasi table tbody tr:hover,#tab-kelola-akun table tbody tr:hover{background:#f1faf7!important}
+#tab-kalibrasi .glass-panel,#tab-kalibrasi [class*="rounded-2xl"]{border-radius:15px}
+#tab-kalibrasi .no-print button{border-radius:10px;font-weight:800}
+#tab-kalibrasi [id^="doc-tab-"]{font-size:10px;padding:11px 13px}
+#tab-kelola-akun .glass-panel{padding:21px!important}
+#tab-kelola-akun input,#tab-kelola-akun select{min-height:41px;border-radius:10px!important}
+#tab-kelola-akun label{font-size:10px}
+body.dark-mode #tab-equipment>.mx-module-hero,body.dark-mode #tab-bhp>.mx-module-hero,body.dark-mode #tab-kalibrasi>.mx-module-hero,body.dark-mode #tab-kelola-akun>.mx-module-hero{background:linear-gradient(110deg,#172f42,#173b47);border-color:#2b4b5d}
+body.dark-mode #tab-equipment .em-stat-card,body.dark-mode #tab-bhp>.grid>div,body.dark-mode #tab-kelola-akun .glass-panel{background:#14283a!important;border-color:#294458!important}
+body.dark-mode #tab-equipment .em-stat-card h3,body.dark-mode #tab-bhp>.grid>div h3{color:#edf6fa!important}
+body.dark-mode #tab-bhp table thead th,body.dark-mode #tab-equipment table thead th,body.dark-mode #tab-kalibrasi table thead th,body.dark-mode #tab-kelola-akun table thead th{background:#20394c!important;color:#d7e5ec!important}
+body.dark-mode #tab-bhp table tbody tr:hover,body.dark-mode #tab-equipment table tbody tr:hover,body.dark-mode #tab-kalibrasi table tbody tr:hover,body.dark-mode #tab-kelola-akun table tbody tr:hover{background:#1a3a48!important}
+@media(max-width:700px){#tab-equipment,#tab-bhp,#tab-kalibrasi,#tab-kelola-akun{gap:14px!important}#tab-equipment>.mx-module-hero,#tab-bhp>.mx-module-hero,#tab-kalibrasi>.mx-module-hero,#tab-kelola-akun>.mx-module-hero{padding:19px!important}#tab-kalibrasi .no-print{align-items:stretch;flex-direction:column}#tab-kalibrasi .no-print>div{display:grid;grid-template-columns:1fr 1fr;gap:7px}#tab-kalibrasi .no-print>div button{justify-content:center;font-size:9px;padding:9px 7px}}
