@@ -84,6 +84,11 @@ if (!html.includes('onchange="renderRekapanPMTable()"') || !html.includes('Tangg
 } else {
   pass('Tabel Equipment Management menampilkan tanggal PM sesuai tahun terpilih');
 }
+if (!appLogic.includes("jenis !== 'preventive maintenance'") || !appLogic.includes("const isPreventive = /^(preventive maintenance|preventive|pemeliharaan preventif|pm)$/i.test(jenis)") || !appLogic.includes("if (!isPreventive) return;")) {
+  fail('Rekapan EM masih berpotensi menghitung Corrective Maintenance/Inspection sebagai realisasi PM');
+} else {
+  pass('Rekapan target EM hanya menghitung realisasi Preventive Maintenance; aktivitas lain tetap di histori');
+}
 if (!appLogic.includes('tambahBulanTanggal(acuan, interval * i)') || appLogic.includes('tambahBulanTanggal(acuan, interval * (i + 1))') || !appLogic.includes('Array.from({length:6},(_,offset)=>currentYear+offset)')) {
   fail('Siklus PM tahunan belum dimulai dari Januari atau pilihan tahun rencana belum tersedia');
 } else {
