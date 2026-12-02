@@ -1466,13 +1466,14 @@
     </header>
     <div class="medix-lk-pdf-meta">
       <span>Status: <b id="medix-lk-pdf-status">Menunggu Verifikasi</b></span>
+      <span id="medix-lk-pdf-integrity" class="medix-lk-pdf-integrity">PDF final • Hash belum tersedia</span>
       <button type="button" id="medix-lk-pdf-verify" class="medix-lk-pdf-verify hidden" onclick="verifikasiLembarKerjaAktif()"><i class="fa-solid fa-circle-check mr-1"></i>Verifikasi LK</button>
       <details class="medix-lk-pdf-audit"><summary>Audit & Addendum</summary>
         <div class="medix-lk-pdf-audit-body">
           <ol id="medix-lk-pdf-audit-list"></ol>
           <label for="medix-lk-pdf-addendum" class="font-bold">Catatan Addendum (Admin)</label>
           <textarea id="medix-lk-pdf-addendum" rows="2" maxlength="1000" placeholder="Catatan koreksi tanpa mengubah PDF asli"></textarea>
-          <button type="button" onclick="medixAddendumFromPdfViewer()" class="medix-lk-pdf-verify">Simpan Addendum</button>
+          <button type="button" id="medix-lk-pdf-addendum-save" onclick="medixAddendumFromPdfViewer()" class="medix-lk-pdf-verify">Simpan Addendum</button>
         </div>
       </details>
     </div>
