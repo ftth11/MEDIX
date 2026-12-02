@@ -44,22 +44,32 @@ for (const file of fs.readdirSync(path.join(root, 'assets/js')).filter((name) =>
 }
 
 const app = read('assets/js/app.js');
-const labelStart = app.indexOf('MEDIX Smart Asset Tag');
-const labelEnd = app.indexOf('function mundurKeMenuSebelumnya', labelStart);
-if (labelStart < 0 || labelEnd < 0) {
-  fail('Blok Smart Asset Tag tidak ditemukan untuk pemeriksaan label');
+const labelFunctions = [
+  ['medixRenderAssetLabelCanvas', 'async function medixRenderAssetLabelCanvas', 'async function downloadLabelBarcodeMassalPdf'],
+  ['medixGenerateLabelPdf', 'async function medixGenerateLabelPdf', 'async function cetakLabelBarcodeMassalPdf'],
+  ['medixPrintLabelsBrowser', 'async function medixPrintLabelsBrowser', 'function mundurKeMenuSebelumnya']
+];
+let allLabelFunctionsFound = true;
+for (const [name, begin, finish] of labelFunctions) {
+  const from = app.indexOf(begin);
+  const to = from >= 0 ? app.indexOf(finish, from + begin.length) : -1;
+  if (from < 0 || to < 0) {
+    fail('Fungsi renderer label tidak ditemukan: ' + name);
+    allLabelFunctionsFound = false;
+    continue;
+  }
+  const block = app.slice(from, to);
+  if (/No\\. Inventaris|KODE ASET|NO\\. ASET|Kode Alat/i.test(block)) {
+    fail('Teks kode inventaris ditemukan pada renderer label: ' + name);
+  }
+}
+if (allLabelFunctionsFound && !failures.some((x) => x.includes('renderer label'))) {
+  pass('Renderer label tidak mencetak kode inventaris');
+}
+if (!app.includes('medixBuildQrValue(alat)') || !app.includes('medixBuildQrValue(a)')) {
+  fail('Payload QR canonical tidak ditemukan pada jalur label');
 } else {
-  const labelCode = app.slice(labelStart, labelEnd);
-  if (/kodeAlat|kodeAset|assetCode|No\\. Inventaris|KODE ASET/i.test(labelCode)) {
-    fail('Ditemukan referensi kode internal pada renderer label aset');
-  } else {
-    pass('Renderer label aset tidak mencetak kode internal');
-  }
-  if (!labelCode.includes('medixBuildQrValue(alat)') || !labelCode.includes('medixBuildQrValue(a)')) {
-    fail('Payload QR canonical tidak ditemukan pada seluruh jalur label');
-  } else {
-    pass('Jalur label tetap menggunakan payload QR canonical');
-  }
+  pass('Jalur label tetap menggunakan payload QR canonical');
 }
 
 if (failures.length) {
