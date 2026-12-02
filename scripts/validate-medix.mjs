@@ -62,10 +62,12 @@ for (const item of shell) {
   if (item !== '' && !exists(item)) fail('APP_SHELL service worker tidak ditemukan: ' + item);
 }
 if (shell.length) pass('Referensi APP_SHELL service worker tersedia');
-if (!sw.includes('medix-cache-v14')) fail('Versi cache service worker belum dinaikkan ke medix-cache-v12');
+if (!sw.includes('medix-cache-v14')) fail('Versi cache service worker belum dinaikkan ke medix-cache-v14');
 else pass('Service worker memakai cache versi terbaru');
 if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
 else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
+if (!sw.includes('./assets/css/medix-premium.css')) fail('Stylesheet premium belum dimasukkan ke APP_SHELL');
+else pass('Stylesheet premium masuk ke APP_SHELL PWA');
 
 for (const file of fs.readdirSync(path.join(root, 'assets/js')).filter((name) => name.endsWith('.js'))) {
   const target = path.join('assets/js', file);
