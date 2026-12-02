@@ -419,3 +419,14 @@ body.dark-mode #tab-bhp table tbody tr:hover,body.dark-mode #tab-equipment table
 @media(max-width:900px){.mx-doc-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.mx-doc-overview{gap:9px}.mx-doc-metric{padding:13px 11px;gap:9px;border-radius:14px}.mx-doc-metric-icon{flex-basis:34px;width:34px;height:34px;font-size:14px}.mx-doc-metric strong{font-size:21px}.mx-doc-metric small{font-size:9px}}
 .dark .mx-doc-metric,.dark-mode .mx-doc-metric,[data-theme="dark"] .mx-doc-metric{background:#14243a;border-color:#29415e}.dark .mx-doc-metric strong,.dark-mode .mx-doc-metric strong,[data-theme="dark"] .mx-doc-metric strong{color:#f1f6fc}
+
+
+/* MEDIX Enterprise — service desk live queue overview */
+.mx-ticket-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0 0 4px}
+.mx-ticket-overview>article{display:flex;align-items:center;gap:12px;padding:16px 17px;border:1px solid var(--mx-border,#e2e8f0);border-radius:17px;background:var(--mx-surface,#fff);box-shadow:0 5px 18px rgba(15,35,60,.045);min-width:0}
+.mx-ticket-metric-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:13px;background:#eaf2ff;color:#2864bf;font-size:16px}
+.mx-ticket-metric-icon.is-open{background:#fff4df;color:#b66a0a}.mx-ticket-metric-icon.is-progress{background:#f0ebff;color:#7254c7}.mx-ticket-metric-icon.is-done{background:#e8f7ed;color:#21834b}
+.mx-ticket-overview small{display:block;color:var(--mx-muted,#64748b);font-size:10px;font-weight:750;line-height:1.35}.mx-ticket-overview strong{display:block;margin-top:3px;color:var(--mx-text,#172b45);font-size:25px;font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.mx-ticket-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.mx-ticket-overview{gap:8px}.mx-ticket-overview>article{padding:12px 10px;gap:8px;border-radius:14px}.mx-ticket-metric-icon{flex-basis:33px;width:33px;height:33px;font-size:13px}.mx-ticket-overview strong{font-size:21px}.mx-ticket-overview small{font-size:9px}}
+.dark .mx-ticket-overview>article,.dark-mode .mx-ticket-overview>article,[data-theme="dark"] .mx-ticket-overview>article{background:#14243a;border-color:#29415e}.dark .mx-ticket-overview strong,.dark-mode .mx-ticket-overview strong,[data-theme="dark"] .mx-ticket-overview strong{color:#f1f6fc}
