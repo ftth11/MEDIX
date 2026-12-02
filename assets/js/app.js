@@ -769,7 +769,7 @@ const firebaseConfig = {
             if (!interval) return [];
 
             return Array.from({ length: Math.floor(12 / interval) }, (_, i) => {
-                const tanggal = tambahBulanTanggal(acuan, interval * (i + 1));
+                const tanggal = tambahBulanTanggal(acuan, interval * i);
                 return {
                     tanggal: formatTanggalISO(tanggal),
                     hari: tanggal.getDate(),
@@ -1066,7 +1066,8 @@ function updateBadgeEquipmentSync(text, mode = 'ready') {
             const sel=document.getElementById('filter-rekapan-pm-tahun');
             if(!sel)return;
             const old=sel.value;
-            const years=new Set([new Date().getFullYear()]);
+            const currentYear=new Date().getFullYear();
+            const years=new Set(Array.from({length:6},(_,offset)=>currentYear+offset));
             (Array.isArray(dataEquipment)?dataEquipment:[]).forEach((item,index)=>{
                 const dates=getJadwalPMUntukAsset(item,index)||[];
                 dates.forEach(j=>{
