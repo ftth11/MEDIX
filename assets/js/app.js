@@ -5856,9 +5856,13 @@ function renderMaintenanceHistory() {
             const box=document.getElementById('dlk-bhp-stock-info'), sel=document.getElementById('dlk-bhp-item'); if(!box||!sel)return;
             const item=dataBHPItems.find(x=>String(x.id)===String(sel.value));
             if(!item){box.innerHTML='<span class="text-slate-400"><i class="fa-solid fa-circle-info mr-1"></i>Pilih item untuk melihat stok tersedia.</span>';return;}
-            const st=getStokBHP(item.id); const status=statusStokBHP(item);
+            const st=getStokBHP(item.id);
+            const available=hitungStokTersediaBHP(item.id, window._medixEditingLkId||'');
+            const alreadyUsed=bhpUsageLK.find(x=>String(x.itemId)===String(item.id));
+            const usedQty=alreadyUsed?angkaBHP(alreadyUsed.qty):0;
+            const status=available<=0?'habis':(angkaBHP(item.stokMinimum)>0 && available<=angkaBHP(item.stokMinimum)?'menipis':'aman');
             const cls=status==='habis'?'text-rose-600':status==='menipis'?'text-amber-600':'text-emerald-700';
-            box.innerHTML=`<span class="${cls}"><i class="fa-solid fa-box mr-1"></i>Stok tersedia: <b>${st.stok} ${escBHP(item.satuan||'')}</b> · Minimum ${angkaBHP(item.stokMinimum)}</span>`;
+            box.innerHTML=`<span class="${cls}"><i class="fa-solid fa-box mr-1"></i>Stok yang dapat dialokasikan: <b>${available} ${escBHP(item.satuan||'')}</b></span><span class="block text-slate-500 mt-0.5">Sudah dicatat pada LK ini: ${usedQty} ${escBHP(item.satuan||'')} · Stok fisik saat ini: ${st.stok} · Minimum: ${angkaBHP(item.stokMinimum)}</span>`;
         }
         function renderBHPUsageLKPrint(){
             const body=document.getElementById('dlk-bhp-print-body');
