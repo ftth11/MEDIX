@@ -5763,17 +5763,23 @@ function renderMaintenanceHistory() {
             const body=document.getElementById('table-bhp-rekap-lk-body');
             if(!body)return;
             const q=(document.getElementById('bhp-rekap-lk-search')?.value||'').toLowerCase().trim();
+            const selectedYear=Number(document.getElementById('bhp-rekap-tahun')?.value)||new Date().getFullYear();
+            const selectedMonth=Number(document.getElementById('bhp-rekap-bulan')?.value);
             const rows=dataBHPTransactions.filter(t=>String(t.sumber||'').toUpperCase()==='LK').map(t=>{
                 const item=dataBHPItems.find(i=>String(i.id)===String(t.itemId))||{};
                 return {t,item};
             }).filter(({t,item})=>{
+                const dateText=String(t.tanggal||t.tanggalLk||'');
+                const dateMatch=dateText.match(/^(20\d{2})-(\d{1,2})-(\d{1,2})/);
+                if(!dateMatch || Number(dateMatch[1])!==selectedYear || Number(dateMatch[2])-1!==selectedMonth) return false;
                 const hay=[t.noLk,t.alatId,t.keterangan,t.createdByNama,item.namaItem,item.namaAlkes,item.jenisItem].join(' ').toLowerCase();
                 return !q||hay.includes(q);
-            }).sort((a,b)=>String(b.t.tanggal||'').localeCompare(String(a.t.tanggal||'')));
+            }).sort((a,b)=>String(b.t.tanggal||b.t.tanggalLk||'').localeCompare(String(a.t.tanggal||a.t.tanggalLk||'')));
             const count=document.getElementById('bhp-rekap-lk-count');
-            if(count)count.textContent=`${rows.length} transaksi`;
+            if(count)count.textContent=\`\${rows.length} transaksi • periode terpilih\`;
             if(!rows.length){
-                body.innerHTML='<tr><td colspan="7" class="p-8 text-center text-slate-400 italic">Belum ada pemakaian BHP yang berasal dari LK.</td></tr>';
+                const bulanLabel=document.getElementById('bhp-rekap-bulan')?.selectedOptions?.[0]?.textContent||'bulan terpilih';
+                body.innerHTML=\`<tr><td colspan="7" class="p-8 text-center text-slate-400 italic">Tidak ada pemakaian BHP dari LK pada \${bulanLabel} \${selectedYear}.</td></tr>\`;
                 return;
             }
             body.innerHTML=rows.slice(0,200).map(({t,item})=>{
