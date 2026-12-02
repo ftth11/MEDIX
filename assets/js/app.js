@@ -3738,8 +3738,8 @@ function renderMaintenanceHistory() {
             const fotoRaw=String(ticket.fotoBefore||'');
             const fotoSrc=/^(data:image\/(?:png|jpe?g|webp|gif);base64,|https:\/\/)/i.test(fotoRaw)?escapeHtmlEquipment(fotoRaw):'';
             const foto = fotoSrc
-                ? \`<img src="\${fotoSrc}" alt="Foto kondisi kerusakan" class="w-full max-h-56 object-contain rounded-xl border border-slate-200 bg-slate-50">\`
-                : \`<div class="h-28 rounded-xl border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center text-xs text-slate-400"><i class="fa-regular fa-image mr-2"></i>Tidak ada foto atau format foto tidak didukung</div>\`;
+                ? `<img src="${fotoSrc}" alt="Foto kondisi kerusakan" class="w-full max-h-56 object-contain rounded-xl border border-slate-200 bg-slate-50">`
+                : `<div class="h-28 rounded-xl border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center text-xs text-slate-400"><i class="fa-regular fa-image mr-2"></i>Tidak ada foto atau format foto tidak didukung</div>`;
             const safe = v => escapeHtmlEquipment(String(v ?? '-'));
             const statusClass = status === 'Selesai' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : status === 'Sedang Dikerjakan' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : 'bg-amber-50 text-amber-700 border-amber-200';
 
