@@ -428,46 +428,48 @@
                     </section>
                 </div>
 
-                <div id="tab-ticket-system" class="tab-content hidden space-y-6">
-                    <div class="grid grid-cols-1 gap-6 no-print">
-                        <div id="box-form-buat-ticket" class="glass-panel p-5 rounded-2xl shadow-sm border border-slate-200 space-y-3">
-                            <h3 class="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2 flex items-center"><i class="fa-solid fa-headset mr-2 text-amber-500"></i>Buat E-Ticket Laporan Kerusakan Baru</h3>
-                            <div class="ticket-report-intro"><div class="ticket-report-icon"><i class="fa-solid fa-triangle-exclamation"></i></div><div><p class="font-bold text-slate-800 text-xs">Laporkan kerusakan alat dengan cepat</p><p class="text-[10px] text-slate-500 mt-0.5">Pilih alat, jelaskan masalah, dan tambahkan foto bila diperlukan.</p></div></div>
-                            <form onsubmit="kirimTiketKeluhanKerusakan(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                                <div>
-                                    <label class="block mb-1 text-slate-600 font-bold">Pilih Alat Medis yang Bermasalah : *</label>
+                <div id="tab-ticket-system" class="tab-content medix-ticket-page hidden space-y-6">
+                    <section class="mx-module-hero mx-ticket-hero">
+                        <div><span class="mx-section-kicker">SERVICE DESK / INCIDENT MANAGEMENT</span><h2>Service Desk & E-Ticket</h2><p>Catat gangguan peralatan medis, lampirkan bukti kondisi, dan pantau tindak lanjut laporan.</p></div>
+                        <div class="mx-module-hero-icon"><i class="fa-solid fa-headset"></i></div>
+                    </section>
+                    <div class="mx-ticket-layout">
+                        <section id="box-form-buat-ticket" class="mx-ticket-form-card">
+                            <div class="mx-ticket-card-heading"><span class="mx-ticket-heading-icon"><i class="fa-solid fa-circle-plus"></i></span><div><h3>Buat laporan kerusakan</h3><p>Lengkapi informasi berikut agar teknisi dapat melakukan tindak lanjut.</p></div></div>
+                            <div class="ticket-report-intro"><div class="ticket-report-icon"><i class="fa-solid fa-triangle-exclamation"></i></div><div><p class="font-bold text-slate-800 text-xs">Laporkan kerusakan alat dengan cepat</p><p class="text-[10px] text-slate-500 mt-0.5">Pilih aset yang mengalami gangguan, jelaskan gejalanya, dan sertakan foto bila diperlukan.</p></div></div>
+                            <form onsubmit="kirimTiketKeluhanKerusakan(event)" class="mx-ticket-form">
+                                <div class="mx-ticket-field mx-ticket-field-full">
+                                    <label for="input-search-alat-ticket">Peralatan medis yang bermasalah <span>*</span></label>
                                     <input type="hidden" id="ticket-form-alat" value="">
                                     <div class="relative">
-                                        <input type="text" id="input-search-alat-ticket" onfocus="showDropdownEtiketAlat()" oninput="handleSearchEtiketAlat(this.value)" placeholder="🔍 Ketik Nama / S/N..." class="w-full bg-white text-slate-900 border border-slate-300 p-2.5 rounded-xl outline-none text-xs font-semibold">
-                                        <div id="dropdown-pilih-alat-etiket" style="display: none;" class="absolute left-0 top-full mt-1 w-full z-[100] max-h-40 overflow-y-auto text-xs font-semibold border rounded-xl bg-white text-slate-800 shadow-xl border-slate-200 no-scrollbar">
-                                        </div>
+                                        <input type="text" id="input-search-alat-ticket" onfocus="showDropdownEtiketAlat()" oninput="handleSearchEtiketAlat(this.value)" placeholder="Cari nama alat atau nomor seri..." class="w-full">
+                                        <div id="dropdown-pilih-alat-etiket" style="display:none" class="absolute left-0 top-full mt-1 w-full z-[100] max-h-48 overflow-y-auto text-xs font-semibold border rounded-xl bg-white text-slate-800 shadow-xl border-slate-200 no-scrollbar"></div>
                                     </div>
+                                    <small>Pilih aset dari daftar yang tersedia.</small>
                                 </div>
-                                <div class="space-y-3">
-                                    <div>
-                                        <label class="block mb-1 text-slate-600 font-bold">Uraian Masalah / Gejala Kerusakan : *</label>
-                                        <input type="text" id="ticket-form-keluhan" required class="w-full bg-white text-slate-900 border border-slate-300 p-2.5 rounded-xl outline-none" placeholder="Contoh: Layar mati total...">
-                                    </div>
-                                    <div>
-                                        <label class="block mb-1 text-slate-600 font-bold"><i class="fa-solid fa-camera mr-1 text-cyan-600"></i> Foto Kondisi Kerusakan :</label>
-                                        <div id="ticket-input-container">
-                                            <input type="file" id="ticket-form-foto" accept="image/*" capture="environment" onchange="previewFotoTiketDipilih(this)" class="w-full bg-white text-slate-900 border border-slate-300 p-1.5 rounded-xl text-[10px]">
-                                        </div>
-                                        <div id="ticket-preview-foto-box" class="mt-2 h-16 w-24 border rounded overflow-hidden hidden bg-slate-50 flex items-center justify-center relative"></div>
-                                    </div>
+                                <div class="mx-ticket-field mx-ticket-field-full">
+                                    <label for="ticket-form-keluhan">Uraian masalah / gejala kerusakan <span>*</span></label>
+                                    <input type="text" id="ticket-form-keluhan" required placeholder="Contoh: monitor tidak menyala, muncul alarm, hasil pembacaan tidak stabil...">
                                 </div>
-                                <div class="md:col-span-2 flex justify-end"><button type="submit" class="bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold px-6 py-2 rounded-xl hover:from-amber-600 shadow transition flex items-center space-x-2"><i class="fa-solid fa-paper-plane"></i> <span>Kirim Tiket Keluhan</span></button></div>
+                                <div class="mx-ticket-field mx-ticket-field-full">
+                                    <label><i class="fa-solid fa-camera"></i> Foto kondisi kerusakan <small>(opsional)</small></label>
+                                    <div id="ticket-input-container"><input type="file" id="ticket-form-foto" accept="image/*" capture="environment" onchange="previewFotoTiketDipilih(this)" class="w-full"></div>
+                                    <div id="ticket-preview-foto-box" class="mt-2 h-20 w-28 border rounded-xl overflow-hidden hidden bg-slate-50 flex items-center justify-center relative"></div>
+                                    <small>Foto membantu teknisi memahami kondisi alat sebelum pemeriksaan.</small>
+                                </div>
+                                <div class="mx-ticket-submit"><span><i class="fa-solid fa-lock"></i> Data laporan tersimpan pada sistem MEDIX.</span><button type="submit"><i class="fa-solid fa-paper-plane"></i> Kirim laporan</button></div>
                             </form>
-                        </div>
-                        <div class="glass-panel p-5 rounded-2xl shadow-sm border border-slate-200 space-y-3">
-                            <h3 class="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2 flex items-center"><i class="fa-solid fa-list-check mr-2 text-cyan-600"></i>Daftar Trouble Ticket Masuk</h3>
+                        </section>
+                        <section class="mx-ticket-queue-card">
+                            <div class="mx-ticket-card-heading"><span class="mx-ticket-heading-icon mx-ticket-heading-amber"><i class="fa-solid fa-list-check"></i></span><div><h3>Daftar trouble ticket</h3><p>Daftar laporan gangguan yang tercatat di sistem.</p></div></div>
+                            <div class="mx-ticket-queue-banner"><i class="fa-solid fa-clock-rotate-left"></i><span>Riwayat dan status tindak lanjut laporan ditampilkan pada tabel berikut.</span></div>
                             <div class="overflow-x-auto w-full no-scrollbar">
                                 <table class="w-full text-left text-xs min-w-[600px]">
-                                    <thead id="ticket-table-header" class="bg-slate-100 text-slate-700 font-bold"></thead>
+                                    <thead id="ticket-table-header" class="font-bold"></thead>
                                     <tbody id="table-ticket-body" class="divide-y divide-slate-100 text-slate-700"></tbody>
                                 </table>
                             </div>
-                        </div>
+                        </section>
                     </div>
                 </div>
 
