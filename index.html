@@ -345,97 +345,63 @@
                     <ul id="list-warning-kalibrasi" class="list-disc pl-5 space-y-1 max-h-24 overflow-y-auto text-slate-700 no-scrollbar"></ul>
                 </div>
 
-                <div id="tab-dashboard" class="tab-content space-y-4 no-print">
-                    <!-- Welcome panel MEDIX: identitas aplikasi, pengguna, dan waktu lokal WIB. -->
-                    <section id="dashboard-welcome" class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 text-slate-900 shadow-sm">
-                        <div class="absolute -right-10 -top-12 h-44 w-44 rounded-full bg-cyan-400/10 blur-2xl pointer-events-none"></div>
-                        <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div id="tab-dashboard" class="tab-content medix-dashboard space-y-6 no-print">
+                    <section id="dashboard-welcome" class="mx-dashboard-hero relative overflow-hidden">
+                        <div class="mx-hero-orb mx-hero-orb-one"></div><div class="mx-hero-orb mx-hero-orb-two"></div>
+                        <div class="mx-hero-content">
                             <div class="min-w-0">
-                                <div class="flex items-center gap-2 text-cyan-200 text-[10px] font-bold uppercase tracking-[0.18em]"><i class="fa-solid fa-heart-pulse"></i><span>MEDIX · Medical Equipment Information & Management</span></div>
-                                <h2 class="mt-2 text-xl sm:text-2xl font-black tracking-tight">Selamat datang, <span id="dashboard-welcome-name">Pengguna</span> <span aria-hidden="true">👋</span></h2>
-                                <p class="mt-1 text-xs sm:text-sm text-slate-300">Sistem Manajemen Peralatan Medis · UPTD RSUD Kelas D Pondokgede</p>
-                                <p class="mt-3 text-[10px] sm:text-xs text-teal-700/90">Pantau aset, tindak lanjut pekerjaan, dan kelengkapan dokumentasi peralatan medis dalam satu tempat.</p>
+                                <div class="mx-eyebrow"><span class="mx-live-dot"></span> MEDIX / MEDICAL EQUIPMENT INTELLIGENCE</div>
+                                <h2>Selamat datang, <span id="dashboard-welcome-name">Pengguna</span></h2>
+                                <p>Satu pusat kendali untuk aset, pemeliharaan, dan layanan peralatan medis.</p>
+                                <div class="mx-hero-meta"><span><i class="fa-solid fa-hospital"></i> UPTD RSUD Kelas D Pondokgede</span><span id="dashboard-welcome-role">Akun</span></div>
+                                <div class="mx-hero-actions">
+                                    <button type="button" onclick="switchTab('data-alat')"><i class="fa-solid fa-boxes-stacked"></i> Lihat seluruh aset</button>
+                                    <button type="button" class="mx-hero-secondary" onclick="switchTab('ticket-system')"><i class="fa-solid fa-headset"></i> Buka service desk</button>
+                                </div>
                             </div>
-                            <div class="relative flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-sm shrink-0">
-                                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-cyan-200"><i class="fa-regular fa-calendar-days text-lg"></i></div>
-                                <div><div id="dashboard-live-date" class="text-xs font-bold">Memuat tanggal...</div><div class="mt-0.5 flex items-center gap-1.5 text-teal-700"><i class="fa-regular fa-clock"></i><span id="dashboard-live-time" class="text-lg font-black tabular-nums">--:--:-- WIB</span></div><div id="dashboard-welcome-role" class="text-[9px] text-slate-600">Akun</div></div>
+                            <div class="mx-clock-card">
+                                <div class="mx-clock-icon"><i class="fa-regular fa-calendar-days"></i></div>
+                                <div><span class="mx-clock-label">WAKTU OPERASIONAL</span><strong id="dashboard-live-time">--:--:-- WIB</strong><span id="dashboard-live-date">Memuat tanggal...</span></div>
                             </div>
+                        </div>
+                        <div class="mx-hero-bottom"><span><i class="fa-solid fa-shield-heart"></i> Medical Equipment Management System</span><span>Operational overview</span></div>
+                    </section>
+
+                    <section class="mx-section-block">
+                        <div class="mx-section-heading"><div><span class="mx-section-kicker">RINGKASAN OPERASIONAL</span><h3>Ikhtisar aset medis</h3><p>Pilih indikator untuk membuka data terkait.</p></div><span class="mx-updated-label"><i class="fa-solid fa-circle-check"></i> Terhubung ke data aplikasi</span></div>
+                        <div id="dashboard-stat-grid" class="mx-kpi-grid">
+                            <button type="button" onclick="clickDashboardStat('all')" class="mx-kpi-card mx-kpi-navy"><span class="mx-kpi-icon"><i class="fa-solid fa-cubes-stacked"></i></span><span class="mx-kpi-label">Total Aset Medis</span><strong id="stat-total">0</strong><span class="mx-kpi-foot">Seluruh inventaris terdaftar <i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+                            <button type="button" onclick="clickDashboardStat('ready')" class="mx-kpi-card mx-kpi-green"><span class="mx-kpi-icon"><i class="fa-solid fa-circle-check"></i></span><span class="mx-kpi-label">Siap Digunakan</span><strong id="stat-ready">0</strong><span class="mx-kpi-foot">Aset dalam kondisi operasional <i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+                            <button type="button" onclick="clickDashboardStat('broken')" class="mx-kpi-card mx-kpi-red"><span class="mx-kpi-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><span class="mx-kpi-label">Trouble / Rusak</span><strong id="stat-broken">0</strong><span class="mx-kpi-foot">Memerlukan tindak lanjut <i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+                            <button type="button" onclick="clickDashboardStat('docs')" class="mx-kpi-card mx-kpi-blue"><span class="mx-kpi-icon"><i class="fa-solid fa-file-circle-check"></i></span><span class="mx-kpi-label">Total Dokumen</span><strong id="stat-logs">0</strong><span class="mx-kpi-foot">Dokumen dan riwayat tersimpan <i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+                            <button id="dashboard-equipment-stat" type="button" onclick="switchTab('equipment')" class="mx-kpi-card mx-kpi-teal hidden"><span class="mx-kpi-icon"><i class="fa-solid fa-stethoscope"></i></span><span class="mx-kpi-label">Equipment Management</span><strong id="dash-equipment-total">0</strong><span class="mx-kpi-foot">Populasi dalam monitoring EM <i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+                            <button id="dashboard-bhp-stat" type="button" onclick="switchTab('bhp')" class="mx-kpi-card mx-kpi-gold hidden"><span class="mx-kpi-icon"><i class="fa-solid fa-boxes-stacked"></i></span><span class="mx-kpi-label">BHP & Aksesoris</span><strong id="dash-bhp-total">0</strong><span id="dash-bhp-warning" class="mx-kpi-foot">0 perlu perhatian</span></button>
                         </div>
                     </section>
-                    <!-- 4 Kartu Statistik Atas -->
-                    <div id="dashboard-stat-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                        <div onclick="clickDashboardStat('all')" class="glass-panel p-3 sm:p-4 rounded-2xl shadow-sm flex items-center justify-between cursor-pointer hover:scale-[1.01] transition">
-                            <div><p class="text-[9px] sm:text-[10px] text-slate-500 font-bold tracking-wider uppercase">Total Aset Medis</p><h3 id="stat-total" class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">0</h3></div>
-                            <div class="p-2.5 sm:p-3 bg-blue-50 text-blue-600 rounded-xl border border-blue-100"><i class="fa-solid fa-box-archive text-base sm:text-lg"></i></div>
-                        </div>
-                        <div onclick="clickDashboardStat('ready')" class="glass-panel p-3 sm:p-4 rounded-2xl shadow-sm flex items-center justify-between cursor-pointer hover:scale-[1.01] transition">
-                            <div><p class="text-[9px] sm:text-[10px] text-slate-500 font-bold tracking-wider uppercase">Siap Pakai</p><h3 id="stat-ready" class="text-2xl sm:text-3xl font-black text-emerald-600 mt-1">0</h3></div>
-                            <div class="p-2.5 sm:p-3 bg-emerald-50 text-emerald-600 rounded-xl border border-emerald-100"><i class="fa-solid fa-circle-check text-base sm:text-lg"></i></div>
-                        </div>
-                        <div onclick="clickDashboardStat('broken')" class="glass-panel p-3 sm:p-4 rounded-2xl shadow-sm flex items-center justify-between cursor-pointer hover:scale-[1.01] transition">
-                            <div><p class="text-[9px] sm:text-[10px] text-slate-500 font-bold tracking-wider uppercase">Trouble / Rusak</p><h3 id="stat-broken" class="text-2xl sm:text-3xl font-black text-rose-600 mt-1">0</h3></div>
-                            <div class="p-2.5 sm:p-3 bg-rose-50 text-rose-600 rounded-xl border border-rose-100"><i class="fa-solid fa-triangle-exclamation text-base sm:text-lg"></i></div>
-                        </div>
-                        <div onclick="clickDashboardStat('docs')" class="glass-panel p-3 sm:p-4 rounded-2xl shadow-sm flex items-center justify-between cursor-pointer hover:scale-[1.01] transition">
-                            <div><p class="text-[9px] sm:text-[10px] text-slate-500 font-bold tracking-wider uppercase">Total Dokumen</p><h3 id="stat-logs" class="text-2xl sm:text-3xl font-black text-indigo-600 mt-1">0</h3></div>
-                            <div class="p-2.5 sm:p-3 bg-indigo-50 text-indigo-600 rounded-xl border border-indigo-100"><i class="fa-solid fa-file-waveform text-base sm:text-lg"></i></div>
-                        </div>
-                        <button id="dashboard-equipment-stat" type="button" onclick="switchTab('equipment')" aria-label="Buka Equipment Management" class="glass-panel p-3 sm:p-4 rounded-2xl shadow-sm flex items-center justify-between text-left cursor-pointer hover:scale-[1.01] transition hidden">
-                            <div class="min-w-0">
-                                <p class="text-[9px] sm:text-[10px] text-slate-500 font-bold tracking-wider uppercase leading-tight">Equipment Management</p>
-                                <h3 id="dash-equipment-total" class="text-2xl sm:text-3xl font-black text-teal-700 mt-1 leading-none">0</h3>
-                                <p class="text-[8px] sm:text-[9px] text-slate-400 font-semibold mt-1">Total populasi EM</p>
-                            </div>
-                            <div class="p-2.5 sm:p-3 bg-teal-50 text-teal-600 rounded-xl border border-teal-100 shrink-0">
-                                <i class="fa-solid fa-hospital text-base sm:text-lg"></i>
-                            </div>
-                        </button>
-                        <button id="dashboard-bhp-stat" type="button" onclick="switchTab('bhp')" aria-label="Buka Monitoring BHP dan Aksesoris" class="glass-panel p-3 sm:p-4 rounded-2xl shadow-sm flex items-center justify-between text-left cursor-pointer hover:scale-[1.01] transition hidden">
-                            <div class="min-w-0">
-                                <p class="text-[9px] sm:text-[10px] text-slate-500 font-bold tracking-wider uppercase leading-tight">BHP & Aksesoris</p>
-                                <h3 id="dash-bhp-total" class="text-2xl sm:text-3xl font-black text-emerald-700 mt-1 leading-none">0</h3>
-                                <p id="dash-bhp-warning" class="text-[8px] sm:text-[9px] text-slate-400 font-semibold mt-1">0 perlu perhatian</p>
-                            </div>
-                            <div class="p-2.5 sm:p-3 bg-emerald-50 text-emerald-600 rounded-xl border border-emerald-100 shrink-0">
-                                <i class="fa-solid fa-boxes-stacked text-base sm:text-lg"></i>
-                            </div>
-                        </button>
-                    </div>
-                
-                    <!-- Bagian Grafik Bawah -->
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                        <div class="glass-panel p-4 rounded-2xl shadow-sm flex flex-col justify-between lg:col-span-1 h-[380px]">
-                            <h4 class="text-[11px] font-bold text-slate-800 uppercase tracking-wider mb-2 border-b border-slate-100 pb-2 flex items-center">
-                                <i class="fa-solid fa-chart-pie mr-2 text-emerald-600"></i> Persentase Kelaikan Aset
-                            </h4>
-                            <div class="w-full flex-1 flex items-center justify-center relative my-auto">
-                                <canvas id="chartKondisiAlat" style="max-height: 210px; max-width: 210px;"></canvas>
-                            </div>
-                            <div class="text-[10px] text-slate-500 text-center border-t border-slate-100 pt-2 font-medium">
-                                Perbandingan status operasional alat medis keseluruhan.
-                            </div>
-                        </div>
 
-                        <div class="glass-panel p-4 rounded-2xl shadow-sm flex flex-col justify-between lg:col-span-2 h-[380px]">
-                            <h4 class="text-[11px] font-bold text-slate-800 uppercase tracking-wider mb-2 border-b border-slate-100 pb-2 flex items-center justify-between">
-                                <span><i class="fa-solid fa-hospital mr-2 text-blue-600"></i> Sebaran Seluruh Ruangan / Unit</span>
-                                <span class="text-[9px] text-cyan-600 font-mono">Real-time Data</span>
-                            </h4>
-                            <div class="w-full flex-1 relative overflow-y-auto no-scrollbar py-1">
-                                <canvas id="chartSebaranRuangan"></canvas>
-                            </div>
+                    <section class="mx-quick-actions">
+                        <div><span class="mx-section-kicker">AKSES CEPAT</span><h3>Mulai pekerjaan</h3></div>
+                        <div class="mx-quick-grid">
+                            <button type="button" onclick="switchTab('data-alat')"><span class="mx-quick-icon"><i class="fa-solid fa-microscope"></i></span><span><b>Master Aset</b><small>Data dan identitas alat</small></span><i class="fa-solid fa-chevron-right"></i></button>
+                            <button type="button" onclick="switchTab('ticket-system')"><span class="mx-quick-icon mx-quick-amber"><i class="fa-solid fa-screwdriver-wrench"></i></span><span><b>Service Desk</b><small>Tiket gangguan alat</small></span><i class="fa-solid fa-chevron-right"></i></button>
+                            <button type="button" onclick="switchTab('kalibrasi')"><span class="mx-quick-icon mx-quick-blue"><i class="fa-solid fa-file-contract"></i></span><span><b>Dokumen</b><small>Kalibrasi dan riwayat</small></span><i class="fa-solid fa-chevron-right"></i></button>
+                            <button type="button" onclick="switchTab('equipment')"><span class="mx-quick-icon mx-quick-violet"><i class="fa-solid fa-calendar-check"></i></span><span><b>Maintenance</b><small>Monitoring EM / PM</small></span><i class="fa-solid fa-chevron-right"></i></button>
                         </div>
-                    </div>
+                    </section>
 
-                    <!-- FITUR TAMBAHAN: Grafik Tren Kerusakan & Perbaikan -->
-                    <div class="glass-panel p-4 rounded-2xl shadow-sm flex flex-col justify-between lg:col-span-3 h-[320px] mt-4">
-                        <h4 class="text-[11px] font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-2 border-b border-slate-100 dark:border-slate-800 pb-2 flex items-center">
-                            <i class="fa-solid fa-chart-line mr-2 text-rose-500"></i> Tren Frekuensi Kerusakan & Perbaikan
-                        </h4>
-                        <div class="w-full flex-1 relative overflow-hidden">
-                            <canvas id="chartTrenKerusakan"></canvas>
+                    <section class="mx-section-block">
+                        <div class="mx-section-heading"><div><span class="mx-section-kicker">ASSET INTELLIGENCE</span><h3>Analitik kondisi aset</h3><p>Distribusi kondisi dan lokasi berdasarkan data yang tersimpan.</p></div></div>
+                        <div class="mx-analytics-grid">
+                            <article class="mx-chart-card mx-chart-condition"><div class="mx-chart-head"><div><span class="mx-chart-icon"><i class="fa-solid fa-chart-pie"></i></span><div><h4>Kondisi kelaikan aset</h4><p>Perbandingan status operasional</p></div></div><span class="mx-chart-tag">KONDISI</span></div><div class="mx-chart-canvas mx-chart-donut"><canvas id="chartKondisiAlat"></canvas></div><div class="mx-chart-foot">Ringkasan aset siap digunakan dan dalam perbaikan</div></article>
+                            <article class="mx-chart-card mx-chart-location"><div class="mx-chart-head"><div><span class="mx-chart-icon mx-chart-icon-blue"><i class="fa-solid fa-map-location-dot"></i></span><div><h4>Distribusi per ruangan</h4><p>Sebaran aset pada unit pelayanan</p></div></div><span class="mx-chart-tag">LOKASI</span></div><div class="mx-chart-canvas mx-chart-bars"><canvas id="chartSebaranRuangan"></canvas></div></article>
                         </div>
-                    </div>
+                    </section>
+
+                    <section class="mx-section-block">
+                        <div class="mx-section-heading"><div><span class="mx-section-kicker">SERVICE PERFORMANCE</span><h3>Tren kerusakan & perbaikan</h3><p>Frekuensi aktivitas perbaikan sepanjang tahun.</p></div><button type="button" class="mx-text-action" onclick="switchTab('ticket-system')">Buka service desk <i class="fa-solid fa-arrow-right"></i></button></div>
+                        <article class="mx-chart-card mx-chart-trend"><div class="mx-chart-canvas mx-chart-line"><canvas id="chartTrenKerusakan"></canvas></div></article>
+                    </section>
+                    <div class="mx-dashboard-footer"><span>MEDIX · Medical Equipment Intelligence System</span><span>UPTD RSUD Kelas D Pondokgede</span></div>
                 </div>
                 
                 <div id="tab-data-alat" class="tab-content hidden space-y-6">
