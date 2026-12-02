@@ -106,8 +106,8 @@ for (const item of shell) {
   if (item !== '' && !exists(item)) fail('APP_SHELL service worker tidak ditemukan: ' + item);
 }
 if (shell.length) pass('Referensi APP_SHELL service worker tersedia');
-if (!sw.includes('medix-cache-v26')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
-else pass('Service worker memakai cache versi terbaru: medix-cache-v26');
+if (!sw.includes('medix-cache-v27')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
+else pass('Service worker memakai cache versi terbaru: medix-cache-v27');
 if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
 else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
 if (!sw.includes('./assets/css/medix-premium.css')) fail('Stylesheet premium belum dimasukkan ke APP_SHELL');
