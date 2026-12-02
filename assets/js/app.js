@@ -120,6 +120,33 @@ const firebaseConfig = {
             if (!medixDashboardClockTimer) medixDashboardClockTimer = window.setInterval(updateClock, 1000);
         }
 
+        function filterMasterAssetTable() {
+            const body = document.getElementById('table-alat-body');
+            if (!body) return;
+            const query = String(document.getElementById('master-filter-search')?.value || '').trim().toLocaleLowerCase('id');
+            const status = String(document.getElementById('master-filter-status')?.value || '').trim().toLocaleLowerCase('id');
+            const rows = Array.from(body.querySelectorAll('tr'));
+            let visible = 0;
+            rows.forEach(row => {
+                const text = String(row.textContent || '').toLocaleLowerCase('id');
+                const matchQuery = !query || text.includes(query);
+                const matchStatus = !status || text.includes(status);
+                const show = matchQuery && matchStatus;
+                row.hidden = !show;
+                if (show && !row.querySelector('td[colspan]')) visible += 1;
+            });
+            const count = document.getElementById('master-filter-count');
+            if (count) count.textContent = query || status ? visible + ' aset ditemukan' : visible + ' aset terdaftar';
+        }
+
+        function resetMasterAssetFilters() {
+            const search = document.getElementById('master-filter-search');
+            const status = document.getElementById('master-filter-status');
+            if (search) search.value = '';
+            if (status) status.value = '';
+            filterMasterAssetTable();
+        }
+
         function syncMasterHeaderActions() {
             const container = document.getElementById('master-action-buttons-container');
             if (!container) return;
