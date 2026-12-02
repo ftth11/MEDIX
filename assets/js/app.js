@@ -6766,7 +6766,7 @@ function renderMaintenanceHistory() {
                 dashEquipment.setAttribute('aria-hidden', equipmentAllowed ? 'false' : 'true');
             }
             if(dashEquipmentTotal) dashEquipmentTotal.textContent = dataAlat.length;
-            const bhpAllowed = typeof izinMenu === 'function' && izinMenu('equipment', 'read');
+            const bhpAllowed = typeof izinMenu === 'function' && izinMenu('bhp', 'read');
             const dashBhp = document.getElementById('dashboard-bhp-stat');
             if (dashBhp) { dashBhp.classList.toggle('hidden', !bhpAllowed); dashBhp.setAttribute('aria-hidden', bhpAllowed ? 'false' : 'true'); }
             const bhpSummary = hitungRingkasanBHP();
@@ -6774,6 +6774,16 @@ function renderMaintenanceHistory() {
             const dashBhpWarn = document.getElementById('dash-bhp-warning');
             if (dashBhpTotal) dashBhpTotal.textContent = bhpSummary.total;
             if (dashBhpWarn) dashBhpWarn.textContent = `${bhpSummary.menipis + bhpSummary.habis} perlu perhatian`;
+            const quickAccess = {
+                master: izinMenu('master', 'read'),
+                ticket: canonicalRole(currentActiveRole) === 'User' || izinMenu('ticket', 'read'),
+                docs: izinMenu('kalibrasi', 'read'),
+                equipment: izinMenu('equipment', 'read')
+            };
+            document.querySelectorAll('[data-dashboard-menu]').forEach(button => {
+                const menu = button.dataset.dashboardMenu;
+                button.classList.toggle('hidden', !quickAccess[menu]);
+            });
             const bhpTotal = document.getElementById('bhp-stat-total');
             const bhpAman = document.getElementById('bhp-stat-aman');
             const bhpMenipis = document.getElementById('bhp-stat-menipis');
