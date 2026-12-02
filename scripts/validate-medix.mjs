@@ -107,10 +107,10 @@ if (!appLogic.includes("tanggal.getFullYear() !== year") || !appLogic.includes("
 }
 
 const sidebarBhpRule = "const bhpAllowed = (canonicalRole(currentActiveRole) === 'Admin' || canonicalRole(currentActiveRole) === 'Teknisi') && izinMenu('bhp', 'read');";
-if (!appLogic.includes(sidebarBhpRule) || !appLogic.includes("docs: izinMenu('riwayat', 'read')")) {
+if (!appLogic.includes(sidebarBhpRule) || !appLogic.includes("riwayat: izinMenu('kalibrasi', 'read'),") || !appLogic.includes("docs: izinMenu('kalibrasi', 'read')") || !appLogic.includes("kalibrasi: 'kalibrasi'")) {
   fail('Navigasi BHP dan Dokumen belum mengikuti izin menu masing-masing');
 } else {
-  pass('Navigasi BHP mengikuti izin bhp.read dan Dokumen mengikuti izin riwayat.read');
+  pass('Navigasi BHP mengikuti izin bhp.read dan Dokumen mengikuti izin kalibrasi.read');
 }
 
 if (!appLogic.includes('function renderBottomNavigation') || !appLogic.includes("nav.querySelectorAll('button[data-tab]')")) {
