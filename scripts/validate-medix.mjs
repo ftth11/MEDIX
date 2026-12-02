@@ -79,6 +79,11 @@ if (!appLogic.includes('const fotoBeforeArg=escapeHtmlEquipment(JSON.stringify(S
 } else {
   pass('Output aman dan panel detail trouble ticket dapat diakses dari daftar');
 }
+if (!html.includes('id="medix-lk-pdf-integrity"') || !html.includes('id="medix-lk-pdf-addendum-save"') || !appLogic.includes("record.pdfSha256") || !appLogic.includes("saveBtn?.dataset.busy === '1'") || !appLogic.includes("finally {\n                if (saveBtn)")) {
+  fail('Metadata integritas PDF atau pengunci submit addendum LK belum lengkap');
+} else {
+  pass('Viewer LK menampilkan metadata integritas PDF dan mencegah addendum terkirim ganda');
+}
 
 if (!appLogic.includes("tanggal.getFullYear() !== year") || !appLogic.includes("dashboard-trend-year")) {
   fail('Grafik tren corrective maintenance belum dibatasi ke tahun berjalan');
@@ -106,8 +111,8 @@ for (const item of shell) {
   if (item !== '' && !exists(item)) fail('APP_SHELL service worker tidak ditemukan: ' + item);
 }
 if (shell.length) pass('Referensi APP_SHELL service worker tersedia');
-if (!sw.includes('medix-cache-v28')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
-else pass('Service worker memakai cache versi terbaru: medix-cache-v28');
+if (!sw.includes('medix-cache-v29')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
+else pass('Service worker memakai cache versi terbaru: medix-cache-v29');
 if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
 else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
 if (!sw.includes('./assets/css/medix-premium.css')) fail('Stylesheet premium belum dimasukkan ke APP_SHELL');
