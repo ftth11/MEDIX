@@ -3714,7 +3714,7 @@ function renderMaintenanceHistory() {
                 return `
                     <tr class="border-b border-slate-100 hover:bg-slate-50">
                         <td class="p-3" data-label="Alat / Ruangan"><b>${escapeHtmlEquipment(alat.nama||'Alat Medis')}</b><br><span class="text-[10px] text-slate-500">SN: ${escapeHtmlEquipment(alat.seri||'-')} (${escapeHtmlEquipment(alat.ruangan||alat.lokasi||'-')})</span></td>
-                        <td class="p-3 text-slate-600 font-mono" data-label="Keluhan Masalah"><span>${escapeHtmlEquipment(t.keluhan||'-')}</span></td>
+                        <td class="p-3 text-slate-600 font-mono" data-label="Keluhan Masalah"><span>${escapeHtmlEquipment(t.keluhan||'-')}</span><br><button type="button" onclick="bukaDetailTiket('${escapeHtmlEquipment(t.id)}')" class="mt-1 text-[10px] font-bold text-indigo-600 hover:text-indigo-800">Lihat detail <i class="fa-solid fa-arrow-up-right-from-square ml-0.5"></i></button></td>
                         <td class="p-3 text-center" data-label="Foto Before">${fotoBeforeThm}</td>
                         <td class="p-3 text-[11px] font-mono text-slate-500" data-label="Waktu Lapor">${escapeHtmlEquipment(formatTglLapor)}</td>
                         <td class="p-3" data-label="Status Tiket"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${kelasBadgeStatus}">${escapeHtmlEquipment(t.statusTiket||'-')}</span></td>
