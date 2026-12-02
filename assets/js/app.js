@@ -1249,7 +1249,7 @@ function updateBadgeEquipmentSync(text, mode = 'ready') {
         function ambilAktivitasRekapanEM(tahun) {
             const sumber = [];
 
-            // Rekapan target EM hanya menghitung realisasi Preventive Maintenance.
+            // Rekapan target EM hanya menghitung realisasi Preventive Maintenance (PM) terjadwal.
             // Corrective Maintenance, Inspection, kalibrasi, dan LK jenis lain tetap
             // tersimpan dan ditampilkan pada histori masing-masing.
             dataLembarKerja.forEach(item => {
