@@ -3601,6 +3601,13 @@ function renderMaintenanceHistory() {
             const headerRow = document.getElementById('ticket-table-header');
             const body = document.getElementById('table-ticket-body'); 
             if(!headerRow || !body) return;
+            const ticketMetrics = {
+                'ticket-stat-total': dataTiket.length,
+                'ticket-stat-open': dataTiket.filter(t => !['Selesai','Sedang Dikerjakan'].includes(String(t.statusTiket || ''))).length,
+                'ticket-stat-progress': dataTiket.filter(t => t.statusTiket === 'Sedang Dikerjakan').length,
+                'ticket-stat-done': dataTiket.filter(t => t.statusTiket === 'Selesai').length
+            };
+            Object.entries(ticketMetrics).forEach(([id, value]) => { const node = document.getElementById(id); if (node) node.textContent = Number(value || 0).toLocaleString('id-ID'); });
             
             if (canonicalRole(currentActiveRole) === 'User') {
                 headerRow.innerHTML = `<tr><th class="p-3">Alat / Ruangan</th><th class="p-3">Keluhan Masalah</th><th class="p-3 text-center">Foto Before</th><th class="p-3">Waktu Lapor</th><th class="p-3">Status Tiket</th></tr>`;
