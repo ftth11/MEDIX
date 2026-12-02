@@ -4034,3 +4034,92 @@ body.dark-mode [id*="qr"], body.dark-mode [class*="qr-code"] {
   body, html { background: #fff !important; color: #111 !important; }
   #app-sidebar, header, .no-print { display: none !important; }
 }
+
+
+/* Premium dashboard, mobile navigation and high-contrast welcome panel */
+#dashboard-welcome {
+  background: linear-gradient(118deg,#14263f 0%,#174b61 58%,#0b8e88 100%) !important;
+  border: 1px solid rgba(255,255,255,.14) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 18px 42px rgba(13,27,46,.17) !important;
+  color: #f8fafc !important;
+}
+#dashboard-welcome h2,
+#dashboard-welcome p,
+#dashboard-welcome span,
+#dashboard-welcome i,
+#dashboard-welcome div { color: inherit; }
+#dashboard-welcome h2 { color:#fff !important; }
+#dashboard-welcome > div.relative > div:first-child > div:first-child { color:#a5f3e8 !important; }
+#dashboard-welcome > div.relative > div:first-child > p:nth-of-type(1) { color:#dbeafe !important; }
+#dashboard-welcome > div.relative > div:first-child > p:nth-of-type(2) { color:#d1fae5 !important; }
+#dashboard-welcome > div.relative > div:last-child {
+  background:rgba(255,255,255,.11) !important;
+  border:1px solid rgba(255,255,255,.2) !important;
+  border-radius:14px !important;
+  color:#fff !important;
+}
+#dashboard-welcome > div.relative > div:last-child * { color:#f8fafc !important; }
+#dashboard-stat-grid > div,
+#dashboard-stat-grid > button {
+  min-height:104px;
+  border-radius:16px !important;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+#dashboard-stat-grid > div:hover,
+#dashboard-stat-grid > button:hover {
+  transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(20,38,63,.09) !important;
+  border-color:rgba(15,157,150,.35) !important;
+}
+#medix-mobile-bottom-nav {
+  background:rgba(255,255,255,.96) !important;
+  border-top:1px solid #dce5ed !important;
+  box-shadow:0 -8px 28px rgba(20,38,63,.09) !important;
+  backdrop-filter:blur(18px);
+}
+#medix-mobile-bottom-nav button {
+  color:#718096 !important;
+  font-weight:700 !important;
+  min-height:58px;
+  gap:4px;
+}
+#medix-mobile-bottom-nav button.active,
+#medix-mobile-bottom-nav button[aria-current="page"] {
+  color:#087f7a !important;
+}
+#medix-mobile-bottom-nav button.active i,
+#medix-mobile-bottom-nav button[aria-current="page"] i {
+  color:#0f9d96 !important;
+}
+#medix-mobile-bottom-nav button:focus-visible { outline-offset:-3px !important; }
+#app-sidebar .medix-sidebar-footer { margin-top:12px; }
+.header-profile-button {
+  border:1px solid var(--medix-border) !important;
+  background:var(--medix-surface) !important;
+  color:var(--medix-teal-dark) !important;
+}
+.header-logout-button {
+  border-radius:10px !important;
+  font-weight:700 !important;
+}
+@media(max-width:767px) {
+  #dashboard-welcome { border-radius:16px !important; }
+  #dashboard-stat-grid > div,
+  #dashboard-stat-grid > button { min-height:90px; padding:12px !important; }
+  #medix-mobile-bottom-nav { padding-bottom:env(safe-area-inset-bottom); }
+}
+body.dark-mode #dashboard-welcome {
+  background:linear-gradient(118deg,#0b1728 0%,#12364b 58%,#086d69 100%) !important;
+  border-color:rgba(148,210,207,.18) !important;
+}
+body.dark-mode #medix-mobile-bottom-nav {
+  background:rgba(17,30,47,.97) !important;
+  border-color:#26364a !important;
+}
+body.dark-mode #medix-mobile-bottom-nav button { color:#9aabc0 !important; }
+body.dark-mode #medix-mobile-bottom-nav button.active,
+body.dark-mode #medix-mobile-bottom-nav button[aria-current="page"] { color:#5eead4 !important; }
+@media print {
+  #dashboard-welcome { background:#fff !important; color:#111827 !important; box-shadow:none !important; }
+}
