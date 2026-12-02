@@ -57,6 +57,12 @@ const emInsightLogic = appLogic.includes("const emDistribution = [") && appLogic
 if (!emInsightMarkup || !emInsightLogic) fail('Visualisasi distribusi rekomendasi PM EM belum terhubung ke data');
 else pass('Visualisasi distribusi rekomendasi PM EM terhubung ke data live');
 
+if (!html.includes('id="bhp-rekap-bulan" onchange="renderBHPRecapLK()"') || !html.includes('id="bhp-rekap-tahun" onchange="renderBHPRecapLK()"') || !appLogic.includes("Number(dateMatch[1])!==selectedYear") || !appLogic.includes("Number(dateMatch[2])-1!==selectedMonth")) {
+  fail('Filter periode tabel rekapan BHP dari LK belum terhubung');
+} else {
+  pass('Filter periode bulanan tabel rekapan BHP dari LK aktif');
+}
+
 if (!appLogic.includes("tanggal.getFullYear() !== year") || !appLogic.includes("dashboard-trend-year")) {
   fail('Grafik tren corrective maintenance belum dibatasi ke tahun berjalan');
 } else {
@@ -83,8 +89,8 @@ for (const item of shell) {
   if (item !== '' && !exists(item)) fail('APP_SHELL service worker tidak ditemukan: ' + item);
 }
 if (shell.length) pass('Referensi APP_SHELL service worker tersedia');
-if (!sw.includes('medix-cache-v23')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
-else pass('Service worker memakai cache versi terbaru: medix-cache-v23');
+if (!sw.includes('medix-cache-v24')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
+else pass('Service worker memakai cache versi terbaru: medix-cache-v24');
 if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
 else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
 if (!sw.includes('./assets/css/medix-premium.css')) fail('Stylesheet premium belum dimasukkan ke APP_SHELL');
