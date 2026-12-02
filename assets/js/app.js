@@ -1000,6 +1000,22 @@ function updateBadgeEquipmentSync(text, mode = 'ready') {
                 const enamBulan = groups.filter(g => g.rekomendasiPeriode === 'Setiap 6 Bulan').length;
                 const tahunan = groups.filter(g => g.rekomendasiPeriode === 'Satu Kali Per Tahun').length;
                 const inspeksi = groups.filter(g => g.rekomendasiPeriode === 'Inspeksi Sesuai Kebutuhan').length;
+                const emDistribution = [
+                    { label: 'Setiap 4 bulan', count: empatBulan, color: 'four' },
+                    { label: 'Setiap 6 bulan', count: enamBulan, color: 'six' },
+                    { label: 'Setiap 12 bulan', count: tahunan, color: 'annual' },
+                    { label: 'Sesuai kebutuhan', count: inspeksi, color: 'ad-hoc' }
+                ];
+                const emInsightTotal = document.getElementById('em-insight-total');
+                if (emInsightTotal) emInsightTotal.textContent = totalJenis.toLocaleString('id-ID');
+                const emInsightBars = document.getElementById('em-insight-bars');
+                if (emInsightBars) {
+                    emInsightBars.innerHTML = emDistribution.map(item => {
+                        const percent = totalJenis ? Math.round(item.count / totalJenis * 100) : 0;
+                        return `<div class="mx-em-bar-row"><div class="mx-em-bar-label"><span>${item.label}</span><strong>${item.count.toLocaleString('id-ID')} <small>(${percent}%)</small></strong></div><div class="mx-em-bar-track"><span class="mx-em-bar-fill is-${item.color}" style="width:${percent}%"></span></div></div>`;
+                    }).join('');
+                    if (!totalJenis) emInsightBars.innerHTML = '<p class="mx-em-insight-empty">Belum ada data aset untuk membentuk rekomendasi PM.</p>';
+                }
                 document.getElementById('em-stat-total')?.replaceChildren(document.createTextNode(totalJenis));
                 document.getElementById('em-stat-populasi')?.replaceChildren(document.createTextNode(totalPopulasi));
                 document.getElementById('em-stat-empat')?.replaceChildren(document.createTextNode(empatBulan));
