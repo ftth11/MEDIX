@@ -35,6 +35,12 @@ else pass('Script aksesibilitas premium terhubung di index.html');
 
 if (!html.includes('./assets/css/medix-premium.css')) fail('Stylesheet premium belum dimuat oleh index.html');
 else pass('Design system premium terhubung di index.html');
+
+const enterpriseKpis = ['asset-stat-total', 'asset-stat-ready', 'asset-stat-service', 'asset-stat-cal', 'ticket-stat-total', 'ticket-stat-open', 'ticket-stat-progress', 'ticket-stat-done', 'doc-stat-total', 'doc-stat-calibration', 'doc-stat-lk', 'doc-stat-sop'];
+for (const id of enterpriseKpis) {
+  if (!html.includes('id="' + id + '"')) fail('KPI modul enterprise tidak ditemukan: ' + id);
+}
+if (enterpriseKpis.every((id) => html.includes('id="' + id + '"'))) pass('KPI live untuk aset, service desk, dan dokumen tersedia');
 const navButtons = ['data-tab="dashboard"', 'data-tab="data-alat"', 'data-tab="ticket-system"', 'data-tab="more"'];
 for (const selector of navButtons) {
   if (!html.includes(selector)) fail('Tombol navigasi mobile tidak ditemukan: ' + selector);
@@ -42,6 +48,10 @@ for (const selector of navButtons) {
 if (navButtons.every((selector) => html.includes(selector))) pass('Struktur navigasi mobile tersedia');
 
 const appLogic = read('assets/js/app.js');
+for (const marker of ["'asset-stat-total': dataAlat.length", "'ticket-stat-total': dataTiket.length", "'doc-stat-total': docCountAll]) {
+  if (!appLogic.includes(marker)) fail('Penghitung KPI berbasis data tidak ditemukan: ' + marker);
+}
+if (["'asset-stat-total': dataAlat.length", "'ticket-stat-total': dataTiket.length", "'doc-stat-total': docCountAll].every((marker) => appLogic.includes(marker))) pass('KPI modul dihitung dari data aplikasi, bukan angka contoh');
 if (!appLogic.includes('function renderBottomNavigation') || !appLogic.includes("nav.querySelectorAll('button[data-tab]')")) {
   fail('Logika navigasi mobile berbasis role tidak ditemukan');
 } else {
@@ -62,8 +72,8 @@ for (const item of shell) {
   if (item !== '' && !exists(item)) fail('APP_SHELL service worker tidak ditemukan: ' + item);
 }
 if (shell.length) pass('Referensi APP_SHELL service worker tersedia');
-if (!sw.includes('medix-cache-v18')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
-else pass('Service worker memakai cache versi terbaru: medix-cache-v18');
+if (!sw.includes('medix-cache-v19')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
+else pass('Service worker memakai cache versi terbaru: medix-cache-v19');
 if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
 else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
 if (!sw.includes('./assets/css/medix-premium.css')) fail('Stylesheet premium belum dimasukkan ke APP_SHELL');
