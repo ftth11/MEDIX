@@ -5776,10 +5776,10 @@ function renderMaintenanceHistory() {
                 return !q||hay.includes(q);
             }).sort((a,b)=>String(b.t.tanggal||b.t.tanggalLk||'').localeCompare(String(a.t.tanggal||a.t.tanggalLk||'')));
             const count=document.getElementById('bhp-rekap-lk-count');
-            if(count)count.textContent=\`\${rows.length} transaksi • periode terpilih\`;
+            if(count)count.textContent=`${rows.length} transaksi • periode terpilih`;
             if(!rows.length){
                 const bulanLabel=document.getElementById('bhp-rekap-bulan')?.selectedOptions?.[0]?.textContent||'bulan terpilih';
-                body.innerHTML=\`<tr><td colspan="7" class="p-8 text-center text-slate-400 italic">Tidak ada pemakaian BHP dari LK pada \${bulanLabel} \${selectedYear}.</td></tr>\`;
+                body.innerHTML=`<tr><td colspan="7" class="p-8 text-center text-slate-400 italic">Tidak ada pemakaian BHP dari LK pada ${bulanLabel} ${selectedYear}.</td></tr>`;
                 return;
             }
             body.innerHTML=rows.slice(0,200).map(({t,item})=>{
