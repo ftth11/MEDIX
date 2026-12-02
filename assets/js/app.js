@@ -1114,34 +1114,36 @@ function updateBadgeEquipmentSync(text, mode = 'ready') {
             inisialisasiFilterRekapanPM();
             const tbody = document.getElementById('table-rekapan-pm-body');
             if (!tbody) return;
-
-            // Jadwal EM/PM ditampilkan satu baris per unit aset.
-            // Hari ke-/bulan ke- tidak lagi ditampilkan karena periode PM
-            // sudah menjadi informasi utama yang dibutuhkan teknisi.
-            const rows = dataEquipment.map(item => ({
-                item,
-                periode: item.rekomendasiPeriode || 'Belum Ditentukan',
-                statusJadwalPM: item.statusJadwalPM || (item.nilaiEM == null ? 'Belum Dinilai' : 'Terjadwal Otomatis')
-            }));
-
-            rows.sort((a, b) =>
+            const selectedYear = Number(document.getElementById('filter-rekapan-pm-tahun')?.value) || new Date().getFullYear();
+            const rows = dataEquipment.map((item, index) => {
+                const periode = item.rekomendasiPeriode || 'Belum Ditentukan';
+                const statusJadwalPM = item.statusJadwalPM || (item.nilaiEM == null ? 'Belum Dinilai' : 'Terjadwal Otomatis');
+                const dates = getJadwalPMUntukAsset(item, index, selectedYear) || [];
+                return { item, periode, statusJadwalPM, dates };
+            }).sort((a, b) =>
                 (a.item.namaAlat || '').localeCompare(b.item.namaAlat || '', 'id') ||
                 (a.item.serialNumber || '').localeCompare(b.item.serialNumber || '', 'id')
             );
 
-const filtered = rows;
-
-            if (filtered.length === 0) {
+            if (rows.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-10 text-center text-slate-400 italic">Belum ada data jadwal PM dari Master Data Aset.</td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = filtered.map(row => {
+            const monthNames = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+            tbody.innerHTML = rows.map(row => {
                 const item = row.item || {};
                 const merk = item.merk || '-';
                 const tipe = item.tipe || item.model || '-';
                 const sn = item.serialNumber || item.seri || '-';
                 const lokasi = item.lokasi || item.ruangan || '-';
+                const scheduleLabel = row.statusJadwalPM === 'Belum Dinilai'
+                    ? 'Lengkapi penilaian EM'
+                    : row.periode === 'Inspeksi Sesuai Kebutuhan'
+                        ? 'Inspeksi sesuai kebutuhan'
+                        : row.dates.length
+                            ? row.dates.map(d => `${String(d.hari).padStart(2,'0')} ${monthNames[Number(d.bulan)-1]} ${d.tahun}`).join(' • ')
+                            : 'Jadwal belum tersedia';
                 return `
                     <tr class="hover:bg-slate-50 transition">
                         <td class="p-3 font-semibold text-slate-900" data-label="Nama Alat Medis">${escapeHtmlEquipment(item.namaAlat || '-')}</td>
@@ -1150,6 +1152,7 @@ const filtered = rows;
                         <td class="p-3 font-mono text-[10px]" data-label="SN">${escapeHtmlEquipment(sn)}</td>
                         <td class="p-3" data-label="Ruangan">${escapeHtmlEquipment(lokasi)}</td>
                         <td class="p-3" data-label="Periode PM"><span class="px-2 py-1 rounded-full text-[9px] font-bold medix-period-badge ${kelasBadgePeriodeEM(row.periode)} ${row.periode === 'Setiap 4 Bulan' ? 'period-4' : row.periode === 'Setiap 6 Bulan' ? 'period-6' : row.periode === 'Satu Kali Per Tahun' ? 'period-12' : 'period-inspeksi'}">${escapeHtmlEquipment(row.periode)}</span></td>
+                        <td class="p-3 text-[10px] font-semibold text-slate-700" data-label="Tanggal Jadwal Tahun Terpilih">${escapeHtmlEquipment(scheduleLabel)}</td>
                     </tr>
                 `;
             }).join('');
