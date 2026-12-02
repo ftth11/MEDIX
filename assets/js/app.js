@@ -3705,18 +3705,19 @@ function renderMaintenanceHistory() {
                     }
                 }
 
-                let fotoBeforeThm = (t.fotoBefore && t.fotoBefore !== '-') ? `<button onclick="lihatFileLangsung('${t.fotoBefore}','img','Foto Before')" class="bg-slate-100 text-amber-600 px-2 py-1 rounded text-[10px] border border-amber-200"><i class="fa-solid fa-image"></i> Lihat</button>` : `<span class="text-[10px] text-slate-400 italic">Tidak ada</span>`;
+                const fotoBeforeArg=escapeHtmlEquipment(JSON.stringify(String(t.fotoBefore||'')));
+                let fotoBeforeThm = (t.fotoBefore && t.fotoBefore !== '-') ? `<button onclick="lihatFileLangsung(${fotoBeforeArg},'img','Foto Before')" class="bg-slate-100 text-amber-600 px-2 py-1 rounded text-[10px] border border-amber-200"><i class="fa-solid fa-image"></i> Lihat</button>` : `<span class="text-[10px] text-slate-400 italic">Tidak ada</span>`;
                 let kelasBadgeStatus = "bg-amber-50 text-amber-700 border border-amber-200";
                 if(t.statusTiket === "Selesai") kelasBadgeStatus = "bg-emerald-50 text-emerald-700 border border-emerald-200";
                 if(t.statusTiket === "Sedang Dikerjakan") kelasBadgeStatus = "bg-indigo-50 text-indigo-700 border border-indigo-200";
 
                 return `
                     <tr class="border-b border-slate-100 hover:bg-slate-50">
-                        <td class="p-3" data-label="Alat / Ruangan"><b>${alat.nama}</b><br><span class="text-[10px] text-slate-500">SN: ${alat.seri || '-'} (${alat.ruangan || alat.lokasi || '-'})</span></td>
-                        <td class="p-3 text-slate-600 font-mono" data-label="Keluhan Masalah"><span>${t.keluhan}</span></td>
+                        <td class="p-3" data-label="Alat / Ruangan"><b>${escapeHtmlEquipment(alat.nama||'Alat Medis')}</b><br><span class="text-[10px] text-slate-500">SN: ${escapeHtmlEquipment(alat.seri||'-')} (${escapeHtmlEquipment(alat.ruangan||alat.lokasi||'-')})</span></td>
+                        <td class="p-3 text-slate-600 font-mono" data-label="Keluhan Masalah"><span>${escapeHtmlEquipment(t.keluhan||'-')}</span></td>
                         <td class="p-3 text-center" data-label="Foto Before">${fotoBeforeThm}</td>
-                        <td class="p-3 text-[11px] font-mono text-slate-500" data-label="Waktu Lapor">${formatTglLapor}</td>
-                        <td class="p-3" data-label="Status Tiket"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${kelasBadgeStatus}">${t.statusTiket}</span></td>
+                        <td class="p-3 text-[11px] font-mono text-slate-500" data-label="Waktu Lapor">${escapeHtmlEquipment(formatTglLapor)}</td>
+                        <td class="p-3" data-label="Status Tiket"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${kelasBadgeStatus}">${escapeHtmlEquipment(t.statusTiket||'-')}</span></td>
                         ${aksiAksi}
                     </tr>
                 `;
@@ -3734,10 +3735,12 @@ function renderMaintenanceHistory() {
 
             const status = ticket.statusTiket || 'Menunggu Tindakan';
             const currentStep = status === 'Selesai' ? 3 : (status === 'Sedang Dikerjakan' ? 2 : 1);
-            const foto = ticket.fotoBefore && ticket.fotoBefore !== '-'
-                ? `<img src="${ticket.fotoBefore}" alt="Foto kondisi kerusakan" class="w-full max-h-56 object-contain rounded-xl border border-slate-200 bg-slate-50">`
-                : `<div class="h-28 rounded-xl border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center text-xs text-slate-400"><i class="fa-regular fa-image mr-2"></i>Tidak ada foto</div>`;
-            const safe = v => escapeHtml(String(v ?? '-'));
+            const fotoRaw=String(ticket.fotoBefore||'');
+            const fotoSrc=/^(data:image\/(?:png|jpe?g|webp|gif);base64,|https:\/\/)/i.test(fotoRaw)?escapeHtmlEquipment(fotoRaw):'';
+            const foto = fotoSrc
+                ? \`<img src="\${fotoSrc}" alt="Foto kondisi kerusakan" class="w-full max-h-56 object-contain rounded-xl border border-slate-200 bg-slate-50">\`
+                : \`<div class="h-28 rounded-xl border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center text-xs text-slate-400"><i class="fa-regular fa-image mr-2"></i>Tidak ada foto atau format foto tidak didukung</div>\`;
+            const safe = v => escapeHtmlEquipment(String(v ?? '-'));
             const statusClass = status === 'Selesai' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : status === 'Sedang Dikerjakan' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : 'bg-amber-50 text-amber-700 border-amber-200';
 
             const step = (n, icon, label) => `<div class="ticket-step ${currentStep >= n ? (currentStep === n ? 'current' : 'done') : ''}"><span class="ticket-step-dot"><i class="fa-solid ${icon}"></i></span><span class="text-[9px] sm:text-[10px] font-bold text-slate-600 text-center">${label}</span></div>`;
