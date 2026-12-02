@@ -477,7 +477,9 @@
                             <div class="mx-ticket-queue-banner"><i class="fa-solid fa-clock-rotate-left"></i><span>Riwayat dan status tindak lanjut laporan ditampilkan pada tabel berikut.</span></div>
                             <div class="mx-ticket-filterbar" id="ticket-filterbar">
                                 <label class="mx-ticket-search"><i class="fa-solid fa-magnifying-glass"></i><input id="ticket-filter-search" type="search" oninput="renderDaftarTiketMasuk()" placeholder="Cari alat, nomor seri, ruangan, atau keluhan..." aria-label="Cari trouble ticket"></label>
-                                <select id="ticket-filter-status" onchange="renderDaftarTiketMasuk()" aria-label="Filter status tiket"><option value="">Semua status</option><option value="Baru">Baru</option><option value="Menunggu">Menunggu</option><option value="Sedang Dikerjakan">Sedang dikerjakan</option><option value="Selesai">Selesai</option></select>
+                                <select id="ticket-filter-status" onchange="renderDaftarTiketMasuk()" aria-label="Filter status tiket"><option value="">Semua status</option><option value="Menunggu Tindakan">Menunggu tindakan</option><option value="Sedang Dikerjakan">Sedang dikerjakan</option><option value="Selesai">Selesai</option></select>
+                                <input id="ticket-filter-from" type="date" class="mx-ticket-date" onchange="renderDaftarTiketMasuk()" aria-label="Tanggal laporan mulai" title="Dari tanggal">
+                                <input id="ticket-filter-to" type="date" class="mx-ticket-date" onchange="renderDaftarTiketMasuk()" aria-label="Tanggal laporan sampai" title="Sampai tanggal">
                                 <button type="button" onclick="resetFilterTiket()" class="mx-ticket-filter-reset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
                                 <span id="ticket-filter-count" class="mx-ticket-filter-count">0 laporan</span>
                             </div>
