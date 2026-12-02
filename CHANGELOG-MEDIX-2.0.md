@@ -119,3 +119,9 @@ Catatan: pemeriksaan role pada antarmuka hanya untuk pengalaman pengguna; keaman
 - Label aset tetap memakai identitas aset yang sudah ada, nomor seri, dan lokasi; kode internal tidak ditambahkan ke label.
 - Pengujian visual lintas perangkat, pemindaian QR cetak, autentikasi, operasi Firestore/Storage, serta alur LK/PDF harus dilakukan pada deployment yang terhubung ke project Firebase pemilik sebelum digabung ke `main`.
 - Perubahan berada pada branch pengembangan dan belum menjadi rilis produksi.
+
+
+### Refinement kontras dark mode — 2 Desember 2026
+- Menambahkan override kontras untuk utility text slate, background slate, border, divider, dan placeholder pada mode gelap.
+- Perubahan hanya menyentuh lapisan CSS presentasi; tidak mengubah handler, struktur HTML, data Firebase, atau alur bisnis.
+- Pemeriksaan visual pada perangkat nyata tetap diperlukan untuk memastikan komponen khusus setiap modul tetap terbaca.
