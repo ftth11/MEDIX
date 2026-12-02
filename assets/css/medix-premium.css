@@ -331,3 +331,46 @@ body.dark-mode #tab-data-alat .mx-master-table-footer{color:#a0b2bd}
 /* Tab visibility is controlled by the existing switchTab() class toggler. */
 #tab-dashboard.medix-dashboard.hidden,#tab-data-alat.medix-module-page.hidden{display:none!important}
 #tab-dashboard.medix-dashboard:not(.hidden),#tab-data-alat.medix-module-page:not(.hidden){display:flex}
+
+
+/* Service desk / ticket workflow */
+#tab-ticket-system.medix-ticket-page{display:flex;flex-direction:column;gap:18px}
+#tab-ticket-system.medix-ticket-page.hidden{display:none!important}
+#tab-ticket-system .mx-ticket-hero{background:linear-gradient(110deg,#f0f5fa,#f4faf9)}
+#tab-ticket-system .mx-ticket-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;align-items:start}
+#tab-ticket-system .mx-ticket-form-card,#tab-ticket-system .mx-ticket-queue-card{min-width:0;padding:20px;border:1px solid #e1e9ef;border-radius:18px;background:#fff;box-shadow:0 7px 22px rgba(16,40,63,.045)}
+#tab-ticket-system .mx-ticket-card-heading{display:flex;align-items:center;gap:11px;padding-bottom:15px;border-bottom:1px solid #edf1f3}
+#tab-ticket-system .mx-ticket-heading-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#e5f5f1;color:#0d9488}
+#tab-ticket-system .mx-ticket-heading-icon.mx-ticket-heading-amber{background:#fff3df;color:#c1842e}
+#tab-ticket-system .mx-ticket-card-heading h3{font-size:13px;font-weight:900;color:#24445a!important;margin:0}
+#tab-ticket-system .mx-ticket-card-heading p{font-size:9px;color:#8797a2!important;margin-top:3px}
+#tab-ticket-system .ticket-report-intro{display:flex;align-items:center;gap:10px;padding:12px;margin:15px 0;border-radius:12px;background:#fff8ec;border:1px solid #f4e4c7}
+#tab-ticket-system .ticket-report-icon{width:32px;height:32px;display:grid;place-items:center;flex:0 0 32px;border-radius:10px;background:#ffedcf;color:#c1842e}
+#tab-ticket-system .ticket-report-intro p{color:#765c34!important}
+#tab-ticket-system .mx-ticket-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#tab-ticket-system .mx-ticket-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+#tab-ticket-system .mx-ticket-field-full{grid-column:1/-1}
+#tab-ticket-system .mx-ticket-field label{font-size:10px;color:#3d596c;font-weight:850}
+#tab-ticket-system .mx-ticket-field label span{color:#d64d60}
+#tab-ticket-system .mx-ticket-field label small{font-size:9px;color:#8797a2;font-weight:600}
+#tab-ticket-system .mx-ticket-field input:not([type=hidden]){min-height:42px;padding:10px 12px;border:1px solid #dce5eb!important;border-radius:10px!important;background:#fbfcfd!important;color:#233f53!important;font-size:10px!important}
+#tab-ticket-system .mx-ticket-field input[type=file]{padding:8px!important;background:#f8fafb!important}
+#tab-ticket-system .mx-ticket-field small{font-size:8px;color:#8a9aa5}
+#tab-ticket-system .mx-ticket-submit{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:13px;border-top:1px solid #edf1f3}
+#tab-ticket-system .mx-ticket-submit>span{font-size:8px;color:#8797a2}
+#tab-ticket-system .mx-ticket-submit>span i{color:#0d9488;margin-right:4px}
+#tab-ticket-system .mx-ticket-submit button{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border-radius:10px;background:linear-gradient(110deg,#c58e43,#e0b76f);color:#20394a;font-size:10px;font-weight:900}
+#tab-ticket-system .mx-ticket-queue-banner{display:flex;align-items:center;gap:9px;padding:11px;margin:15px 0;border-radius:11px;background:#f1f7fa;color:#5d7788;font-size:9px;font-weight:650}
+#tab-ticket-system .mx-ticket-queue-banner i{color:#0d9488;font-size:13px}
+#tab-ticket-system .mx-ticket-queue-card table thead th{background:#eff4f7!important;color:#3a5669!important;font-size:9px!important}
+#tab-ticket-system .mx-ticket-queue-card table tbody tr:hover{background:#f2faf8!important}
+body.dark-mode #tab-ticket-system .mx-ticket-form-card,body.dark-mode #tab-ticket-system .mx-ticket-queue-card{background:#14283a;border-color:#294458}
+body.dark-mode #tab-ticket-system .mx-ticket-card-heading{border-color:#294458}
+body.dark-mode #tab-ticket-system .mx-ticket-card-heading h3{color:#edf6fa!important}
+body.dark-mode #tab-ticket-system .mx-ticket-card-heading p{color:#a9bbc6!important}
+body.dark-mode #tab-ticket-system .mx-ticket-field label{color:#c4d3dc!important}
+body.dark-mode #tab-ticket-system .mx-ticket-field input:not([type=hidden]){background:#1a3449!important;border-color:#365267!important;color:#edf6fa!important}
+body.dark-mode #tab-ticket-system .mx-ticket-queue-banner{background:#1a3449;color:#b4c7d1}
+body.dark-mode #tab-ticket-system .mx-ticket-submit{border-color:#294458}
+@media(max-width:900px){#tab-ticket-system .mx-ticket-layout{grid-template-columns:1fr}}
+@media(max-width:560px){#tab-ticket-system .mx-ticket-form-card,#tab-ticket-system .mx-ticket-queue-card{padding:15px}#tab-ticket-system .mx-ticket-submit{align-items:stretch;flex-direction:column}#tab-ticket-system .mx-ticket-submit button{justify-content:center;width:100%}}
