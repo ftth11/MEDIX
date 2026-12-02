@@ -189,7 +189,7 @@ const firebaseConfig = {
                 dashboard: izinMenu('dashboard', 'read'),
                 master: izinMenu('master', 'read'),
                 ticket: canonicalRole(currentActiveRole) === 'User' ? true : izinMenu('ticket', 'read'),
-                riwayat: izinMenu('riwayat', 'read'),
+                riwayat: izinMenu('kalibrasi', 'read'),
                 equipment: izinMenu('equipment', 'read'),
                 bhp: bhpAllowed,
                 akun: izinMenu('akun', 'read')
@@ -213,7 +213,7 @@ const firebaseConfig = {
             const activeTab = ['dashboard','data-alat','ticket-system','kalibrasi','equipment','bhp','kelola-akun']
                 .find(tab => {
                     if (tab === 'bhp') return bhpAllowed;
-                    const menu = tab === 'data-alat' ? 'master' : tab === 'ticket-system' ? 'ticket' : tab === 'kalibrasi' ? 'riwayat' : tab === 'kelola-akun' ? 'akun' : tab;
+                    const menu = tab === 'data-alat' ? 'master' : tab === 'ticket-system' ? 'ticket' : tab === 'kalibrasi' ? 'kalibrasi' : tab === 'kelola-akun' ? 'akun' : tab;
                     return izinMenu(menu, 'read');
                 });
             if (activeTab) switchTab(activeTab);
@@ -6777,7 +6777,7 @@ function renderMaintenanceHistory() {
             const quickAccess = {
                 master: izinMenu('master', 'read'),
                 ticket: canonicalRole(currentActiveRole) === 'User' || izinMenu('ticket', 'read'),
-                docs: izinMenu('riwayat', 'read'),
+                docs: izinMenu('kalibrasi', 'read'),
                 equipment: izinMenu('equipment', 'read')
             };
             document.querySelectorAll('[data-dashboard-menu]').forEach(button => {
