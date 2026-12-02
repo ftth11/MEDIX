@@ -9,7 +9,7 @@ const fail = (message) => failures.push(message);
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const exists = (file) => fs.existsSync(path.join(root, file));
 
-for (const file of ['index.html', 'manifest.json', 'sw.js', 'assets/css/main.css', 'assets/js/app.js', 'assets/js/table-filters.js']) {
+for (const file of ['index.html', 'manifest.json', 'sw.js', 'assets/css/main.css', 'assets/css/medix-premium.css', 'assets/js/app.js', 'assets/js/table-filters.js']) {
   if (exists(file)) pass('File inti tersedia: ' + file);
   else fail('File inti tidak ditemukan: ' + file);
 }
@@ -33,6 +33,8 @@ const premiumScript = './assets/js/medix-polish.js';
 if (!html.includes(premiumScript)) fail('Script aksesibilitas premium belum dimuat oleh index.html');
 else pass('Script aksesibilitas premium terhubung di index.html');
 
+if (!html.includes('./assets/css/medix-premium.css')) fail('Stylesheet premium belum dimuat oleh index.html');
+else pass('Design system premium terhubung di index.html');
 const navButtons = ['data-tab="dashboard"', 'data-tab="data-alat"', 'data-tab="ticket-system"', 'data-tab="more"'];
 for (const selector of navButtons) {
   if (!html.includes(selector)) fail('Tombol navigasi mobile tidak ditemukan: ' + selector);
@@ -60,7 +62,7 @@ for (const item of shell) {
   if (item !== '' && !exists(item)) fail('APP_SHELL service worker tidak ditemukan: ' + item);
 }
 if (shell.length) pass('Referensi APP_SHELL service worker tersedia');
-if (!sw.includes('medix-cache-v13')) fail('Versi cache service worker belum dinaikkan ke medix-cache-v12');
+if (!sw.includes('medix-cache-v14')) fail('Versi cache service worker belum dinaikkan ke medix-cache-v12');
 else pass('Service worker memakai cache versi terbaru');
 if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
 else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
