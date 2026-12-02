@@ -48,7 +48,7 @@ for (const selector of navButtons) {
 if (navButtons.every((selector) => html.includes(selector))) pass('Struktur navigasi mobile tersedia');
 
 const appLogic = read('assets/js/app.js');
-for (const marker of ["'asset-stat-total': dataAlat.length", "'ticket-stat-total': dataTiket.length", "'doc-stat-total': docCountAll]) {
+for (const marker of ["'asset-stat-total': dataAlat.length", "'ticket-stat-total': dataTiket.length", "'doc-stat-total': docCountAll"]) {
   if (!appLogic.includes(marker)) fail('Penghitung KPI berbasis data tidak ditemukan: ' + marker);
 }
 if (["'asset-stat-total': dataAlat.length", "'ticket-stat-total': dataTiket.length", "'doc-stat-total': docCountAll"].every((marker) => appLogic.includes(marker))) pass('KPI modul dihitung dari data aplikasi, bukan angka contoh');
