@@ -46,6 +46,14 @@ if (!appLogic.includes('function renderBottomNavigation') || !appLogic.includes(
   pass('Logika visibilitas navigasi mobile berbasis role tersedia');
 }
 
+const css = read('assets/css/main.css');
+if (!/min-width:\\s*768px[^}]*max-width:\\s*1023px|@media\\s*\\(min-width:\\s*768px\\)\\s*and\\s*\\(max-width:\\s*1023px\\)/s.test(css)) {
+  fail('Aturan responsif tablet tidak ditemukan pada CSS');
+} else if (!css.includes('width:min(560px,calc(100vw - 3rem))')) {
+  fail('Dock navigasi tablet belum memiliki lebar responsif');
+} else {
+  pass('Dock navigasi tablet memiliki aturan responsif khusus');
+}
 const sw = read('sw.js');
 const shell = [...sw.matchAll(/['"]\.\/([^'"]+)['"]/g)].map((m) => m[1]).filter(Boolean);
 for (const item of shell) {
