@@ -47,25 +47,19 @@ if (!appLogic.includes('function renderBottomNavigation') || !appLogic.includes(
 }
 
 const css = read('assets/css/main.css');
-if (!/min-width:\\s*768px[^}]*max-width:\\s*1023px|@media\\s*\\(min-width:\\s*768px\\)\\s*and\\s*\\(max-width:\\s*1023px\\)/s.test(css)) {
-  fail('Aturan responsif tablet tidak ditemukan pada CSS');
-} else if (!css.includes('width:min(560px,calc(100vw - 3rem))')) {
-  fail('Dock navigasi tablet belum memiliki lebar responsif');
-} else {
-  pass('Dock navigasi tablet memiliki aturan responsif khusus');
-}
-const css = read('assets/css/main.css');
 if (!css.includes('@media (min-width:768px) and (max-width:1023px)')) fail('Aturan navigasi tablet tidak ditemukan');
 else pass('Layout navigasi tablet memiliki aturan responsif khusus');
+if (!css.includes('width:min(560px,calc(100vw - 3rem))')) fail('Dock navigasi tablet belum memiliki lebar responsif');
+else pass('Dock navigasi tablet memiliki lebar responsif');
 if (!css.includes('body.dark-mode #medix-mobile-bottom-nav')) fail('Tema gelap dock navigasi tidak ditemukan');
 else pass('Dock navigasi memiliki styling mode gelap');
 
 const sw = read('sw.js');
-const shell = [...sw.matchAll(/['"]\.\/([^'"]+)['"]/g)].map((m) => m[1]).filter(Boolean);
+const shell = [...sw.matchAll(/['"]\\.\\/([^'"]+)['"]/g)].map((m) => m[1]).filter(Boolean);
 for (const item of shell) {
   if (item !== '' && !exists(item)) fail('APP_SHELL service worker tidak ditemukan: ' + item);
 }
-if (shell.length) pass('Seluruh referensi APP_SHELL service worker tersedia');
+if (shell.length) pass('Referensi APP_SHELL service worker tersedia');
 if (!sw.includes('medix-cache-v12')) fail('Versi cache service worker belum dinaikkan ke medix-cache-v12');
 else pass('Service worker memakai cache versi terbaru');
 if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
