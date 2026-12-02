@@ -326,3 +326,8 @@ body.dark-mode #tab-data-alat .mx-master-search input,body.dark-mode #tab-data-a
 body.dark-mode #tab-data-alat .mx-master-table-heading,body.dark-mode #tab-data-alat .mx-master-table-footer{border-color:#294458}
 body.dark-mode #tab-data-alat .mx-master-table-footer{color:#a0b2bd}
 @media(max-width:650px){#tab-data-alat .mx-module-hero{padding:19px;align-items:flex-start}#tab-data-alat .mx-module-hero h2{font-size:21px}#tab-data-alat .mx-master-filter-panel{align-items:stretch}#tab-data-alat .mx-master-search{flex-basis:100%}#tab-data-alat .mx-master-status-filter{flex:1}#tab-data-alat .mx-master-status-filter select{flex:1;min-width:0}#tab-data-alat .mx-master-count{width:100%;padding:4px 2px}#tab-data-alat .mx-master-table-footer{flex-direction:column}}
+
+
+/* Tab visibility is controlled by the existing switchTab() class toggler. */
+#tab-dashboard.medix-dashboard.hidden,#tab-data-alat.medix-module-page.hidden{display:none!important}
+#tab-dashboard.medix-dashboard:not(.hidden),#tab-data-alat.medix-module-page:not(.hidden){display:flex}
