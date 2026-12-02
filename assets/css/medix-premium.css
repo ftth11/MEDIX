@@ -406,3 +406,16 @@ body.dark-mode #tab-equipment .em-stat-card h3,body.dark-mode #tab-bhp>.grid>div
 body.dark-mode #tab-bhp table thead th,body.dark-mode #tab-equipment table thead th,body.dark-mode #tab-kalibrasi table thead th,body.dark-mode #tab-kelola-akun table thead th{background:#20394c!important;color:#d7e5ec!important}
 body.dark-mode #tab-bhp table tbody tr:hover,body.dark-mode #tab-equipment table tbody tr:hover,body.dark-mode #tab-kalibrasi table tbody tr:hover,body.dark-mode #tab-kelola-akun table tbody tr:hover{background:#1a3a48!important}
 @media(max-width:700px){#tab-equipment,#tab-bhp,#tab-kalibrasi,#tab-kelola-akun{gap:14px!important}#tab-equipment>.mx-module-hero,#tab-bhp>.mx-module-hero,#tab-kalibrasi>.mx-module-hero,#tab-kelola-akun>.mx-module-hero{padding:19px!important}#tab-kalibrasi .no-print{align-items:stretch;flex-direction:column}#tab-kalibrasi .no-print>div{display:grid;grid-template-columns:1fr 1fr;gap:7px}#tab-kalibrasi .no-print>div button{justify-content:center;font-size:9px;padding:9px 7px}}
+
+
+/* MEDIX Enterprise — document center live overview */
+.mx-doc-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 4px}
+.mx-doc-metric{display:flex;align-items:center;gap:13px;min-width:0;padding:17px 18px;border:1px solid var(--mx-border,#e2e8f0);border-radius:18px;background:var(--mx-surface,#fff);box-shadow:0 5px 18px rgba(15,35,60,.045)}
+.mx-doc-metric-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:#e8f7f5;color:#087f78;font-size:17px}
+.mx-doc-metric-icon.mx-doc-blue{background:#eaf2ff;color:#2563c7}.mx-doc-metric-icon.mx-doc-violet{background:#f1edff;color:#7254c7}.mx-doc-metric-icon.mx-doc-green{background:#eaf8ef;color:#21834b}
+.mx-doc-metric p{margin:0;color:var(--mx-muted,#64748b);font-size:10px;font-weight:800;letter-spacing:.045em;text-transform:uppercase}
+.mx-doc-metric strong{display:block;margin-top:2px;color:var(--mx-text,#172b45);font-size:25px;line-height:1.15;font-weight:850;font-variant-numeric:tabular-nums}
+.mx-doc-metric small{display:block;margin-top:4px;color:var(--mx-muted,#64748b);font-size:10px;line-height:1.35}
+@media(max-width:900px){.mx-doc-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.mx-doc-overview{gap:9px}.mx-doc-metric{padding:13px 11px;gap:9px;border-radius:14px}.mx-doc-metric-icon{flex-basis:34px;width:34px;height:34px;font-size:14px}.mx-doc-metric strong{font-size:21px}.mx-doc-metric small{font-size:9px}}
+.dark .mx-doc-metric,.dark-mode .mx-doc-metric,[data-theme="dark"] .mx-doc-metric{background:#14243a;border-color:#29415e}.dark .mx-doc-metric strong,.dark-mode .mx-doc-metric strong,[data-theme="dark"] .mx-doc-metric strong{color:#f1f6fc}
