@@ -694,8 +694,8 @@
                             </div>
                             <div class="flex items-center gap-2 flex-wrap">
                                 <input id="bhp-rekap-lk-search" oninput="renderBHPRecapLK()" type="search" placeholder="Cari No LK / item / alkes..." class="border border-emerald-200 rounded-xl px-3 py-2 text-[10px] w-56 outline-none focus:border-emerald-500">
-                                <select id="bhp-rekap-bulan" class="border border-emerald-200 rounded-xl px-2.5 py-2 text-[10px] bg-white font-bold text-slate-700" aria-label="Bulan rekapan BHP"></select>
-                                <select id="bhp-rekap-tahun" class="border border-emerald-200 rounded-xl px-2.5 py-2 text-[10px] bg-white font-bold text-slate-700" aria-label="Tahun rekapan BHP"></select>
+                                <select id="bhp-rekap-bulan" onchange="renderBHPRecapLK()" class="border border-emerald-200 rounded-xl px-2.5 py-2 text-[10px] bg-white font-bold text-slate-700" aria-label="Bulan rekapan BHP"></select>
+                                <select id="bhp-rekap-tahun" onchange="renderBHPRecapLK()" class="border border-emerald-200 rounded-xl px-2.5 py-2 text-[10px] bg-white font-bold text-slate-700" aria-label="Tahun rekapan BHP"></select>
                                 <button type="button" onclick="exportRekapanBHP('month')" class="px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold shadow-sm no-print" title="Download rekapan BHP bulan terpilih"><i class="fa-solid fa-calendar-days mr-1"></i> Bulanan</button>
                                 <button type="button" onclick="exportRekapanBHP('year')" class="px-2.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-[10px] font-bold shadow-sm no-print" title="Download rekapan BHP satu tahun"><i class="fa-solid fa-calendar-check mr-1"></i> Tahunan</button>
                                 <span id="bhp-rekap-lk-count" class="medix-filter-count-badge">0 transaksi</span>
