@@ -100,3 +100,22 @@ Catatan: pemeriksaan role pada antarmuka hanya untuk pengalaman pengguna; keaman
 - Nomor LK baru sekarang dibentuk secara lokal menggunakan tanggal, jam, dan akhiran acak; tidak memerlukan pembacaan/penulisan koleksi counter.
 - Menambahkan layout LK yang lebih ringkas untuk desktop dan ponsel, dengan ruang lebih besar untuk uraian dan kolom data singkat tetap hemat tempat.
 - Catatan: bila setelah perubahan ini masih terjadi 403, periksa tahap error berikutnya pada koleksi `lembarKerja`/`dataAlat` atau Storage Rules. Jangan membuka seluruh Firestore Rules.
+
+
+## MEDIX Premium Enterprise — 2 Desember 2026
+
+### Pembaruan visual pada branch `medix-premium-enterprise`
+- Menerapkan sistem visual Midnight Navy, Medical Teal, dan aksen champagne yang lebih konsisten.
+- Menyelaraskan tampilan header, sidebar, panel, kartu statistik, tabel, formulir, dialog, dan kontrol interaksi.
+- Mempertegas hierarki dashboard, panel sambutan, kartu statistik, dan navigasi bawah pada perangkat mobile.
+- Memperbaiki kontras tipografi pada tema terang dan gelap.
+- Menjaga area QR menggunakan latar putih solid agar tetap kontras saat aplikasi menggunakan tema gelap.
+- Memperbarui metadata PWA dan browser title menjadi MEDIX Premium Medical Equipment Intelligence System.
+- Menaikkan versi cache service worker menjadi `medix-cache-v9` agar browser meminta aset CSS terbaru.
+
+### Batasan dan verifikasi
+- Pembaruan ini tidak mengubah skema Firestore, konfigurasi Firebase, autentikasi, role, maupun data aset.
+- Alur bisnis existing dipertahankan.
+- Label aset tetap memakai identitas aset yang sudah ada, nomor seri, dan lokasi; kode internal tidak ditambahkan ke label.
+- Pengujian visual lintas perangkat, pemindaian QR cetak, autentikasi, operasi Firestore/Storage, serta alur LK/PDF harus dilakukan pada deployment yang terhubung ke project Firebase pemilik sebelum digabung ke `main`.
+- Perubahan berada pada branch pengembangan dan belum menjadi rilis produksi.
