@@ -29,12 +29,33 @@ for (const icon of manifest.icons || []) {
 }
 if ((manifest.icons || []).length) pass('Manifest PWA dan ikon dapat dibaca');
 
+const premiumScript = './assets/js/medix-polish.js';
+if (!html.includes(premiumScript)) fail('Script aksesibilitas premium belum dimuat oleh index.html');
+else pass('Script aksesibilitas premium terhubung di index.html');
+
+const navButtons = ['data-tab="dashboard"', 'data-tab="data-alat"', 'data-tab="ticket-system"', 'data-tab="more"'];
+for (const selector of navButtons) {
+  if (!html.includes(selector)) fail('Tombol navigasi mobile tidak ditemukan: ' + selector);
+}
+if (navButtons.every((selector) => html.includes(selector))) pass('Struktur navigasi mobile tersedia');
+
+const appLogic = read('assets/js/app.js');
+if (!appLogic.includes('function renderBottomNavigation') || !appLogic.includes("nav.querySelectorAll('button[data-tab]')")) {
+  fail('Logika navigasi mobile berbasis role tidak ditemukan');
+} else {
+  pass('Logika visibilitas navigasi mobile berbasis role tersedia');
+}
+
 const sw = read('sw.js');
 const shell = [...sw.matchAll(/['"]\.\/([^'"]+)['"]/g)].map((m) => m[1]).filter(Boolean);
 for (const item of shell) {
   if (item !== '' && !exists(item)) fail('APP_SHELL service worker tidak ditemukan: ' + item);
 }
 if (shell.length) pass('Seluruh referensi APP_SHELL service worker tersedia');
+if (!sw.includes('medix-cache-v11')) fail('Versi cache service worker belum dinaikkan ke medix-cache-v11');
+else pass('Service worker memakai cache versi terbaru');
+if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
+else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
 
 for (const file of fs.readdirSync(path.join(root, 'assets/js')).filter((name) => name.endsWith('.js'))) {
   const target = path.join('assets/js', file);
