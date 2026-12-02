@@ -399,33 +399,33 @@
                     <div class="mx-dashboard-footer"><span>MEDIX · Medical Equipment Intelligence System</span><span>UPTD RSUD Kelas D Pondokgede</span></div>
                 </div>
                 
-                <div id="tab-data-alat" class="tab-content hidden space-y-6">
-                    <div class="flex justify-between items-center flex-wrap gap-4 no-print">
-                        <h2 class="text-lg font-bold text-slate-900 bg-white border border-slate-200 px-4 py-1.5 rounded-xl shadow-sm">Master Data Aset Medis</h2>
-                        <div class="flex flex-wrap gap-1.5 items-center justify-end w-full lg:w-auto" id="master-action-buttons-container"></div>
+                <div id="tab-data-alat" class="tab-content medix-module-page hidden space-y-6">
+                    <section class="mx-module-hero">
+                        <div><span class="mx-section-kicker">ASSET MANAGEMENT / INVENTORY REGISTER</span><h2>Master Data Aset Medis</h2><p>Kelola identitas, lokasi, status operasional, dan dokumentasi seluruh peralatan medis.</p></div>
+                        <div class="mx-module-hero-icon"><i class="fa-solid fa-microscope"></i></div>
+                    </section>
+                    <div class="mx-module-toolbar no-print">
+                        <div class="mx-module-title"><span class="mx-module-icon"><i class="fa-solid fa-list-check"></i></span><div><h3>Daftar inventaris</h3><p>Gunakan pencarian dan filter untuk menemukan aset lebih cepat.</p></div></div>
+                        <div class="flex flex-wrap gap-2 items-center justify-end" id="master-action-buttons-container"></div>
                     </div>
-                    <div class="glass-panel rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                        
+                    <section class="mx-master-filter-panel no-print">
+                        <label class="mx-master-search"><i class="fa-solid fa-magnifying-glass"></i><input id="master-filter-search" type="search" placeholder="Cari nama alat, merk, model, nomor seri, atau ruangan..." oninput="filterMasterAssetTable()"></label>
+                        <label class="mx-master-status-filter"><span>Status aset</span><select id="master-filter-status" onchange="filterMasterAssetTable()"><option value="">Semua status</option><option value="siap digunakan">Siap Digunakan</option><option value="dalam perbaikan">Dalam Perbaikan</option></select></label>
+                        <button type="button" class="mx-master-reset" onclick="resetMasterAssetFilters()"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                        <span id="master-filter-count" class="mx-master-count">Menampilkan data aset</span>
+                    </section>
+                    <section class="mx-master-table-card">
+                        <div class="mx-master-table-heading"><div><h3>Register peralatan medis</h3><p>Informasi aset terdaftar dan status pemeliharaannya.</p></div><span><i class="fa-solid fa-database"></i> Data inventaris</span></div>
                         <div class="master-table-scroll-wrap">
                             <div id="master-table-scroll" class="master-table-scroll no-scrollbar">
-                            <table class="w-full text-left text-xs border-collapse min-w-[850px]">
-                                <thead class="bg-slate-100 border-b border-slate-200 font-bold text-slate-700 sticky top-0 z-10">
-                                    <tr>
-                                        <th class="p-4">Nama Alat Kesehatan</th>
-                                        <th class="p-4">Merk</th>
-                                        <th class="p-4">Model / Tipe</th>
-                                        <th class="p-4">Nomor Seri (SN)</th>
-                                        <th class="p-4">Izin Edar</th>
-                                        <th class="p-4">Ruangan</th>
-                                        <th class="p-4">Status / Kalibrasi</th>
-                                        <th class="p-4 text-center">Kartu Pemeliharaan</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="table-alat-body" class="divide-y divide-slate-100 text-slate-700"></tbody>
-                            </table>
+                                <table class="w-full text-left text-xs border-collapse min-w-[900px]">
+                                    <thead class="font-bold sticky top-0 z-10"><tr><th class="p-4">Nama Alat Kesehatan</th><th class="p-4">Merk</th><th class="p-4">Model / Tipe</th><th class="p-4">Nomor Seri (SN)</th><th class="p-4">Izin Edar</th><th class="p-4">Ruangan</th><th class="p-4">Status / Kalibrasi</th><th class="p-4 text-center">Kartu Pemeliharaan</th></tr></thead>
+                                    <tbody id="table-alat-body" class="divide-y divide-slate-100 text-slate-700"></tbody>
+                                </table>
                             </div>
                         </div>
-                    </div>
+                        <div class="mx-master-table-footer"><span><i class="fa-solid fa-circle-info"></i> Pilih kartu pemeliharaan pada baris aset untuk melihat riwayatnya.</span><span>MEDIX ASSET REGISTER</span></div>
+                    </section>
                 </div>
 
                 <div id="tab-ticket-system" class="tab-content hidden space-y-6">
