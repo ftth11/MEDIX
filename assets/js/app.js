@@ -5566,6 +5566,9 @@ function renderMaintenanceHistory() {
             });
             
             const combinedLk = [...dataPerbaikan, ...dataPM, ...dataInspeksi];
+            const docCountAll = dataKalibrasi.length + combinedLk.length + dataKeluhanLog.length + dataBukuPetunjuk.length;
+            const docMetrics = { 'doc-stat-total': docCountAll, 'doc-stat-calibration': dataKalibrasi.length, 'doc-stat-lk': combinedLk.length, 'doc-stat-sop': dataBukuPetunjuk.length };
+            Object.entries(docMetrics).forEach(([id, value]) => { const node = document.getElementById(id); if (node) node.textContent = Number(value || 0).toLocaleString('id-ID'); });
             combinedLk.forEach(lk => { 
                 const a = dataAlat.find(i => i.id == lk.alatId) || { nama: 'Alat Medis', tipe: '-' }; 
                 docs.push({
