@@ -3880,6 +3880,13 @@ function renderMaintenanceHistory() {
             const tbody = document.getElementById('table-alat-body'); if(!tbody) return;
             let filteredAlat = dataAlat; if(globalFilterStatus !== "all") filteredAlat = dataAlat.filter(a => a.status === globalFilterStatus);
             
+            const todayIso = new Date().toISOString().slice(0, 10);
+            const assetReady = dataAlat.filter(a => !a.status || /siap/i.test(String(a.status))).length;
+            const assetService = dataAlat.length - assetReady;
+            const assetCalDue = dataAlat.filter(a => { const cal = (Array.isArray(dataKalibrasi) ? dataKalibrasi : []).filter(c => String(c.alatId) === String(a.id)).sort((x,y) => String(y.exp || '').localeCompare(String(x.exp || '')))[0]; return !!(cal?.exp && String(cal.exp).slice(0,10) < todayIso); }).length;
+            const assetMetrics = { 'asset-stat-total': dataAlat.length, 'asset-stat-ready': assetReady, 'asset-stat-service': assetService, 'asset-stat-cal': assetCalDue };
+            Object.entries(assetMetrics).forEach(([id, value]) => { const node = document.getElementById(id); if (node) node.textContent = Number(value || 0).toLocaleString('id-ID'); });
+
             const kalibrasiTerakhirByAlat = new Map();
             (Array.isArray(dataKalibrasi) ? dataKalibrasi : []).forEach(c => {
                 const key = String(c.alatId || '');
