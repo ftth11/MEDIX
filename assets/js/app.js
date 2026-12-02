@@ -6925,7 +6925,7 @@ function renderMaintenanceHistory() {
                     if(!blob) return showToast('Gagal membuat file label.','error');
                     const url=URL.createObjectURL(blob),link=document.createElement('a');
                     link.href=url;
-                    link.download=`MEDIX_Label_${String(alat.kodeAlat||alat.id||'Aset').replace(/[^a-z0-9_-]+/gi,'_')}.png`;
+                    link.download=`MEDIX_Label_${String(alat.nama||alat.seri||alat.id||'Aset').replace(/[^a-z0-9_-]+/gi,'_')}.png`;
                     document.body.appendChild(link);link.click();link.remove();
                     setTimeout(()=>URL.revokeObjectURL(url),1500);
                     showToast('Label aset 70 × 25 mm berhasil diunduh.','success');
