@@ -3633,6 +3633,10 @@ function renderMaintenanceHistory() {
             const status=document.getElementById('ticket-filter-status');
             if(search)search.value='';
             if(status)status.value='';
+            const from=document.getElementById('ticket-filter-from');
+            const to=document.getElementById('ticket-filter-to');
+            if(from)from.value='';
+            if(to)to.value='';
             renderDaftarTiketMasuk();
         }
 
@@ -3656,16 +3660,21 @@ function renderMaintenanceHistory() {
 
             const q=(document.getElementById('ticket-filter-search')?.value||'').toLowerCase().trim();
             const statusFilter=document.getElementById('ticket-filter-status')?.value||'';
+            const fromDate=document.getElementById('ticket-filter-from')?.value||'';
+            const toDate=document.getElementById('ticket-filter-to')?.value||'';
+            const invalidDateRange=!!(fromDate&&toDate&&fromDate>toDate);
             const filteredTickets=dataTiket.filter(t=>{
                 const alat=dataAlat.find(a=>String(a.id)===String(t.alatId))||{};
                 const hay=[alat.nama,alat.seri,alat.ruangan,alat.lokasi,t.keluhan,t.statusTiket,t.tglLapor].join(' ').toLowerCase();
-                return (!q||hay.includes(q))&&(!statusFilter||String(t.statusTiket||'')===statusFilter);
-            });
+                const reportDate=String(t.tglLapor||'').slice(0,10);
+                const matchDate=(!fromDate||reportDate>=fromDate)&&(!toDate||reportDate<=toDate);
+                return !invalidDateRange&&(!q||hay.includes(q))&&(!statusFilter||String(t.statusTiket||'')===statusFilter)&&matchDate;
+            }).sort((a,b)=>String(b.tglLapor||'').localeCompare(String(a.tglLapor||'')));
             const count=document.getElementById('ticket-filter-count');
-            if(count)count.textContent=`${filteredTickets.length} dari ${dataTiket.length} laporan`;
+            if(count)count.textContent=invalidDateRange?'Rentang tanggal tidak valid':`${filteredTickets.length} dari ${dataTiket.length} laporan`;
             if(dataTiket.length === 0 || filteredTickets.length === 0) {
                 let totalKolom = (canonicalRole(currentActiveRole) === 'User') ? 5 : 6;
-                const message=dataTiket.length===0?'Belum ada laporan kerusakan. Gunakan formulir E-Ticket di atas untuk melaporkan kerusakan alat.':'Tidak ada laporan yang sesuai dengan pencarian atau status yang dipilih.';
+                const message=dataTiket.length===0?'Belum ada laporan kerusakan. Gunakan formulir E-Ticket di atas untuk melaporkan kerusakan alat.':invalidDateRange?'Tanggal mulai tidak boleh melewati tanggal akhir.':'Tidak ada laporan yang sesuai dengan pencarian, status, atau periode tanggal yang dipilih.';
                 body.innerHTML = `<tr><td colspan="${totalKolom}" class="p-8 text-center text-slate-400 italic">${message}</td></tr>`;
                 return;
             }
