@@ -55,7 +55,7 @@ if (!css.includes('body.dark-mode #medix-mobile-bottom-nav')) fail('Tema gelap d
 else pass('Dock navigasi memiliki styling mode gelap');
 
 const sw = read('sw.js');
-const shell = [...sw.matchAll(/['"]\\.\\/([^'"]+)['"]/g)].map((m) => m[1]).filter(Boolean);
+const shell = [...sw.matchAll(/['"]\.\/([^'"]+)['"]/g)].map((m) => m[1]).filter(Boolean);
 for (const item of shell) {
   if (item !== '' && !exists(item)) fail('APP_SHELL service worker tidak ditemukan: ' + item);
 }
