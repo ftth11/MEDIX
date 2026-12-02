@@ -3628,6 +3628,14 @@ function renderMaintenanceHistory() {
             }
         }
 
+        function resetFilterTiket(){
+            const search=document.getElementById('ticket-filter-search');
+            const status=document.getElementById('ticket-filter-status');
+            if(search)search.value='';
+            if(status)status.value='';
+            renderDaftarTiketMasuk();
+        }
+
         function renderDaftarTiketMasuk() {
             const headerRow = document.getElementById('ticket-table-header');
             const body = document.getElementById('table-ticket-body'); 
@@ -3646,13 +3654,23 @@ function renderMaintenanceHistory() {
                 headerRow.innerHTML = `<tr><th class="p-3">Alat / Ruangan</th><th class="p-3">Keluhan Masalah</th><th class="p-3 text-center">Foto Before</th><th class="p-3">Waktu Lapor</th><th class="p-3">Status Tiket</th><th class="p-3 text-center">Tindakan Lapangan</th></tr>`;
             }
 
-            if(dataTiket.length === 0) { 
+            const q=(document.getElementById('ticket-filter-search')?.value||'').toLowerCase().trim();
+            const statusFilter=document.getElementById('ticket-filter-status')?.value||'';
+            const filteredTickets=dataTiket.filter(t=>{
+                const alat=dataAlat.find(a=>String(a.id)===String(t.alatId))||{};
+                const hay=[alat.nama,alat.seri,alat.ruangan,alat.lokasi,t.keluhan,t.statusTiket,t.tglLapor].join(' ').toLowerCase();
+                return (!q||hay.includes(q))&&(!statusFilter||String(t.statusTiket||'')===statusFilter);
+            });
+            const count=document.getElementById('ticket-filter-count');
+            if(count)count.textContent=`${filteredTickets.length} dari ${dataTiket.length} laporan`;
+            if(dataTiket.length === 0 || filteredTickets.length === 0) {
                 let totalKolom = (canonicalRole(currentActiveRole) === 'User') ? 5 : 6;
-                body.innerHTML = `<tr><td colspan="${totalKolom}" class="p-4 text-center text-slate-400 italic">Belum ada laporan kerusakan. Gunakan formulir E-Ticket di atas untuk melaporkan kerusakan alat.</td></tr>`; 
-                return; 
+                const message=dataTiket.length===0?'Belum ada laporan kerusakan. Gunakan formulir E-Ticket di atas untuk melaporkan kerusakan alat.':'Tidak ada laporan yang sesuai dengan pencarian atau status yang dipilih.';
+                body.innerHTML = `<tr><td colspan="${totalKolom}" class="p-8 text-center text-slate-400 italic">${message}</td></tr>`;
+                return;
             }
-            
-            body.innerHTML = dataTiket.map(t => {
+
+            body.innerHTML = filteredTickets.map(t => {
                 const alat = dataAlat.find(a => a.id == t.alatId) || { nama: "Alat Medis", ruangan: "Unit" };
                 let aksiAksi = "";
                 let formatTglLapor = t.tglLapor ? t.tglLapor.replace('T', ' ') : '-';
