@@ -487,3 +487,7 @@ body.dark-mode .mx-ticket-search input{color:#e2edf5!important}
 body.dark-mode .mx-ticket-filter-count{color:#afc4d4}
 @media(max-width:700px){.mx-ticket-filterbar{grid-template-columns:1fr 1fr}.mx-ticket-search{grid-column:1/-1}.mx-ticket-filter-count{text-align:right}}
 @media(max-width:390px){.mx-ticket-filterbar{grid-template-columns:1fr}.mx-ticket-search{grid-column:auto}.mx-ticket-filter-count{text-align:left}}
+
+/* Respect permission-driven visibility despite dashboard component specificity. */
+#tab-dashboard .mx-kpi-card.hidden,
+#tab-dashboard .mx-quick-grid button.hidden{display:none!important}
