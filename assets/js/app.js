@@ -184,7 +184,7 @@ const firebaseConfig = {
         }
 
         function renderSidebarByPermission() {
-            const bhpAllowed = (canonicalRole(currentActiveRole) === 'Admin' || canonicalRole(currentActiveRole) === 'Teknisi') && izinMenu('equipment', 'read');
+            const bhpAllowed = (canonicalRole(currentActiveRole) === 'Admin' || canonicalRole(currentActiveRole) === 'Teknisi') && izinMenu('bhp', 'read');
             const checks = {
                 dashboard: izinMenu('dashboard', 'read'),
                 master: izinMenu('master', 'read'),
@@ -6777,7 +6777,7 @@ function renderMaintenanceHistory() {
             const quickAccess = {
                 master: izinMenu('master', 'read'),
                 ticket: canonicalRole(currentActiveRole) === 'User' || izinMenu('ticket', 'read'),
-                docs: izinMenu('kalibrasi', 'read'),
+                docs: izinMenu('riwayat', 'read'),
                 equipment: izinMenu('equipment', 'read')
             };
             document.querySelectorAll('[data-dashboard-menu]').forEach(button => {
