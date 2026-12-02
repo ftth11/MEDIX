@@ -106,6 +106,13 @@ if (!appLogic.includes("tanggal.getFullYear() !== year") || !appLogic.includes("
   pass('Grafik tren corrective maintenance menggunakan tahun berjalan');
 }
 
+const sidebarBhpRule = "const bhpAllowed = (canonicalRole(currentActiveRole) === 'Admin' || canonicalRole(currentActiveRole) === 'Teknisi') && izinMenu('bhp', 'read');";
+if (!appLogic.includes(sidebarBhpRule) || !appLogic.includes("docs: izinMenu('riwayat', 'read')")) {
+  fail('Navigasi BHP dan Dokumen belum mengikuti izin menu masing-masing');
+} else {
+  pass('Navigasi BHP mengikuti izin bhp.read dan Dokumen mengikuti izin riwayat.read');
+}
+
 if (!appLogic.includes('function renderBottomNavigation') || !appLogic.includes("nav.querySelectorAll('button[data-tab]')")) {
   fail('Logika navigasi mobile berbasis role tidak ditemukan');
 } else {
