@@ -5867,6 +5867,7 @@ function renderMaintenanceHistory() {
             const targetTab = document.getElementById('tab-' + tId);
             if(targetTab) targetTab.classList.remove('hidden');
             if (tId === 'ticket-system') { ensureUserEticketForm(); requestAnimationFrame(() => ensureUserEticketForm()); }
+            if (tId === 'data-alat') { requestAnimationFrame(() => filterMasterAssetTable()); }
             if (tId === 'bhp') { renderBHPTable(); renderBHPRecapLK(); } 
             document.querySelectorAll('.sidebar-item').forEach(e => e.classList.remove('active')); 
             const btnEl = document.getElementById('btn-' + tId);
