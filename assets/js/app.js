@@ -1249,7 +1249,12 @@ function updateBadgeEquipmentSync(text, mode = 'ready') {
         function ambilAktivitasRekapanEM(tahun) {
             const sumber = [];
 
+            // Rekapan target EM hanya menghitung realisasi Preventive Maintenance.
+            // Corrective Maintenance, Inspection, kalibrasi, dan LK jenis lain tetap
+            // tersimpan dan ditampilkan pada histori masing-masing.
             dataLembarKerja.forEach(item => {
+                const jenis = String(item.jenisKerja || '').trim().toLowerCase();
+                if (jenis !== 'preventive maintenance') return;
                 const tanggal = tanggalRekapanEM(item);
                 if (!tanggal || tanggal.getFullYear() !== tahun) return;
 
@@ -1259,12 +1264,15 @@ function updateBadgeEquipmentSync(text, mode = 'ready') {
                     alatId: idAlatRekapanEM(item),
                     namaAlat: namaAlatRekapanEM(item),
                     tanggal,
-                    jenis: item.jenisKerja || 'LK',
+                    jenis: item.jenisKerja,
                     noLk: item.noLk || ''
                 });
             });
 
             dataMaintenance.forEach(item => {
+                const jenis = String(item.jenis || '').trim().toLowerCase();
+                const isPreventive = /^(preventive maintenance|preventive|pemeliharaan preventif|pm)$/i.test(jenis);
+                if (!isPreventive) return;
                 const tanggal = tanggalRekapanEM(item);
                 if (!tanggal || tanggal.getFullYear() !== tahun) return;
 
@@ -1274,7 +1282,7 @@ function updateBadgeEquipmentSync(text, mode = 'ready') {
                     alatId: idAlatRekapanEM(item),
                     namaAlat: namaAlatRekapanEM(item),
                     tanggal,
-                    jenis: item.jenis || 'Maintenance',
+                    jenis: item.jenis,
                     noLk: ''
                 });
             });
