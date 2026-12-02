@@ -6,9 +6,15 @@
       if(item.classList.contains('active')) item.setAttribute('aria-current','page');
       else item.removeAttribute('aria-current');
     });
+    document.querySelectorAll('#medix-mobile-bottom-nav button[data-tab]').forEach(function(item){
+      if(item.classList.contains('active')) item.setAttribute('aria-current','page');
+      else item.removeAttribute('aria-current');
+    });
   }
   document.addEventListener('click',function(event){
-    if(event.target.closest('#app-sidebar .sidebar-item')) window.setTimeout(syncNavigationState,0);
+    if(event.target.closest('#app-sidebar .sidebar-item, #medix-mobile-bottom-nav button')){
+      window.setTimeout(syncNavigationState,0);
+    }
   });
   document.addEventListener('keydown',function(event){
     if(event.key!=='Escape') return;
