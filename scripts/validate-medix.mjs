@@ -84,6 +84,11 @@ if (!html.includes('onchange="renderRekapanPMTable()"') || !html.includes('Tangg
 } else {
   pass('Tabel Equipment Management menampilkan tanggal PM sesuai tahun terpilih');
 }
+if (!appLogic.includes('tambahBulanTanggal(acuan, interval * i)') || appLogic.includes('tambahBulanTanggal(acuan, interval * (i + 1))') || !appLogic.includes('Array.from({length:6},(_,offset)=>currentYear+offset)')) {
+  fail('Siklus PM tahunan belum dimulai dari Januari atau pilihan tahun rencana belum tersedia');
+} else {
+  pass('Siklus PM dimulai Januari dengan jumlah target 3/2/1 per tahun dan pilihan rencana enam tahun');
+}
 if (!html.includes('id="medix-lk-pdf-integrity"') || !html.includes('id="medix-lk-pdf-addendum-save"') || !appLogic.includes("record.pdfSha256") || !appLogic.includes("saveBtn?.dataset.busy === '1'") || !appLogic.includes("finally {\n                if (saveBtn)")) {
   fail('Metadata integritas PDF atau pengunci submit addendum LK belum lengkap');
 } else {
@@ -116,8 +121,8 @@ for (const item of shell) {
   if (item !== '' && !exists(item)) fail('APP_SHELL service worker tidak ditemukan: ' + item);
 }
 if (shell.length) pass('Referensi APP_SHELL service worker tersedia');
-if (!sw.includes('medix-cache-v30')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
-else pass('Service worker memakai cache versi terbaru: medix-cache-v30');
+if (!sw.includes('medix-cache-v31')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
+else pass('Service worker memakai cache versi terbaru: medix-cache-v31');
 if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
 else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
 if (!sw.includes('./assets/css/medix-premium.css')) fail('Stylesheet premium belum dimasukkan ke APP_SHELL');
