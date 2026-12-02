@@ -74,10 +74,10 @@ if (!html.includes('id="ticket-filter-search"') || !html.includes('id="ticket-fi
 } else {
   pass('Pencarian, status, dan rentang tanggal trouble ticket terhubung');
 }
-if (!appLogic.includes('const fotoBeforeArg=escapeHtmlEquipment(JSON.stringify(String(t.fotoBefore||\'\')))') || !appLogic.includes('const safe = v => escapeHtmlEquipment(String(v ?? \'-\'))') || !appLogic.includes('const fotoSrc=/^(data:image')) {
-  fail('Keamanan output teks dan foto trouble ticket belum memadai');
+if (!appLogic.includes('const fotoBeforeArg=escapeHtmlEquipment(JSON.stringify(String(t.fotoBefore||\'\')))') || !appLogic.includes('const safe = v => escapeHtmlEquipment(String(v ?? \'-\'))') || !appLogic.includes('const fotoSrc=/^(data:image') || !appLogic.includes('onclick="bukaDetailTiket(') || !html.includes('id="ticket-detail-sheet"') || !html.includes('id="ticket-detail-content"')) {
+  fail('Keamanan output atau akses detail trouble ticket belum lengkap');
 } else {
-  pass('Output teks dan foto trouble ticket menggunakan escaping dan validasi sumber');
+  pass('Output aman dan panel detail trouble ticket dapat diakses dari daftar');
 }
 
 if (!appLogic.includes("tanggal.getFullYear() !== year") || !appLogic.includes("dashboard-trend-year")) {
@@ -106,8 +106,8 @@ for (const item of shell) {
   if (item !== '' && !exists(item)) fail('APP_SHELL service worker tidak ditemukan: ' + item);
 }
 if (shell.length) pass('Referensi APP_SHELL service worker tersedia');
-if (!sw.includes('medix-cache-v27')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
-else pass('Service worker memakai cache versi terbaru: medix-cache-v27');
+if (!sw.includes('medix-cache-v28')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
+else pass('Service worker memakai cache versi terbaru: medix-cache-v28');
 if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
 else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
 if (!sw.includes('./assets/css/medix-premium.css')) fail('Stylesheet premium belum dimasukkan ke APP_SHELL');
