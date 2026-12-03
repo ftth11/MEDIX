@@ -204,9 +204,9 @@ const cacheVersion = sw.match(/medix-cache-v(\d+)/)?.[1];
 if (!cacheVersion || Number(cacheVersion) < 39) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
 else pass('Service worker memakai cache versi terbaru: v' + cacheVersion);
 if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
+else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
 if (!sw.includes(lkPdfScript)) fail('Script ekspor PDF LK belum dimasukkan ke APP_SHELL');
 else pass('Script ekspor PDF LK masuk ke APP_SHELL PWA');
-else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
 if (!sw.includes('./assets/css/medix-premium.css')) fail('Stylesheet premium belum dimasukkan ke APP_SHELL');
 else pass('Stylesheet premium masuk ke APP_SHELL PWA');
 
