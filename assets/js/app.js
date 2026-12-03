@@ -4799,7 +4799,7 @@ function renderMaintenanceHistory() {
                 // Sinkronisasi stok BHP merupakan proses turunan. Data pemakaian tetap
                 // tersimpan di payload LK/PDF walaupun aturan koleksi transaksi belum cocok.
                 let bhpSyncWarning = '';
-                if (Array.isArray(payload.bhpUsage) && payload.bhpUsage.length) {
+                if (Array.isArray(payload.bhpUsage)) {
                     try {
                         const bhpBatch = db.batch();
                         await sinkronkanTransaksiBHPUntukLK(lkRef.id, payload.bhpUsage, bhpBatch, payload.noLk, alatIdRaw, tglText);
@@ -5980,8 +5980,18 @@ function renderMaintenanceHistory() {
         function hitungStokTersediaBHP(itemId, excludeLkId=''){const s=getStokBHP(itemId);let out=0;dataBHPTransactions.filter(t=>String(t.itemId)===String(itemId)&&String(t.lkId||'')===String(excludeLkId)).forEach(t=>{if(String(t.tipe)==='OUT')out+=angkaBHP(t.qty);});return s.stok+out;}
         function siapkanTransaksiBHPUntukLK(batch, lkId, noLk, alatId, tanggal, usage){usage.forEach(u=>{if(angkaBHP(u.qty)<=0)return;const ref=db.collection('bhpTransactions').doc();batch.set(ref,{itemId:u.itemId,tipe:'OUT',qty:angkaBHP(u.qty),tanggal,tanggalLk:tanggal,lkId,noLk,alatId,sumber:'LK',keterangan:`Pemakaian BHP pada ${noLk}`,createdByUid:auth.currentUser?.uid||'',createdByNama:currentUserNama||'',createdAt:firebase.firestore.FieldValue.serverTimestamp()});});}
         async function sinkronkanTransaksiBHPUntukLK(existingLkId, newUsage, batch, noLk, alatId, tanggal){
-            if(existingLkId){const oldSnap=await db.collection('bhpTransactions').where('lkId','==',existingLkId).get();oldSnap.forEach(d=>batch.delete(d.ref));}
-            siapkanTransaksiBHPUntukLK(batch, existingLkId||'TEMP', noLk, alatId, tanggal, newUsage);
+            // Hanya transaksi yang memang dibuat otomatis dari LK yang boleh
+            // diganti. Transaksi manual atau sumber lain tidak boleh ikut terhapus.
+            if(existingLkId){
+                const oldSnap=await db.collection('bhpTransactions').where('lkId','==',existingLkId).get();
+                oldSnap.forEach(d=>{
+                    const oldData=d.data()||{};
+                    if(String(oldData.sumber||'').toUpperCase()==='LK') batch.delete(d.ref);
+                });
+            }
+            // Tetap jalankan saat daftar pemakaian kosong agar sinkronisasi
+            // koreksi/pengosongan LK tidak meninggalkan transaksi OUT lama.
+            siapkanTransaksiBHPUntukLK(batch, existingLkId, noLk, alatId, tanggal, Array.isArray(newUsage)?newUsage:[]);
         }
 
         function switchTab(tId) {
