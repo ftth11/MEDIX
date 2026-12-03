@@ -4670,7 +4670,7 @@ function renderMaintenanceHistory() {
             const existingFirebaseId = document.getElementById('dlk-firebase-id')?.value || '';
             const tglKalibrasiInput = document.getElementById('dlk-tglcal')?.value || '';
             const tglExpKalibrasiInput = document.getElementById('dlk-nokal')?.value || '';
-            const tglText = document.getElementById('dlk-tgl')?.value || new Date().toISOString().substring(0,10);
+            const tglText = document.getElementById('dlk-tgl')?.value || new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().substring(0,10);
             const tglLek = new Date(tglText + 'T00:00:00');
             const hariVal = tglLek.getDate();
             const bulanVal = tglLek.getMonth() + 1;
