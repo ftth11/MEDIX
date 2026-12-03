@@ -9,7 +9,7 @@ const fail = (message) => failures.push(message);
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const exists = (file) => fs.existsSync(path.join(root, file));
 
-for (const file of ['index.html', 'manifest.json', 'sw.js', 'assets/css/main.css', 'assets/css/medix-premium.css', 'assets/js/app.js', 'assets/js/table-filters.js']) {
+for (const file of ['index.html', 'manifest.json', 'sw.js', 'assets/css/main.css', 'assets/css/medix-premium.css', 'assets/js/app.js', 'assets/js/table-filters.js', 'assets/js/lk-pdf-export.js']) {
   if (exists(file)) pass('File inti tersedia: ' + file);
   else fail('File inti tidak ditemukan: ' + file);
 }
@@ -30,6 +30,12 @@ for (const icon of manifest.icons || []) {
 if ((manifest.icons || []).length) pass('Manifest PWA dan ikon dapat dibaca');
 
 const premiumScript = './assets/js/medix-polish.js';
+const lkPdfScript = './assets/js/lk-pdf-export.js';
+if (!html.includes(lkPdfScript)) fail('Script ekspor PDF LK belum dimuat oleh index.html');
+else pass('Script ekspor PDF LK terhubung di index.html');
+const pdfExporter = read('assets/js/lk-pdf-export.js');
+if (!pdfExporter.includes('pdf.save(') || !pdfExporter.includes('html2canvas(staging') || !pdfExporter.includes('window.medixClosePrintSettings')) fail('Ekspor LK PDF langsung atau alur batal belum lengkap');
+else pass('Ekspor LK menghasilkan file PDF langsung dan tombol Batal menutup pengaturan');
 if (!html.includes(premiumScript)) fail('Script aksesibilitas premium belum dimuat oleh index.html');
 else pass('Script aksesibilitas premium terhubung di index.html');
 
@@ -198,6 +204,8 @@ const cacheVersion = sw.match(/medix-cache-v(\d+)/)?.[1];
 if (!cacheVersion || Number(cacheVersion) < 39) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
 else pass('Service worker memakai cache versi terbaru: v' + cacheVersion);
 if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
+if (!sw.includes(lkPdfScript)) fail('Script ekspor PDF LK belum dimasukkan ke APP_SHELL');
+else pass('Script ekspor PDF LK masuk ke APP_SHELL PWA');
 else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
 if (!sw.includes('./assets/css/medix-premium.css')) fail('Stylesheet premium belum dimasukkan ke APP_SHELL');
 else pass('Stylesheet premium masuk ke APP_SHELL PWA');
