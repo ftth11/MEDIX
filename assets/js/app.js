@@ -5856,7 +5856,8 @@ function renderMaintenanceHistory() {
             body.innerHTML=rows.slice(0,200).map(({t,item})=>{
                 const alat=dataAlat.find(a=>String(a.id)===String(t.alatId))||{};
                 const canOpen=!!t.lkId && (dataLembarKerja||[]).some(l=>String(l.id)===String(t.lkId));
-                const namaItem=t.namaItem||item.namaItem||'-', namaAlkes=t.namaAlkes||item.namaAlkes||'-', satuan=t.satuan||item.satuan||'';\n                return `<tr class="hover:bg-emerald-50/50"><td class="p-3 font-mono text-[10px]">${escBHP(t.tanggal||t.tanggalLk||'-')}</td><td class="p-3 font-mono font-bold text-indigo-700">${escBHP(t.noLk||'-')}</td><td class="p-3">${escBHP(alat.nama||t.alatId||'-')}<br><span class="text-[9px] text-slate-400">SN ${escBHP(alat.seri||'-')}</span></td><td class="p-3 font-bold">${escBHP(namaItem)}<br><span class="text-[9px] text-slate-500">${escBHP(namaAlkes)}</span></td><td class="p-3 text-center font-black">${angkaBHP(t.qty)} ${escBHP(satuan)}</td><td class="p-3">${escBHP(t.createdByNama||'-')}</td><td class="p-3 text-center">${canOpen?`<button type="button" onclick="bukaLembarKerjaDinamisDarlLog('${String(t.lkId).replace(/'/g,'&#39;')}')" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold text-[9px]">Lihat LK</button>`:'-'}</td></tr>`;
+                const namaItem=t.namaItem||item.namaItem||'-', namaAlkes=t.namaAlkes||item.namaAlkes||'-', satuan=t.satuan||item.satuan||'';
+                return `<tr class="hover:bg-emerald-50/50"><td class="p-3 font-mono text-[10px]">${escBHP(t.tanggal||t.tanggalLk||'-')}</td><td class="p-3 font-mono font-bold text-indigo-700">${escBHP(t.noLk||'-')}</td><td class="p-3">${escBHP(alat.nama||t.alatId||'-')}<br><span class="text-[9px] text-slate-400">SN ${escBHP(alat.seri||'-')}</span></td><td class="p-3 font-bold">${escBHP(namaItem)}<br><span class="text-[9px] text-slate-500">${escBHP(namaAlkes)}</span></td><td class="p-3 text-center font-black">${angkaBHP(t.qty)} ${escBHP(satuan)}</td><td class="p-3">${escBHP(t.createdByNama||'-')}</td><td class="p-3 text-center">${canOpen?`<button type="button" onclick="bukaLembarKerjaDinamisDarlLog('${String(t.lkId).replace(/'/g,'&#39;')}')" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold text-[9px]">Lihat LK</button>`:'-'}</td></tr>`;
             }).join('');
             if(rows.length>200){
                 body.insertAdjacentHTML('beforeend','<tr><td colspan="7" class="p-2 text-center text-[9px] text-slate-400">Menampilkan 200 transaksi terbaru. Gunakan pencarian untuk mempersempit hasil.</td></tr>');
@@ -5882,9 +5883,9 @@ function renderMaintenanceHistory() {
                     "No LK":t.noLk||'-',
                     "Alat Kesehatan":alat.nama||t.alatId||'-',
                     "SN":alat.seri||'-',
-                    "BHP / Aksesoris":item.namaItem||t.namaItem||'-',
-                    "Jenis":item.jenisItem||t.jenisItem||'-',
-                    "Spesifikasi":item.spesifikasi||'-',
+                    "BHP / Aksesoris":t.namaItem||item.namaItem||'-',
+                    "Jenis":t.jenisItem||item.jenisItem||'-',
+                    "Spesifikasi":t.spesifikasi||item.spesifikasi||'-',
                     "Qty":angkaBHP(t.qty),
                     "Satuan":t.satuan||item.satuan||'-',
                     "Teknisi":t.createdByNama||'-',
