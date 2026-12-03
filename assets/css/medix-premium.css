@@ -491,3 +491,59 @@ body.dark-mode .mx-ticket-filter-count{color:#afc4d4}
 /* Respect permission-driven visibility despite dashboard component specificity. */
 #tab-dashboard .mx-kpi-card.hidden,
 #tab-dashboard .mx-quick-grid button.hidden{display:none!important}
+
+
+/* Dashboard hero: high-contrast white typography on a deep medical-navy surface. */
+#dashboard-welcome {
+  background:linear-gradient(118deg,#10243f 0%,#123b59 54%,#075b68 100%) !important;
+  border:1px solid rgba(255,255,255,.22) !important;
+  color:#fff !important;
+}
+#dashboard-welcome h2,
+#dashboard-welcome p,
+#dashboard-welcome div,
+#dashboard-welcome span,
+#dashboard-welcome i,
+#dashboard-welcome strong {
+  color:#fff !important;
+}
+#dashboard-welcome .mx-eyebrow {
+  color:#fff !important;
+  letter-spacing:.12em;
+}
+#dashboard-welcome .mx-live-dot {
+  background:#5eead4 !important;
+  box-shadow:0 0 0 4px rgba(94,234,212,.18) !important;
+}
+#dashboard-welcome .mx-clock-card,
+#dashboard-welcome .mx-hero-actions button,
+#dashboard-welcome > div.relative > div:last-child {
+  background:rgba(255,255,255,.12) !important;
+  border:1px solid rgba(255,255,255,.24) !important;
+  color:#fff !important;
+  box-shadow:none !important;
+}
+#dashboard-welcome .mx-hero-actions button:hover {
+  background:rgba(255,255,255,.2) !important;
+}
+#dashboard-welcome .mx-hero-bottom {
+  border-top:1px solid rgba(255,255,255,.18) !important;
+}
+#dashboard-welcome .mx-clock-label,
+#dashboard-welcome #dashboard-live-date {
+  color:rgba(255,255,255,.88) !important;
+}
+
+/* LK PDF export staging area is rendered off-screen and never shown to the user. */
+#medix-lk-pdf-staging {
+  position:fixed !important;
+  left:-100000px !important;
+  top:0 !important;
+  width:794px !important;
+  max-width:794px !important;
+  height:auto !important;
+  overflow:visible !important;
+  z-index:-1 !important;
+  background:#fff !important;
+  color:#0f172a !important;
+}
