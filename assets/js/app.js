@@ -5913,7 +5913,41 @@ function renderMaintenanceHistory() {
             const opts=dataBHPItems.map(i=>`<option value="${escBHP(i.id)}" ${String(i.id)===String(itemId)?'selected':''}>${escBHP(i.namaAlkes)} — ${escBHP(i.namaItem)} (${escBHP(i.satuan)})</option>`).join('');
             m.innerHTML=`<form onsubmit="simpanTransaksiBHP(event)" class="bg-white w-full max-w-md rounded-2xl shadow-2xl"><div class="p-4 border-b font-black">${tipe==='IN'?'Stok Masuk':'Stok Keluar'}</div><div class="p-5 space-y-3 text-xs"><input type="hidden" id="bhp-tx-tipe" value="${tipe}"><label class="font-bold block">Item<select required id="bhp-tx-item" class="w-full border rounded-xl p-2.5 mt-1 bg-white"><option value="">-- Pilih Item --</option>${opts}</select></label><label class="font-bold block">Jumlah<input required min="0.01" step="0.01" type="number" id="bhp-tx-qty" value="1" class="w-full border rounded-xl p-2.5 mt-1"></label><label class="font-bold block">Tanggal<input required type="date" id="bhp-tx-tgl" value="${new Date().toISOString().slice(0,10)}" class="w-full border rounded-xl p-2.5 mt-1"></label><label class="font-bold block">Keterangan<input id="bhp-tx-ket" placeholder="Contoh: pembelian / pemakaian umum" class="w-full border rounded-xl p-2.5 mt-1"></label></div><div class="p-4 border-t bg-slate-50 flex justify-end gap-2"><button type="button" onclick="document.getElementById('modal-bhp-tx').remove()" class="px-4 py-2 rounded-xl bg-slate-200">Batal</button><button class="px-5 py-2 rounded-xl bg-blue-600 text-white font-bold">Simpan</button></div></form>`;
         }
-        async function simpanTransaksiBHP(e){e.preventDefault(); if(!izinMenu('bhp','edit')){showToast('Akses transaksi BHP tidak diberikan.','error');return;} const tipe=document.getElementById('bhp-tx-tipe').value,itemId=document.getElementById('bhp-tx-item').value,qty=angkaBHP(document.getElementById('bhp-tx-qty').value); if(!itemId||qty<=0)return; const ref=db.collection('bhpTransactions').doc(); try{await ref.set({itemId,tipe,qty,tanggal:document.getElementById('bhp-tx-tgl').value,keterangan:document.getElementById('bhp-tx-ket').value.trim(),sumber:'Manual',createdByUid:auth.currentUser?.uid||'',createdByNama:currentUserNama||'',createdAt:firebase.firestore.FieldValue.serverTimestamp()});document.getElementById('modal-bhp-tx')?.remove();showToast('Transaksi stok berhasil disimpan.','success');}catch(err){console.error('Simpan transaksi BHP gagal:',err); const msg=err?.code==='permission-denied' ? 'Firestore Rules menolak akses bhpTransactions. Tambahkan izin read/write untuk Admin/Teknisi.' : ('Gagal menyimpan transaksi: '+(err.message||err)); showToast(msg,'error');}}
+        async function simpanTransaksiBHP(e){
+            e.preventDefault();
+            if(!izinMenu('bhp','edit')){showToast('Akses transaksi BHP tidak diberikan.','error');return;}
+            const form=e.currentTarget, submitBtn=e.submitter||form?.querySelector('button[type="submit"],button:not([type])');
+            if(form?.dataset.saving==='1')return;
+            const tipe=String(document.getElementById('bhp-tx-tipe')?.value||'').toUpperCase();
+            const itemId=document.getElementById('bhp-tx-item')?.value||'';
+            const qty=angkaBHP(document.getElementById('bhp-tx-qty')?.value);
+            const tanggal=document.getElementById('bhp-tx-tgl')?.value||'';
+            const item=dataBHPItems.find(x=>String(x.id)===String(itemId));
+            if(!['IN','OUT'].includes(tipe)||!itemId||!item||!Number.isFinite(qty)||qty<=0||!tanggal){
+                showToast('Jenis transaksi, item, jumlah, dan tanggal wajib diisi dengan benar.','error');return;
+            }
+            if(tipe==='OUT'){
+                const available=getStokBHP(itemId).stok;
+                if(qty>available){
+                    showToast(`Stok tidak mencukupi. Tersedia ${available} ${item.satuan||''}, diminta ${qty} ${item.satuan||''}.`,'error');return;
+                }
+            }
+            if(form)form.dataset.saving='1';
+            if(submitBtn)submitBtn.disabled=true;
+            const ref=db.collection('bhpTransactions').doc();
+            try{
+                await ref.set({itemId,tipe,qty,tanggal,keterangan:document.getElementById('bhp-tx-ket')?.value.trim()||'',sumber:'Manual',createdByUid:auth.currentUser?.uid||'',createdByNama:currentUserNama||'',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+                document.getElementById('modal-bhp-tx')?.remove();
+                showToast('Transaksi stok berhasil disimpan.','success');
+            }catch(err){
+                console.error('Simpan transaksi BHP gagal:',err);
+                const msg=err?.code==='permission-denied'?'Firestore Rules menolak akses bhpTransactions. Tambahkan izin read/write untuk Admin/Teknisi.':('Gagal menyimpan transaksi: '+(err.message||err));
+                showToast(msg,'error');
+            }finally{
+                if(form)form.dataset.saving='0';
+                if(submitBtn?.isConnected)submitBtn.disabled=false;
+            }
+        }
         function populasikanDropdownBHPDiLK(filterText=''){
             const s=document.getElementById('dlk-bhp-item'); if(!s)return;
             const old=s.value; const q=String(filterText||document.getElementById('dlk-bhp-search')?.value||'').toLowerCase().trim();
@@ -5977,7 +6011,7 @@ function renderMaintenanceHistory() {
             renderBHPUsageLK(); document.getElementById('dlk-bhp-qty').value=1; document.getElementById('dlk-bhp-item').value=''; updateStokInfoBHPDiLK();
         }
         function hapusBHPDariLK(i){bhpUsageLK.splice(i,1);renderBHPUsageLK();}
-        function hitungStokTersediaBHP(itemId, excludeLkId=''){const s=getStokBHP(itemId);let out=0;dataBHPTransactions.filter(t=>String(t.itemId)===String(itemId)&&String(t.lkId||'')===String(excludeLkId)).forEach(t=>{if(String(t.tipe)==='OUT')out+=angkaBHP(t.qty);});return s.stok+out;}
+        function hitungStokTersediaBHP(itemId, excludeLkId=''){const s=getStokBHP(itemId);let out=0;dataBHPTransactions.filter(t=>String(t.itemId)===String(itemId)&&String(t.lkId||'')===String(excludeLkId)).forEach(t=>{if(String(t.tipe||'').toUpperCase()==='OUT')out+=angkaBHP(t.qty);});return s.stok+out;}
         function siapkanTransaksiBHPUntukLK(batch, lkId, noLk, alatId, tanggal, usage){usage.forEach(u=>{if(angkaBHP(u.qty)<=0)return;const ref=db.collection('bhpTransactions').doc();batch.set(ref,{itemId:u.itemId,tipe:'OUT',qty:angkaBHP(u.qty),tanggal,tanggalLk:tanggal,lkId,noLk,alatId,sumber:'LK',keterangan:`Pemakaian BHP pada ${noLk}`,createdByUid:auth.currentUser?.uid||'',createdByNama:currentUserNama||'',createdAt:firebase.firestore.FieldValue.serverTimestamp()});});}
         async function sinkronkanTransaksiBHPUntukLK(existingLkId, newUsage, batch, noLk, alatId, tanggal){
             // Hanya transaksi yang memang dibuat otomatis dari LK yang boleh
