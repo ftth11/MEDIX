@@ -113,6 +113,13 @@ if (!appLogic.includes(sidebarBhpRule) || !appLogic.includes("riwayat: izinMenu(
   pass('Navigasi BHP mengikuti izin bhp.read dan Dokumen mengikuti izin kalibrasi.read');
 }
 
+const equipmentListenerGate = appLogic.includes("if (izinMenu('equipment', 'read'))") && appLogic.includes("dataBukuPetunjuk = [];") && appLogic.includes("dataMaintenance = [];");
+const bhpListenerGate = appLogic.includes("if (izinMenu('bhp', 'read'))") && appLogic.includes("dataBHPItems = [];") && appLogic.includes("dataBHPTransactions = [];");
+if (!equipmentListenerGate) fail('Listener data teknis Equipment belum mengikuti izin equipment.read');
+else pass('Listener buku petunjuk dan histori maintenance hanya aktif untuk role berizin Equipment');
+if (!bhpListenerGate) fail('Listener stok dan transaksi BHP belum mengikuti izin bhp.read');
+else pass('Listener stok dan transaksi BHP hanya aktif untuk role berizin BHP');
+
 if (!appLogic.includes('function renderBottomNavigation') || !appLogic.includes("nav.querySelectorAll('button[data-tab]')")) {
   fail('Logika navigasi mobile berbasis role tidak ditemukan');
 } else {
@@ -133,7 +140,7 @@ for (const item of shell) {
   if (item !== '' && !exists(item)) fail('APP_SHELL service worker tidak ditemukan: ' + item);
 }
 if (shell.length) pass('Referensi APP_SHELL service worker tersedia');
-if (!sw.includes('medix-cache-v35')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
+if (!sw.includes('medix-cache-v36')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
 else pass('Service worker memakai cache versi terbaru: medix-cache-v35');
 if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
 else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
