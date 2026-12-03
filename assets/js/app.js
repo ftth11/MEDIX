@@ -4633,8 +4633,10 @@ function renderMaintenanceHistory() {
         }
 
         async function simpanPenuhIsianWorksheetDinamis() {
-            if (currentActiveRole === 'User') {
-                showToast('Akses ditolak! Akun User hanya dapat melihat Lembar Kerja.', 'error');
+            // Hak membuat LK mengikuti izin per akun, bukan nama role.
+            // Admin dapat memberi izin ini kepada User atau menonaktifkannya untuk Teknisi.
+            if (!izinMenu('lk', 'create')) {
+                showToast('Akses ditolak! Akun Anda tidak memiliki izin membuat Lembar Kerja.', 'error');
                 return;
             }
 
