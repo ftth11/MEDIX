@@ -110,6 +110,10 @@ const sidebarBhpRule = "const bhpAllowed = (canonicalRole(currentActiveRole) ===
 const centralizedBhpGuard = "if (menu === 'bhp') return (role === 'Admin' || role === 'Teknisi') && !!userAksesMenuArray?.bhp?.[action];";
 if (!appLogic.includes(centralizedBhpGuard)) fail('Pemeriksaan izin BHP belum membatasi role Admin/Teknisi pada handler inti');
 else pass('Seluruh aksi BHP dibatasi terpusat untuk Admin/Teknisi melalui izinMenu');
+const centralizedEquipmentGuard = "return (role === 'Admin' || role === 'Teknisi') && !!userAksesMenuArray?.equipment?.[action];";
+const equipmentHandlersUseCentralGuard = (appLogic.match(/izinMenu\('equipment', 'maintenance'\)/g) || []).length >= 3 && !appLogic.includes('userAksesMenuArray?.equipment?.maintenance');
+if (!appLogic.includes(centralizedEquipmentGuard) || !equipmentHandlersUseCentralGuard) fail('Form tambah, simpan, dan edit maintenance belum seluruhnya memakai izin equipment.maintenance terpusat');
+else pass('Form tambah, simpan, dan edit maintenance memakai izin equipment.maintenance terpusat');
 if (!appLogic.includes(sidebarBhpRule) || !appLogic.includes("riwayat: izinMenu('kalibrasi', 'read'),") || !appLogic.includes("docs: izinMenu('kalibrasi', 'read')") || !appLogic.includes("kalibrasi: 'kalibrasi'")) {
   fail('Navigasi BHP dan Dokumen belum mengikuti izin menu masing-masing');
 } else {
@@ -154,8 +158,9 @@ for (const item of shell) {
   if (item !== '' && !exists(item)) fail('APP_SHELL service worker tidak ditemukan: ' + item);
 }
 if (shell.length) pass('Referensi APP_SHELL service worker tersedia');
-if (!sw.includes('medix-cache-v38')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
-else pass('Service worker memakai cache versi terbaru: medix-cache-v35');
+const cacheVersion = sw.match(/medix-cache-v(\d+)/)?.[1];
+if (!cacheVersion || Number(cacheVersion) < 39) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
+else pass('Service worker memakai cache versi terbaru: v' + cacheVersion);
 if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
 else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
 if (!sw.includes('./assets/css/medix-premium.css')) fail('Stylesheet premium belum dimasukkan ke APP_SHELL');
