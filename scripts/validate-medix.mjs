@@ -107,6 +107,9 @@ if (!appLogic.includes("tanggal.getFullYear() !== year") || !appLogic.includes("
 }
 
 const sidebarBhpRule = "const bhpAllowed = (canonicalRole(currentActiveRole) === 'Admin' || canonicalRole(currentActiveRole) === 'Teknisi') && izinMenu('bhp', 'read');";
+const centralizedBhpGuard = "if (menu === 'bhp') return (role === 'Admin' || role === 'Teknisi') && !!userAksesMenuArray?.bhp?.[action];";
+if (!appLogic.includes(centralizedBhpGuard)) fail('Pemeriksaan izin BHP belum membatasi role Admin/Teknisi pada handler inti');
+else pass('Seluruh aksi BHP dibatasi terpusat untuk Admin/Teknisi melalui izinMenu');
 if (!appLogic.includes(sidebarBhpRule) || !appLogic.includes("riwayat: izinMenu('kalibrasi', 'read'),") || !appLogic.includes("docs: izinMenu('kalibrasi', 'read')") || !appLogic.includes("kalibrasi: 'kalibrasi'")) {
   fail('Navigasi BHP dan Dokumen belum mengikuti izin menu masing-masing');
 } else {
