@@ -2987,7 +2987,7 @@ function renderMaintenanceHistory() {
                 const masterImport = izinMenu('master', 'import');
                 const masterExport = izinMenu('master', 'export');
                 const ticketLapor = canonicalRole(currentActiveRole) === 'User' ? true : izinMenu('ticket', 'lapor');
-                const riwayatUpload = ['Admin','Teknisi'].includes(canonicalRole(currentActiveRole)) || izinMenu('riwayat', 'upload');
+                const riwayatUpload = izinMenu('kalibrasi', 'upload');
 
                 // Container tombol Master Data harus diambil di dalam scope login handler.
                 // Sebelumnya variabel ini dipakai tanpa deklarasi sehingga setiap login
@@ -5722,7 +5722,7 @@ function renderMaintenanceHistory() {
             
             tBody.innerHTML = docs.map(d => {
                 let tombolAksiHapus = "";
-                if (izinMenu('riwayat', 'hapus')) {
+                if (izinMenu('kalibrasi', 'hapus')) {
                     if (d.jenis === 'SOP / Buku Petunjuk') {
                         tombolAksiHapus = `<button onclick="hapusBukuPetunjuk('${d.id}')" class="bg-rose-50 text-rose-600 p-1.5 rounded-r-lg hover:bg-rose-100 transition border-l border-slate-200" title="Hapus Berkas"><i class="fa-solid fa-trash"></i></button>`;
                     } else {
@@ -6875,7 +6875,7 @@ function renderMaintenanceHistory() {
         }
 
         async function hapusDokumenPusatRiwayat(id, kol) { 
-            if (!izinMenu('riwayat', 'hapus')) { showToast('Anda tidak memiliki izin menghapus dokumen arsip.', 'error'); return; }
+            if (!izinMenu('kalibrasi', 'hapus')) { showToast('Anda tidak memiliki izin menghapus dokumen arsip.', 'error'); return; }
             if(currentActiveRole === 'User' && kol !== 'laporanKeluhanLog') { showToast("Akses ditolak!", "error"); return; }
             if(await showConfirmDialog("Hapus dokumen arsip ini?", { title: "Hapus Dokumen Arsip", okText: "Ya, Hapus", icon: "fa-trash-can" })) { db.collection(kol).doc(id).delete().then(() => showToast("Dokumen arsip dibersihkan!", "success")); } 
         }
@@ -7185,7 +7185,7 @@ function renderMaintenanceHistory() {
         }
 
         async function hapusBukuPetunjuk(id) {
-            if (!izinMenu('riwayat', 'hapus')) { showToast('Anda tidak memiliki izin menghapus buku petunjuk.', 'error'); return; }
+            if (!izinMenu('kalibrasi', 'hapus')) { showToast('Anda tidak memiliki izin menghapus buku petunjuk.', 'error'); return; }
             if(currentActiveRole === 'User') return;
             if(await showConfirmDialog("Hapus dokumen buku petunjuk ini?", { title: "Hapus Buku Petunjuk", okText: "Ya, Hapus", icon: "fa-book" })) { db.collection("bukuPetunjukAlat").doc(id).delete().then(() => { showToast("Dokumen berhasil dihapus!", "success"); }); }
         }
@@ -8152,7 +8152,7 @@ function renderMaintenanceHistory() {
 
         async function submitUploadBerkasUniversal(e) {
             e.preventDefault();
-            if (!(['Admin','Teknisi'].includes(canonicalRole(currentActiveRole)) || izinMenu('riwayat', 'upload')) || currentActiveRole === 'User') {
+            if (!izinMenu('kalibrasi', 'upload')) {
                 return showToast('Akses upload dokumen hanya tersedia untuk Admin/Teknisi.', 'error');
             }
 
