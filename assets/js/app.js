@@ -6310,6 +6310,9 @@ function renderMaintenanceHistory() {
                 return (role === 'Admin' || role === 'Teknisi') && !!userAksesMenuArray?.equipment?.[action];
             }
             if (menu === 'akun') return role === 'Admin' && !!userAksesMenuArray?.akun?.[action];
+            // BHP merupakan modul operasional khusus Admin/Teknisi. Batasi di
+            // pusat pemeriksaan izin agar tombol, listener, dan handler konsisten.
+            if (menu === 'bhp') return (role === 'Admin' || role === 'Teknisi') && !!userAksesMenuArray?.bhp?.[action];
             return !!userAksesMenuArray?.[menu]?.[action];
         }
 
