@@ -419,14 +419,21 @@ const firebaseConfig = {
                 }
             ));
 
-            firestoreUnsubscribers.push(db.collection("bukuPetunjukAlat").onSnapshot(
-                (querySnapshot) => {
-                    dataBukuPetunjuk = [];
-                    querySnapshot.forEach((doc) => dataBukuPetunjuk.push({ id: doc.id, ...doc.data() }));
-                    if (globalSelectedAlatIdForLog) bukaKartuPemeliharaan(globalSelectedAlatIdForLog);
-                },
-                (error) => console.error("Listener bukuPetunjukAlat gagal:", error)
-            ));
+            // Data teknis rinci hanya dimuat untuk role yang memiliki akses Equipment.
+            // Pembatasan listener ini mengurangi pembacaan yang tidak diperlukan;
+            // Firestore Security Rules tetap menjadi batas keamanan utama.
+            if (izinMenu('equipment', 'read')) {
+                firestoreUnsubscribers.push(db.collection("bukuPetunjukAlat").onSnapshot(
+                    (querySnapshot) => {
+                        dataBukuPetunjuk = [];
+                        querySnapshot.forEach((doc) => dataBukuPetunjuk.push({ id: doc.id, ...doc.data() }));
+                        if (globalSelectedAlatIdForLog) bukaKartuPemeliharaan(globalSelectedAlatIdForLog);
+                    },
+                    (error) => console.error("Listener bukuPetunjukAlat gagal:", error)
+                ));
+            } else {
+                dataBukuPetunjuk = [];
+            }
 
             const complaintLogQuery = currentActiveRole === 'User' && auth.currentUser
                 ? db.collection("laporanKeluhanLog").where("pelaporUid", "==", auth.currentUser.uid)
@@ -441,15 +448,19 @@ const firebaseConfig = {
                 (error) => console.error("Listener laporanKeluhanLog gagal:", error)
             ));
 
-            firestoreUnsubscribers.push(db.collection("maintenance").onSnapshot(
-                (querySnapshot) => {
-                    dataMaintenance = [];
-                    querySnapshot.forEach((doc) => dataMaintenance.push({ id: doc.id, ...doc.data() }));
-                    renderRekapanEMTable();
-                    renderMaintenanceHistory();
-                },
-                (error) => console.error("Listener maintenance gagal:", error)
-            ));
+            if (izinMenu('equipment', 'read')) {
+                firestoreUnsubscribers.push(db.collection("maintenance").onSnapshot(
+                    (querySnapshot) => {
+                        dataMaintenance = [];
+                        querySnapshot.forEach((doc) => dataMaintenance.push({ id: doc.id, ...doc.data() }));
+                        renderRekapanEMTable();
+                        renderMaintenanceHistory();
+                    },
+                    (error) => console.error("Listener maintenance gagal:", error)
+                ));
+            } else {
+                dataMaintenance = [];
+            }
 
             firestoreUnsubscribers.push(db.collection("lembarKerja").onSnapshot(
                 (querySnapshot) => {
@@ -466,28 +477,35 @@ const firebaseConfig = {
         },
                 (error) => console.error("Listener lembarKerja gagal:", error)
             ));
-            firestoreUnsubscribers.push(db.collection('bhpItems').onSnapshot(
-                (querySnapshot) => {
-                    dataBHPItems = [];
-                    querySnapshot.forEach(doc => dataBHPItems.push({ id: doc.id, ...doc.data() }));
-                    dataBHPItems.sort((a,b) => String(a.namaItem||'').localeCompare(String(b.namaItem||''), 'id', {sensitivity:'base'}));
-                    renderBHPTable();
-                    renderBHPRecapLK();
-                    populasikanDropdownBHPDiLK();
-                    updateStats();
-                },
-                (error) => console.error('Listener bhpItems gagal:', error)
-            ));
-            firestoreUnsubscribers.push(db.collection('bhpTransactions').onSnapshot(
-                (querySnapshot) => {
-                    dataBHPTransactions = [];
-                    querySnapshot.forEach(doc => dataBHPTransactions.push({ id: doc.id, ...doc.data() }));
-                    renderBHPTable();
-                    renderBHPRecapLK();
-                    updateStats();
-                },
-                (error) => console.error('Listener bhpTransactions gagal:', error)
-            ));
+            // User tidak memiliki hak BHP pada preset maupun menu akses.
+            // Jangan memasang listener stok/transaksi BHP untuk role tanpa izin.
+            if (izinMenu('bhp', 'read')) {
+                firestoreUnsubscribers.push(db.collection('bhpItems').onSnapshot(
+                    (querySnapshot) => {
+                        dataBHPItems = [];
+                        querySnapshot.forEach(doc => dataBHPItems.push({ id: doc.id, ...doc.data() }));
+                        dataBHPItems.sort((a,b) => String(a.namaItem||'').localeCompare(String(b.namaItem||''), 'id', {sensitivity:'base'}));
+                        renderBHPTable();
+                        renderBHPRecapLK();
+                        populasikanDropdownBHPDiLK();
+                        updateStats();
+                    },
+                    (error) => console.error('Listener bhpItems gagal:', error)
+                ));
+                firestoreUnsubscribers.push(db.collection('bhpTransactions').onSnapshot(
+                    (querySnapshot) => {
+                        dataBHPTransactions = [];
+                        querySnapshot.forEach(doc => dataBHPTransactions.push({ id: doc.id, ...doc.data() }));
+                        renderBHPTable();
+                        renderBHPRecapLK();
+                        updateStats();
+                    },
+                    (error) => console.error('Listener bhpTransactions gagal:', error)
+                ));
+            } else {
+                dataBHPItems = [];
+                dataBHPTransactions = [];
+            }
         }
 
         function gantiSubTabEM(tab) {
