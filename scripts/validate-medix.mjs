@@ -238,6 +238,15 @@ if (!app.includes('medixBuildQrValue(alat)') || !app.includes('medixBuildQrValue
   pass('Jalur label tetap menggunakan payload QR canonical');
 }
 
+
+const bhpSnapshotFn = appLogic.slice(appLogic.indexOf('function siapkanTransaksiBHPUntukLK'), appLogic.indexOf('async function sinkronkanTransaksiBHPUntukLK'));
+const manualBhpSnapshot = appLogic.slice(appLogic.indexOf('async function simpanTransaksiBHP'), appLogic.indexOf('function populasikanDropdownBHPDiLK'));
+if (!bhpSnapshotFn.includes('namaItem:u.namaItem') || !bhpSnapshotFn.includes('satuan:u.satuan') || !manualBhpSnapshot.includes('namaItem:item.namaItem') || !manualBhpSnapshot.includes('satuan:item.satuan') || !appLogic.includes('const namaItem=t.namaItem||item.namaItem')) {
+  fail('Transaksi BHP belum menyimpan dan menampilkan snapshot nama/satuan item agar histori stabil setelah master diedit');
+} else {
+  pass('Histori transaksi BHP menyimpan snapshot identitas item dan tetap konsisten setelah master diedit');
+}
+
 if (failures.length) {
   console.error('\\nVALIDATION FAILED');
   for (const failure of failures) console.error('- ' + failure);
