@@ -35,6 +35,12 @@ else pass('Script aksesibilitas premium terhubung di index.html');
 
 if (!html.includes('./assets/css/medix-premium.css')) fail('Stylesheet premium belum dimuat oleh index.html');
 else pass('Design system premium terhubung di index.html');
+
+const enterpriseKpis = ['asset-stat-total', 'asset-stat-ready', 'asset-stat-service', 'asset-stat-cal', 'ticket-stat-total', 'ticket-stat-open', 'ticket-stat-progress', 'ticket-stat-done', 'doc-stat-total', 'doc-stat-calibration', 'doc-stat-lk', 'doc-stat-sop'];
+for (const id of enterpriseKpis) {
+  if (!html.includes('id="' + id + '"')) fail('KPI modul enterprise tidak ditemukan: ' + id);
+}
+if (enterpriseKpis.every((id) => html.includes('id="' + id + '"'))) pass('KPI live untuk aset, service desk, dan dokumen tersedia');
 const navButtons = ['data-tab="dashboard"', 'data-tab="data-alat"', 'data-tab="ticket-system"', 'data-tab="more"'];
 for (const selector of navButtons) {
   if (!html.includes(selector)) fail('Tombol navigasi mobile tidak ditemukan: ' + selector);
@@ -42,6 +48,132 @@ for (const selector of navButtons) {
 if (navButtons.every((selector) => html.includes(selector))) pass('Struktur navigasi mobile tersedia');
 
 const appLogic = read('assets/js/app.js');
+for (const marker of ["'asset-stat-total': dataAlat.length", "'ticket-stat-total': dataTiket.length", "'doc-stat-total': docCountAll"]) {
+  if (!appLogic.includes(marker)) fail('Penghitung KPI berbasis data tidak ditemukan: ' + marker);
+}
+if (["'asset-stat-total': dataAlat.length", "'ticket-stat-total': dataTiket.length", "'doc-stat-total': docCountAll"].every((marker) => appLogic.includes(marker))) pass('KPI modul dihitung dari data aplikasi, bukan angka contoh');
+const emInsightMarkup = html.includes('id="em-insight-total"') && html.includes('id="em-insight-bars"');
+const emInsightLogic = appLogic.includes("const emDistribution = [") && appLogic.includes("emInsightBars.innerHTML");
+if (!emInsightMarkup || !emInsightLogic) fail('Visualisasi distribusi rekomendasi PM EM belum terhubung ke data');
+else pass('Visualisasi distribusi rekomendasi PM EM terhubung ke data live');
+
+if (!html.includes('id="bhp-rekap-bulan" onchange="renderBHPRecapLK()"') || !html.includes('id="bhp-rekap-tahun" onchange="renderBHPRecapLK()"') || !appLogic.includes("Number(dateMatch[1])!==selectedYear") || !appLogic.includes("Number(dateMatch[2])-1!==selectedMonth")) {
+  fail('Filter periode tabel rekapan BHP dari LK belum terhubung');
+} else {
+  pass('Filter periode bulanan tabel rekapan BHP dari LK aktif');
+}
+
+if (!appLogic.includes("hitungStokTersediaBHP(item.id, window._medixEditingLkId||'')") || !appLogic.includes("Sudah dicatat pada LK ini")) {
+  fail('Informasi stok BHP pada LK belum memperhitungkan transaksi LK yang sedang diedit');
+} else {
+  pass('Informasi stok BHP pada LK memperhitungkan alokasi LK yang sedang diedit');
+}
+
+const bhpSyncFn = appLogic.slice(appLogic.indexOf('async function sinkronkanTransaksiBHPUntukLK'), appLogic.indexOf('\n\n        function switchTab', appLogic.indexOf('async function sinkronkanTransaksiBHPUntukLK')));
+if (!bhpSyncFn.includes("String(oldData.sumber||'').toUpperCase()==='LK'") || !bhpSyncFn.includes('Array.isArray(newUsage)?newUsage:[]')) {
+  fail('Sinkronisasi BHP LK berisiko menghapus transaksi manual atau tidak menangani daftar pemakaian kosong');
+} else {
+  pass('Sinkronisasi BHP hanya mengganti transaksi sumber LK dan mendukung pemakaian kosong');
+}
+if (!appLogic.includes('if (Array.isArray(payload.bhpUsage)) {')) {
+  fail('Sinkronisasi transaksi BHP tidak dijalankan saat daftar pemakaian LK kosong');
+} else {
+  pass('Sinkronisasi transaksi BHP tetap dijalankan untuk membersihkan pemakaian lama saat LK dikoreksi');
+}
+
+if (!appLogic.includes("String(t.tipe||'').toUpperCase()==='OUT'")) {
+  fail('Perhitungan stok tersedia untuk LK belum konsisten membaca tipe transaksi OUT');
+} else {
+  pass('Perhitungan stok tersedia membaca tipe transaksi OUT secara konsisten');
+}
+const manualBhpSave = appLogic.slice(appLogic.indexOf('async function simpanTransaksiBHP'), appLogic.indexOf('function populasikanDropdownBHPDiLK', appLogic.indexOf('async function simpanTransaksiBHP')));
+if (!manualBhpSave.includes("if(form?.dataset.saving==='1')return") || !manualBhpSave.includes("if(tipe==='OUT')") || !manualBhpSave.includes("if(qty>available)")) {
+  fail('Transaksi keluar manual BHP belum mencegah submit ganda atau pengeluaran melebihi stok');
+} else {
+  pass('Transaksi manual BHP mencegah submit ganda dan menolak stok keluar melebihi stok tersedia');
+}
+
+const masterBhpSave = appLogic.slice(appLogic.indexOf('async function simpanMasterBHP'), appLogic.indexOf('function bukaModalTransaksiBHP', appLogic.indexOf('async function simpanMasterBHP')));
+if (!appLogic.includes('const hasHistory=!!item&&dataBHPTransactions.some') || !masterBhpSave.includes('hasHistory?angkaBHP(oldItem.stokAwal)') || !masterBhpSave.includes('hasHistory?String(oldItem.satuan||\'PCS\')')) {
+  fail('Master BHP belum melindungi stok awal dan satuan setelah transaksi tercatat');
+} else {
+  pass('Master BHP mengunci stok awal dan satuan setelah histori transaksi tersedia');
+}
+if (!masterBhpSave.includes('stokAwal<0') || !masterBhpSave.includes('stokMinimum<0')) {
+  fail('Validasi master BHP belum menolak nilai stok negatif');
+} else {
+  pass('Master BHP menolak nilai stok awal/minimum negatif');
+}
+
+if (!html.includes('id="ticket-filter-search"') || !html.includes('id="ticket-filter-status"') || !html.includes('id="ticket-filter-from"') || !html.includes('id="ticket-filter-to"') || !html.includes('value="Menunggu Tindakan"') || !appLogic.includes('function resetFilterTiket()') || !appLogic.includes('reportDate>=fromDate') || !appLogic.includes('reportDate<=toDate') || !appLogic.includes('invalidDateRange')) {
+  fail('Pencarian, status, dan rentang tanggal trouble ticket belum lengkap');
+} else {
+  pass('Pencarian, status, dan rentang tanggal trouble ticket terhubung');
+}
+if (!appLogic.includes('const fotoBeforeArg=escapeHtmlEquipment(JSON.stringify(String(t.fotoBefore||\'\')))') || !appLogic.includes('const safe = v => escapeHtmlEquipment(String(v ?? \'-\'))') || !appLogic.includes('const fotoSrc=/^(data:image') || !appLogic.includes('onclick="bukaDetailTiket(') || !html.includes('id="ticket-detail-sheet"') || !html.includes('id="ticket-detail-content"')) {
+  fail('Keamanan output atau akses detail trouble ticket belum lengkap');
+} else {
+  pass('Output aman dan panel detail trouble ticket dapat diakses dari daftar');
+}
+if (!html.includes('onchange="renderRekapanPMTable()"') || !html.includes('Tanggal Jadwal Tahun Terpilih') || !appLogic.includes('const selectedYear = Number(document.getElementById(\'filter-rekapan-pm-tahun\')') || !appLogic.includes('getJadwalPMUntukAsset(item, index, selectedYear)') || !appLogic.includes('Lengkapi penilaian EM')) {
+  fail('Jadwal PM tahunan belum ditampilkan berdasarkan tahun terpilih');
+} else {
+  pass('Tabel Equipment Management menampilkan tanggal PM sesuai tahun terpilih');
+}
+if (!appLogic.includes("jenis !== 'preventive maintenance'") || !appLogic.includes("const isPreventive = /^(preventive maintenance|preventive|pemeliharaan preventif|pm)$/i.test(jenis)") || !appLogic.includes("if (!isPreventive) return;")) {
+  fail('Rekapan EM masih berpotensi menghitung Corrective Maintenance/Inspection sebagai realisasi PM');
+} else {
+  pass('Rekapan target EM hanya menghitung realisasi Preventive Maintenance; aktivitas lain tetap di histori');
+}
+if (!appLogic.includes('tambahBulanTanggal(acuan, interval * i)') || appLogic.includes('tambahBulanTanggal(acuan, interval * (i + 1))') || !appLogic.includes('Array.from({length:6},(_,offset)=>currentYear+offset)')) {
+  fail('Siklus PM tahunan belum dimulai dari Januari atau pilihan tahun rencana belum tersedia');
+} else {
+  pass('Siklus PM dimulai Januari dengan jumlah target 3/2/1 per tahun dan pilihan rencana enam tahun');
+}
+if (!html.includes('id="medix-lk-pdf-integrity"') || !html.includes('id="medix-lk-pdf-addendum-save"') || !appLogic.includes("record.pdfSha256") || !appLogic.includes("saveBtn?.dataset.busy === '1'") || !appLogic.includes("finally {\n                if (saveBtn)")) {
+  fail('Metadata integritas PDF atau pengunci submit addendum LK belum lengkap');
+} else {
+  pass('Viewer LK menampilkan metadata integritas PDF dan mencegah addendum terkirim ganda');
+}
+
+if (!appLogic.includes("tanggal.getFullYear() !== year") || !appLogic.includes("dashboard-trend-year")) {
+  fail('Grafik tren corrective maintenance belum dibatasi ke tahun berjalan');
+} else {
+  pass('Grafik tren corrective maintenance menggunakan tahun berjalan');
+}
+
+const sidebarBhpRule = "const bhpAllowed = (canonicalRole(currentActiveRole) === 'Admin' || canonicalRole(currentActiveRole) === 'Teknisi') && izinMenu('bhp', 'read');";
+const centralizedBhpGuard = "if (menu === 'bhp') return (role === 'Admin' || role === 'Teknisi') && !!userAksesMenuArray?.bhp?.[action];";
+if (!appLogic.includes(centralizedBhpGuard)) fail('Pemeriksaan izin BHP belum membatasi role Admin/Teknisi pada handler inti');
+else pass('Seluruh aksi BHP dibatasi terpusat untuk Admin/Teknisi melalui izinMenu');
+const centralizedEquipmentGuard = "return (role === 'Admin' || role === 'Teknisi') && !!userAksesMenuArray?.equipment?.[action];";
+const equipmentHandlersUseCentralGuard = (appLogic.match(/izinMenu\('equipment', 'maintenance'\)/g) || []).length >= 3 && !appLogic.includes('userAksesMenuArray?.equipment?.maintenance');
+if (!appLogic.includes(centralizedEquipmentGuard) || !equipmentHandlersUseCentralGuard) fail('Form tambah, simpan, dan edit maintenance belum seluruhnya memakai izin equipment.maintenance terpusat');
+else pass('Form tambah, simpan, dan edit maintenance memakai izin equipment.maintenance terpusat');
+if (!appLogic.includes(sidebarBhpRule) || !appLogic.includes("riwayat: izinMenu('kalibrasi', 'read'),") || !appLogic.includes("docs: izinMenu('kalibrasi', 'read')") || !appLogic.includes("kalibrasi: 'kalibrasi'")) {
+  fail('Navigasi BHP dan Dokumen belum mengikuti izin menu masing-masing');
+} else {
+  pass('Navigasi BHP mengikuti izin bhp.read dan Dokumen mengikuti izin kalibrasi.read');
+}
+
+const lkCreatePermission = appLogic.includes("if (!izinMenu('lk', 'create'))") && !appLogic.includes("if (currentActiveRole === 'User') {\n                showToast('Akses ditolak! Akun User hanya dapat melihat Lembar Kerja.'");
+if (!lkCreatePermission) fail('Handler simpan LK belum mengikuti izin lk.create per akun');
+else pass('Pembuatan LK mengikuti izin lk.create tanpa membatasi berdasarkan nama role');
+
+const documentUploadPermission = appLogic.includes("const riwayatUpload = izinMenu('kalibrasi', 'upload');") && appLogic.includes("if (!izinMenu('kalibrasi', 'upload'))");
+const documentDeletePermission = appLogic.includes("if (izinMenu('kalibrasi', 'hapus'))") && appLogic.includes("if (!izinMenu('kalibrasi', 'hapus')) { showToast('Anda tidak memiliki izin menghapus dokumen arsip.");
+if (!documentUploadPermission) fail('Aksi upload arsip belum konsisten memakai izin kalibrasi.upload');
+else pass('Upload arsip mengikuti izin kalibrasi.upload pada tombol dan handler');
+if (!documentDeletePermission) fail('Aksi hapus arsip belum konsisten memakai izin kalibrasi.hapus');
+else pass('Penghapusan arsip mengikuti izin kalibrasi.hapus pada tombol dan handler');
+
+const equipmentListenerGate = appLogic.includes("if (izinMenu('equipment', 'read'))") && appLogic.includes("dataBukuPetunjuk = [];") && appLogic.includes("dataMaintenance = [];");
+const bhpListenerGate = appLogic.includes("if (izinMenu('bhp', 'read'))") && appLogic.includes("dataBHPItems = [];") && appLogic.includes("dataBHPTransactions = [];");
+if (!equipmentListenerGate) fail('Listener data teknis Equipment belum mengikuti izin equipment.read');
+else pass('Listener buku petunjuk dan histori maintenance hanya aktif untuk role berizin Equipment');
+if (!bhpListenerGate) fail('Listener stok dan transaksi BHP belum mengikuti izin bhp.read');
+else pass('Listener stok dan transaksi BHP hanya aktif untuk role berizin BHP');
+
 if (!appLogic.includes('function renderBottomNavigation') || !appLogic.includes("nav.querySelectorAll('button[data-tab]')")) {
   fail('Logika navigasi mobile berbasis role tidak ditemukan');
 } else {
@@ -62,8 +194,9 @@ for (const item of shell) {
   if (item !== '' && !exists(item)) fail('APP_SHELL service worker tidak ditemukan: ' + item);
 }
 if (shell.length) pass('Referensi APP_SHELL service worker tersedia');
-if (!sw.includes('medix-cache-v14')) fail('Versi cache service worker belum dinaikkan ke medix-cache-v14');
-else pass('Service worker memakai cache versi terbaru');
+const cacheVersion = sw.match(/medix-cache-v(\d+)/)?.[1];
+if (!cacheVersion || Number(cacheVersion) < 39) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
+else pass('Service worker memakai cache versi terbaru: v' + cacheVersion);
 if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
 else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
 if (!sw.includes('./assets/css/medix-premium.css')) fail('Stylesheet premium belum dimasukkan ke APP_SHELL');
@@ -103,6 +236,15 @@ if (!app.includes('medixBuildQrValue(alat)') || !app.includes('medixBuildQrValue
   fail('Payload QR canonical tidak ditemukan pada jalur label');
 } else {
   pass('Jalur label tetap menggunakan payload QR canonical');
+}
+
+
+const bhpSnapshotFn = appLogic.slice(appLogic.indexOf('function siapkanTransaksiBHPUntukLK'), appLogic.indexOf('async function sinkronkanTransaksiBHPUntukLK'));
+const manualBhpSnapshot = appLogic.slice(appLogic.indexOf('async function simpanTransaksiBHP'), appLogic.indexOf('function populasikanDropdownBHPDiLK'));
+if (!bhpSnapshotFn.includes('namaItem:u.namaItem') || !bhpSnapshotFn.includes('satuan:u.satuan') || !manualBhpSnapshot.includes('namaItem:item.namaItem') || !manualBhpSnapshot.includes('satuan:item.satuan') || !appLogic.includes('const namaItem=t.namaItem||item.namaItem') || !appLogic.includes('"BHP / Aksesoris":t.namaItem||item.namaItem') || !appLogic.includes('escBHP(u.namaItem||item.namaItem') || !appLogic.includes('spesifikasi:item.spesifikasi||')) {
+  fail('Transaksi BHP belum menyimpan dan menampilkan snapshot nama/satuan item agar histori stabil setelah master diedit');
+} else {
+  pass('Histori transaksi BHP menyimpan snapshot identitas item dan tetap konsisten setelah master diedit');
 }
 
 if (failures.length) {

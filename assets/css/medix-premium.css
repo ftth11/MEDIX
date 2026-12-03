@@ -182,3 +182,312 @@ body.dark-mode #app-sidebar #sidebar-footer-name{color:#ffffff!important}
 body.dark-mode #app-sidebar #sidebar-role-badge,
 body.dark-mode #app-sidebar #sidebar-footer-role{color:#99f6e4!important}
 body.dark-mode #app-sidebar .medix-sidebar-footer p{color:#c0d0dc!important}
+
+
+/* ==========================================================
+   MEDIX ENTERPRISE WORKSPACE — Dashboard structural redesign
+   ========================================================== */
+#tab-dashboard.medix-dashboard{display:flex;flex-direction:column;gap:26px;color:var(--mx-text)}
+#tab-dashboard .mx-dashboard-hero{isolation:isolate;min-height:270px;padding:30px 34px 18px;border-radius:24px;background:linear-gradient(115deg,#10283f 0%,#173e59 48%,#087e7a 100%);color:#f8fbff;box-shadow:0 22px 52px rgba(16,40,63,.19);border:1px solid rgba(255,255,255,.12)}
+#tab-dashboard .mx-hero-orb{position:absolute;border-radius:999px;pointer-events:none;z-index:-1}
+#tab-dashboard .mx-hero-orb-one{width:300px;height:300px;right:13%;top:-190px;background:rgba(45,212,191,.19);filter:blur(3px)}
+#tab-dashboard .mx-hero-orb-two{width:210px;height:210px;right:-70px;bottom:-125px;background:rgba(217,183,120,.16);filter:blur(4px)}
+#tab-dashboard .mx-hero-content{display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:200px;position:relative;z-index:1}
+#tab-dashboard .mx-eyebrow{display:flex;align-items:center;gap:9px;color:#8ce5d8;font-size:10px;font-weight:850;letter-spacing:.17em}
+#tab-dashboard .mx-live-dot{width:8px;height:8px;border-radius:50%;background:#55e0b9;box-shadow:0 0 0 5px rgba(85,224,185,.13)}
+#tab-dashboard .mx-hero-content h2{font-size:clamp(25px,3vw,36px);font-weight:850;letter-spacing:-.04em;color:#fff!important;margin:16px 0 7px;line-height:1.15}
+#tab-dashboard .mx-hero-content h2 span{color:#9be8dc!important}
+#tab-dashboard .mx-hero-content p{font-size:13px;color:#c6d8e3!important;font-weight:450;max-width:590px}
+#tab-dashboard .mx-hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:17px;color:#b7d4df;font-size:10px;font-weight:650}
+#tab-dashboard .mx-hero-meta span{display:flex;align-items:center;gap:7px}
+#tab-dashboard .mx-hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+#tab-dashboard .mx-hero-actions button{display:inline-flex;align-items:center;gap:9px;padding:11px 15px;border-radius:10px;background:#f4c982;color:#18354a;font-size:11px;font-weight:850;box-shadow:0 5px 14px rgba(0,0,0,.12)}
+#tab-dashboard .mx-hero-actions button.mx-hero-secondary{background:rgba(255,255,255,.1);color:#f2fbff;border:1px solid rgba(255,255,255,.22);box-shadow:none}
+#tab-dashboard .mx-clock-card{display:flex;align-items:center;gap:13px;padding:17px 19px;min-width:245px;border:1px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(7,29,48,.25);backdrop-filter:blur(12px)}
+#tab-dashboard .mx-clock-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:rgba(255,255,255,.12);color:#9be8dc;font-size:18px}
+#tab-dashboard .mx-clock-card>div:last-child{display:flex;flex-direction:column;gap:3px}
+#tab-dashboard .mx-clock-label{font-size:8px;font-weight:850;letter-spacing:.15em;color:#9dc5d0}
+#tab-dashboard #dashboard-live-time{font-size:22px;font-weight:850;letter-spacing:-.035em;color:#fff!important;font-variant-numeric:tabular-nums}
+#tab-dashboard #dashboard-live-date{font-size:10px;color:#c5d8e2!important;font-weight:600}
+#tab-dashboard .mx-hero-bottom{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.13);padding-top:13px;margin-top:8px;color:#a9c5d1;font-size:9px;font-weight:650;letter-spacing:.04em}
+#tab-dashboard .mx-hero-bottom i{color:#8ce5d8;margin-right:6px}
+#tab-dashboard .mx-section-block{display:flex;flex-direction:column;gap:15px}
+#tab-dashboard .mx-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+#tab-dashboard .mx-section-kicker{font-size:9px;font-weight:900;letter-spacing:.17em;color:#0d9488}
+#tab-dashboard .mx-section-heading h3,#tab-dashboard .mx-quick-actions h3{font-size:20px;font-weight:850;letter-spacing:-.035em;color:#17364d!important;margin:3px 0}
+#tab-dashboard .mx-section-heading p{font-size:11px;color:#718395!important;font-weight:500}
+#tab-dashboard .mx-updated-label{font-size:9px;color:#16856f;background:#e8f7f2;border:1px solid #cceee3;border-radius:999px;padding:7px 11px;font-weight:750;white-space:nowrap}
+#tab-dashboard .mx-updated-label i{margin-right:5px}
+#tab-dashboard .mx-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+#tab-dashboard .mx-kpi-card{position:relative;min-height:148px;padding:17px 18px 14px;border:1px solid #e2eaf0;border-radius:17px;background:#fff;display:flex;flex-direction:column;align-items:flex-start;text-align:left;box-shadow:0 5px 18px rgba(16,40,63,.045);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;overflow:hidden}
+#tab-dashboard .mx-kpi-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--mx-accent,#0d9488)}
+#tab-dashboard .mx-kpi-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(16,40,63,.1);border-color:var(--mx-accent,#0d9488)}
+#tab-dashboard .mx-kpi-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:var(--mx-tint,#e8f7f4);color:var(--mx-accent,#0d9488);font-size:15px;margin-bottom:12px}
+#tab-dashboard .mx-kpi-label{font-size:10px;color:#6b7f8f;font-weight:800;letter-spacing:.035em}
+#tab-dashboard .mx-kpi-card>strong{font-size:31px;line-height:1.1;color:#17364d;font-weight:900;letter-spacing:-.045em;margin-top:4px;font-variant-numeric:tabular-nums}
+#tab-dashboard .mx-kpi-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;font-size:9px;color:#8a9aa7;font-weight:600;margin-top:9px}
+#tab-dashboard .mx-kpi-navy{--mx-accent:#234a68;--mx-tint:#eaf1f6}
+#tab-dashboard .mx-kpi-green{--mx-accent:#15956f;--mx-tint:#e8f7f0}
+#tab-dashboard .mx-kpi-red{--mx-accent:#d94d61;--mx-tint:#fff0f1}
+#tab-dashboard .mx-kpi-blue{--mx-accent:#4779bd;--mx-tint:#edf3fc}
+#tab-dashboard .mx-kpi-teal{--mx-accent:#0d9488;--mx-tint:#e6f7f5}
+#tab-dashboard .mx-kpi-gold{--mx-accent:#b9873d;--mx-tint:#fbf4e7}
+#tab-dashboard .mx-quick-actions{display:flex;align-items:center;gap:25px;padding:17px 20px;border:1px solid #e1e9ef;border-radius:18px;background:linear-gradient(105deg,#fff 0%,#f8fbfc 100%);box-shadow:0 5px 18px rgba(16,40,63,.035)}
+#tab-dashboard .mx-quick-actions>div:first-child{min-width:155px}
+#tab-dashboard .mx-quick-actions h3{font-size:16px;margin-top:3px}
+#tab-dashboard .mx-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;flex:1}
+#tab-dashboard .mx-quick-grid button{display:flex;align-items:center;gap:9px;min-width:0;padding:10px;border:1px solid #e7edf1;border-radius:12px;background:#fff;text-align:left;transition:.18s ease}
+#tab-dashboard .mx-quick-grid button:hover{border-color:#9ddbd2;background:#f4fbf9;transform:translateY(-2px)}
+#tab-dashboard .mx-quick-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:#e5f5f1;color:#0c8b7e}
+#tab-dashboard .mx-quick-icon.mx-quick-amber{background:#fff3df;color:#c1842e}
+#tab-dashboard .mx-quick-icon.mx-quick-blue{background:#eaf1fc;color:#4d78b8}
+#tab-dashboard .mx-quick-icon.mx-quick-violet{background:#f1edfb;color:#8064b4}
+#tab-dashboard .mx-quick-grid button>span:nth-child(2){display:flex;flex-direction:column;min-width:0;gap:2px}
+#tab-dashboard .mx-quick-grid b{font-size:10px;color:#29465b;font-weight:850}
+#tab-dashboard .mx-quick-grid small{font-size:8px;color:#8796a2;white-space:nowrap}
+#tab-dashboard .mx-quick-grid button>i{margin-left:auto;color:#a4b2bc;font-size:9px}
+#tab-dashboard .mx-analytics-grid{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(0,1.6fr);gap:14px}
+#tab-dashboard .mx-chart-card{min-width:0;padding:18px 19px;border:1px solid #e1e9ef;border-radius:18px;background:#fff;box-shadow:0 6px 20px rgba(16,40,63,.045)}
+#tab-dashboard .mx-chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#tab-dashboard .mx-chart-head>div{display:flex;align-items:center;gap:10px}
+#tab-dashboard .mx-chart-icon{width:35px;height:35px;border-radius:11px;background:#e7f6f0;color:#15956f;display:grid;place-items:center}
+#tab-dashboard .mx-chart-icon.mx-chart-icon-blue{background:#edf3fc;color:#4779bd}
+#tab-dashboard .mx-chart-head h4{font-size:12px;font-weight:850;color:#25445a!important;margin:0}
+#tab-dashboard .mx-chart-head p{font-size:9px;color:#8796a2!important;font-weight:550;margin-top:3px}
+#tab-dashboard .mx-chart-tag{font-size:8px;font-weight:850;letter-spacing:.1em;color:#77909d;background:#f2f6f8;border-radius:999px;padding:6px 8px}
+#tab-dashboard .mx-chart-canvas{position:relative;width:100%;min-width:0}
+#tab-dashboard .mx-chart-donut{height:230px;display:flex;align-items:center;justify-content:center;padding:10px}
+#tab-dashboard .mx-chart-bars{height:270px;margin-top:12px}
+#tab-dashboard .mx-chart-foot{border-top:1px solid #edf1f4;padding-top:11px;text-align:center;color:#91a0aa;font-size:9px;font-weight:550}
+#tab-dashboard .mx-chart-trend{padding:12px 18px}
+#tab-dashboard .mx-chart-line{height:260px}
+#tab-dashboard .mx-text-action{font-size:10px;font-weight:800;color:#0b887d;white-space:nowrap}
+#tab-dashboard .mx-dashboard-footer{display:flex;justify-content:space-between;gap:12px;padding:12px 2px 2px;border-top:1px solid #e3eaef;color:#93a1ab;font-size:9px;font-weight:650;letter-spacing:.04em}
+body.dark-mode #tab-dashboard .mx-section-heading h3,body.dark-mode #tab-dashboard .mx-quick-actions h3{color:#e6f0f5!important}
+body.dark-mode #tab-dashboard .mx-section-heading p{color:#9fb0bc!important}
+body.dark-mode #tab-dashboard .mx-kpi-card,body.dark-mode #tab-dashboard .mx-chart-card{background:#14283a;border-color:#294458}
+body.dark-mode #tab-dashboard .mx-kpi-card>strong,body.dark-mode #tab-dashboard .mx-chart-head h4{color:#edf6fa!important}
+body.dark-mode #tab-dashboard .mx-kpi-label,body.dark-mode #tab-dashboard .mx-kpi-foot,body.dark-mode #tab-dashboard .mx-chart-head p{color:#a9bac5!important}
+body.dark-mode #tab-dashboard .mx-quick-actions{background:#14283a;border-color:#294458}
+body.dark-mode #tab-dashboard .mx-quick-grid button{background:#1a3449;border-color:#315066}
+body.dark-mode #tab-dashboard .mx-quick-grid b{color:#e7f1f5}
+body.dark-mode #tab-dashboard .mx-quick-grid small{color:#a8bac6}
+body.dark-mode #tab-dashboard .mx-chart-tag{background:#20394c;color:#b9cbd5}
+body.dark-mode #tab-dashboard .mx-chart-foot,body.dark-mode #tab-dashboard .mx-dashboard-footer{border-color:#294458;color:#9fb0bc}
+body.dark-mode #tab-dashboard .mx-updated-label{background:#153d38;border-color:#23645a;color:#8ce5d8}
+@media(max-width:1100px){#tab-dashboard .mx-kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#tab-dashboard .mx-quick-actions{align-items:flex-start;flex-direction:column;gap:12px}#tab-dashboard .mx-quick-grid{width:100%}}
+@media(max-width:760px){#tab-dashboard .mx-dashboard-hero{padding:23px 20px 15px;border-radius:19px}#tab-dashboard .mx-hero-content{align-items:stretch;flex-direction:column;gap:18px}#tab-dashboard .mx-clock-card{min-width:0;width:100%}#tab-dashboard .mx-hero-bottom{font-size:8px}#tab-dashboard .mx-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#tab-dashboard .mx-kpi-card{min-height:137px;padding:13px}#tab-dashboard .mx-kpi-card>strong{font-size:27px}#tab-dashboard .mx-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#tab-dashboard .mx-analytics-grid{grid-template-columns:1fr}#tab-dashboard .mx-chart-bars{height:240px}#tab-dashboard .mx-chart-line{height:220px}#tab-dashboard .mx-section-heading{align-items:flex-start;flex-direction:column}#tab-dashboard .mx-updated-label{white-space:normal}}
+@media(max-width:390px){#tab-dashboard .mx-hero-actions{flex-direction:column;align-items:stretch}#tab-dashboard .mx-hero-actions button{justify-content:center}#tab-dashboard .mx-quick-grid button{padding:8px;gap:7px}#tab-dashboard .mx-quick-grid small{white-space:normal}}
+
+
+/* Enterprise navigation taxonomy */
+#app-sidebar .mx-sidebar-nav{padding-top:14px!important;padding-bottom:22px!important}
+#app-sidebar .mx-nav-group-label{padding:13px 12px 5px;color:#8ca6b7;font-size:8px;font-weight:900;letter-spacing:.16em;line-height:1.2}
+#app-sidebar .mx-nav-group-label:first-child{padding-top:5px}
+#app-sidebar .sidebar-item{min-height:43px;padding-top:10px!important;padding-bottom:10px!important;font-size:11px}
+#app-sidebar .sidebar-item span{white-space:normal;line-height:1.25}
+body.dark-mode #app-sidebar .mx-nav-group-label{color:#91aabd}
+
+
+/* Asset register page components */
+#tab-data-alat.medix-module-page{display:flex;flex-direction:column;gap:18px}
+#tab-data-alat .mx-module-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 28px;border-radius:20px;background:linear-gradient(110deg,#edf5f8,#f5fbfa);border:1px solid #dce9ed}
+#tab-data-alat .mx-module-hero h2{font-size:25px;font-weight:900;letter-spacing:-.04em;color:#17364d!important;margin:5px 0}
+#tab-data-alat .mx-module-hero p{font-size:11px;color:#6c8190!important;font-weight:550}
+#tab-data-alat .mx-module-hero-icon{width:55px;height:55px;display:grid;place-items:center;border-radius:16px;background:#fff;color:#0d9488;font-size:22px;box-shadow:0 6px 18px rgba(16,40,63,.08)}
+#tab-data-alat .mx-module-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+#tab-data-alat .mx-module-title{display:flex;align-items:center;gap:11px}
+#tab-data-alat .mx-module-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#e7f6f2;color:#0d9488}
+#tab-data-alat .mx-module-title h3{font-size:14px;font-weight:850;color:#24445a!important;margin:0}
+#tab-data-alat .mx-module-title p{font-size:9px;color:#8797a2!important;margin-top:3px}
+#tab-data-alat .mx-master-filter-panel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px;border:1px solid #e1e9ef;border-radius:15px;background:#fff;box-shadow:0 4px 15px rgba(16,40,63,.035)}
+#tab-data-alat .mx-master-search{display:flex;align-items:center;gap:9px;flex:1 1 300px;min-width:220px;padding:0 12px;border:1px solid #dce5eb;border-radius:10px;background:#f9fbfc;color:#8496a3}
+#tab-data-alat .mx-master-search input{width:100%;min-width:0;height:40px;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;font-size:10px!important}
+#tab-data-alat .mx-master-status-filter{display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid #dce5eb;border-radius:10px;background:#fff}
+#tab-data-alat .mx-master-status-filter span{font-size:9px;color:#718391;font-weight:750;white-space:nowrap}
+#tab-data-alat .mx-master-status-filter select{height:40px;border:0!important;box-shadow:none!important;background:transparent!important;font-size:10px!important;min-width:135px}
+#tab-data-alat .mx-master-reset{height:40px;padding:0 12px;border-radius:10px;background:#edf4f6;color:#446174;font-size:10px;font-weight:800}
+#tab-data-alat .mx-master-count{font-size:9px;font-weight:800;color:#0d887d;white-space:nowrap;padding:0 5px}
+#tab-data-alat .mx-master-table-card{overflow:hidden;border:1px solid #e0e8ed;border-radius:18px;background:#fff;box-shadow:0 7px 22px rgba(16,40,63,.045)}
+#tab-data-alat .mx-master-table-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 19px;border-bottom:1px solid #e9eff2}
+#tab-data-alat .mx-master-table-heading h3{font-size:12px;font-weight:850;color:#29475b!important;margin:0}
+#tab-data-alat .mx-master-table-heading p{font-size:9px;color:#8999a4!important;margin-top:3px}
+#tab-data-alat .mx-master-table-heading>span{font-size:8px;font-weight:850;color:#6e8a98;background:#f0f6f7;border-radius:999px;padding:7px 10px}
+#tab-data-alat table thead th{background:#f0f5f7!important;color:#355267!important;font-size:9px!important;letter-spacing:.045em}
+#tab-data-alat table tbody tr:hover{background:#f2faf8!important}
+#tab-data-alat .mx-master-table-footer{display:flex;justify-content:space-between;gap:12px;padding:11px 17px;border-top:1px solid #edf1f3;color:#91a0aa;font-size:8px;font-weight:650}
+#tab-data-alat .mx-master-table-footer i{color:#0d9488;margin-right:5px}
+body.dark-mode #tab-data-alat .mx-module-hero{background:linear-gradient(110deg,#172f42,#173b47);border-color:#2b4b5d}
+body.dark-mode #tab-data-alat .mx-module-hero h2,body.dark-mode #tab-data-alat .mx-module-title h3,body.dark-mode #tab-data-alat .mx-master-table-heading h3{color:#edf6fa!important}
+body.dark-mode #tab-data-alat .mx-module-hero p,body.dark-mode #tab-data-alat .mx-module-title p,body.dark-mode #tab-data-alat .mx-master-table-heading p{color:#a9bbc6!important}
+body.dark-mode #tab-data-alat .mx-master-filter-panel,body.dark-mode #tab-data-alat .mx-master-table-card{background:#14283a;border-color:#294458}
+body.dark-mode #tab-data-alat .mx-master-search,body.dark-mode #tab-data-alat .mx-master-status-filter{background:#1a3449;border-color:#365267}
+body.dark-mode #tab-data-alat .mx-master-search input,body.dark-mode #tab-data-alat .mx-master-status-filter select{color:#edf6fa!important}
+body.dark-mode #tab-data-alat .mx-master-table-heading,body.dark-mode #tab-data-alat .mx-master-table-footer{border-color:#294458}
+body.dark-mode #tab-data-alat .mx-master-table-footer{color:#a0b2bd}
+@media(max-width:650px){#tab-data-alat .mx-module-hero{padding:19px;align-items:flex-start}#tab-data-alat .mx-module-hero h2{font-size:21px}#tab-data-alat .mx-master-filter-panel{align-items:stretch}#tab-data-alat .mx-master-search{flex-basis:100%}#tab-data-alat .mx-master-status-filter{flex:1}#tab-data-alat .mx-master-status-filter select{flex:1;min-width:0}#tab-data-alat .mx-master-count{width:100%;padding:4px 2px}#tab-data-alat .mx-master-table-footer{flex-direction:column}}
+
+
+/* Tab visibility is controlled by the existing switchTab() class toggler. */
+#tab-dashboard.medix-dashboard.hidden,#tab-data-alat.medix-module-page.hidden{display:none!important}
+#tab-dashboard.medix-dashboard:not(.hidden),#tab-data-alat.medix-module-page:not(.hidden){display:flex}
+
+
+/* Service desk / ticket workflow */
+#tab-ticket-system.medix-ticket-page{display:flex;flex-direction:column;gap:18px}
+#tab-ticket-system.medix-ticket-page.hidden{display:none!important}
+#tab-ticket-system .mx-ticket-hero{background:linear-gradient(110deg,#f0f5fa,#f4faf9)}
+#tab-ticket-system .mx-ticket-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;align-items:start}
+#tab-ticket-system .mx-ticket-form-card,#tab-ticket-system .mx-ticket-queue-card{min-width:0;padding:20px;border:1px solid #e1e9ef;border-radius:18px;background:#fff;box-shadow:0 7px 22px rgba(16,40,63,.045)}
+#tab-ticket-system .mx-ticket-card-heading{display:flex;align-items:center;gap:11px;padding-bottom:15px;border-bottom:1px solid #edf1f3}
+#tab-ticket-system .mx-ticket-heading-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#e5f5f1;color:#0d9488}
+#tab-ticket-system .mx-ticket-heading-icon.mx-ticket-heading-amber{background:#fff3df;color:#c1842e}
+#tab-ticket-system .mx-ticket-card-heading h3{font-size:13px;font-weight:900;color:#24445a!important;margin:0}
+#tab-ticket-system .mx-ticket-card-heading p{font-size:9px;color:#8797a2!important;margin-top:3px}
+#tab-ticket-system .ticket-report-intro{display:flex;align-items:center;gap:10px;padding:12px;margin:15px 0;border-radius:12px;background:#fff8ec;border:1px solid #f4e4c7}
+#tab-ticket-system .ticket-report-icon{width:32px;height:32px;display:grid;place-items:center;flex:0 0 32px;border-radius:10px;background:#ffedcf;color:#c1842e}
+#tab-ticket-system .ticket-report-intro p{color:#765c34!important}
+#tab-ticket-system .mx-ticket-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#tab-ticket-system .mx-ticket-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+#tab-ticket-system .mx-ticket-field-full{grid-column:1/-1}
+#tab-ticket-system .mx-ticket-field label{font-size:10px;color:#3d596c;font-weight:850}
+#tab-ticket-system .mx-ticket-field label span{color:#d64d60}
+#tab-ticket-system .mx-ticket-field label small{font-size:9px;color:#8797a2;font-weight:600}
+#tab-ticket-system .mx-ticket-field input:not([type=hidden]){min-height:42px;padding:10px 12px;border:1px solid #dce5eb!important;border-radius:10px!important;background:#fbfcfd!important;color:#233f53!important;font-size:10px!important}
+#tab-ticket-system .mx-ticket-field input[type=file]{padding:8px!important;background:#f8fafb!important}
+#tab-ticket-system .mx-ticket-field small{font-size:8px;color:#8a9aa5}
+#tab-ticket-system .mx-ticket-submit{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:13px;border-top:1px solid #edf1f3}
+#tab-ticket-system .mx-ticket-submit>span{font-size:8px;color:#8797a2}
+#tab-ticket-system .mx-ticket-submit>span i{color:#0d9488;margin-right:4px}
+#tab-ticket-system .mx-ticket-submit button{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border-radius:10px;background:linear-gradient(110deg,#c58e43,#e0b76f);color:#20394a;font-size:10px;font-weight:900}
+#tab-ticket-system .mx-ticket-queue-banner{display:flex;align-items:center;gap:9px;padding:11px;margin:15px 0;border-radius:11px;background:#f1f7fa;color:#5d7788;font-size:9px;font-weight:650}
+#tab-ticket-system .mx-ticket-queue-banner i{color:#0d9488;font-size:13px}
+#tab-ticket-system .mx-ticket-queue-card table thead th{background:#eff4f7!important;color:#3a5669!important;font-size:9px!important}
+#tab-ticket-system .mx-ticket-queue-card table tbody tr:hover{background:#f2faf8!important}
+body.dark-mode #tab-ticket-system .mx-ticket-form-card,body.dark-mode #tab-ticket-system .mx-ticket-queue-card{background:#14283a;border-color:#294458}
+body.dark-mode #tab-ticket-system .mx-ticket-card-heading{border-color:#294458}
+body.dark-mode #tab-ticket-system .mx-ticket-card-heading h3{color:#edf6fa!important}
+body.dark-mode #tab-ticket-system .mx-ticket-card-heading p{color:#a9bbc6!important}
+body.dark-mode #tab-ticket-system .mx-ticket-field label{color:#c4d3dc!important}
+body.dark-mode #tab-ticket-system .mx-ticket-field input:not([type=hidden]){background:#1a3449!important;border-color:#365267!important;color:#edf6fa!important}
+body.dark-mode #tab-ticket-system .mx-ticket-queue-banner{background:#1a3449;color:#b4c7d1}
+body.dark-mode #tab-ticket-system .mx-ticket-submit{border-color:#294458}
+@media(max-width:900px){#tab-ticket-system .mx-ticket-layout{grid-template-columns:1fr}}
+@media(max-width:560px){#tab-ticket-system .mx-ticket-form-card,#tab-ticket-system .mx-ticket-queue-card{padding:15px}#tab-ticket-system .mx-ticket-submit{align-items:stretch;flex-direction:column}#tab-ticket-system .mx-ticket-submit button{justify-content:center;width:100%}}
+
+
+/* ==========================================================
+   Enterprise module surfaces: maintenance, inventory, records
+   ========================================================== */
+#tab-equipment,#tab-bhp,#tab-kalibrasi,#tab-kelola-akun{gap:20px!important}
+#tab-equipment>.mx-module-hero,#tab-bhp>.mx-module-hero,#tab-kalibrasi>.mx-module-hero,#tab-kelola-akun>.mx-module-hero{margin-bottom:2px}
+#tab-equipment>.mx-module-hero{background:linear-gradient(110deg,#eef4fb,#f2f8fb);border-color:#dce7f1}
+#tab-bhp>.mx-module-hero{background:linear-gradient(110deg,#eff8f3,#f4faf6);border-color:#dceee3}
+#tab-kalibrasi>.mx-module-hero{background:linear-gradient(110deg,#f2f1fb,#f8f7fc);border-color:#e4e0f3}
+#tab-kelola-akun>.mx-module-hero{background:linear-gradient(110deg,#f0f4f8,#f7f9fb);border-color:#e0e7ed}
+#tab-equipment .em-stat-card,#tab-bhp>.grid>div,#tab-kelola-akun .glass-panel{border-radius:16px!important;box-shadow:0 5px 18px rgba(16,40,63,.045)!important}
+#tab-equipment .em-stat-card{min-height:104px;background:#fff!important;border-color:#e2eaf0!important;padding:17px!important}
+#tab-equipment .em-stat-card h3,#tab-bhp [id^="bhp-stat-"]{font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+#tab-equipment .em-stat-card:hover{border-color:#8ed7cb!important;box-shadow:0 12px 24px rgba(16,40,63,.09)!important}
+#tab-bhp>.grid>div{background:#fff!important;border-color:#e2eaf0!important;padding:17px!important}
+#tab-bhp>.grid>div h3{font-size:28px!important;letter-spacing:-.04em}
+#tab-bhp table,#tab-equipment table,#tab-kalibrasi table,#tab-kelola-akun table{border-collapse:separate;border-spacing:0}
+#tab-bhp table thead th,#tab-equipment table thead th,#tab-kalibrasi table thead th,#tab-kelola-akun table thead th{background:#f0f5f7!important;color:#365267!important;font-size:9px!important;letter-spacing:.04em;padding-top:13px!important;padding-bottom:13px!important}
+#tab-bhp table tbody tr:hover,#tab-equipment table tbody tr:hover,#tab-kalibrasi table tbody tr:hover,#tab-kelola-akun table tbody tr:hover{background:#f1faf7!important}
+#tab-kalibrasi .glass-panel,#tab-kalibrasi [class*="rounded-2xl"]{border-radius:15px}
+#tab-kalibrasi .no-print button{border-radius:10px;font-weight:800}
+#tab-kalibrasi [id^="doc-tab-"]{font-size:10px;padding:11px 13px}
+#tab-kelola-akun .glass-panel{padding:21px!important}
+#tab-kelola-akun input,#tab-kelola-akun select{min-height:41px;border-radius:10px!important}
+#tab-kelola-akun label{font-size:10px}
+body.dark-mode #tab-equipment>.mx-module-hero,body.dark-mode #tab-bhp>.mx-module-hero,body.dark-mode #tab-kalibrasi>.mx-module-hero,body.dark-mode #tab-kelola-akun>.mx-module-hero{background:linear-gradient(110deg,#172f42,#173b47);border-color:#2b4b5d}
+body.dark-mode #tab-equipment .em-stat-card,body.dark-mode #tab-bhp>.grid>div,body.dark-mode #tab-kelola-akun .glass-panel{background:#14283a!important;border-color:#294458!important}
+body.dark-mode #tab-equipment .em-stat-card h3,body.dark-mode #tab-bhp>.grid>div h3{color:#edf6fa!important}
+body.dark-mode #tab-bhp table thead th,body.dark-mode #tab-equipment table thead th,body.dark-mode #tab-kalibrasi table thead th,body.dark-mode #tab-kelola-akun table thead th{background:#20394c!important;color:#d7e5ec!important}
+body.dark-mode #tab-bhp table tbody tr:hover,body.dark-mode #tab-equipment table tbody tr:hover,body.dark-mode #tab-kalibrasi table tbody tr:hover,body.dark-mode #tab-kelola-akun table tbody tr:hover{background:#1a3a48!important}
+@media(max-width:700px){#tab-equipment,#tab-bhp,#tab-kalibrasi,#tab-kelola-akun{gap:14px!important}#tab-equipment>.mx-module-hero,#tab-bhp>.mx-module-hero,#tab-kalibrasi>.mx-module-hero,#tab-kelola-akun>.mx-module-hero{padding:19px!important}#tab-kalibrasi .no-print{align-items:stretch;flex-direction:column}#tab-kalibrasi .no-print>div{display:grid;grid-template-columns:1fr 1fr;gap:7px}#tab-kalibrasi .no-print>div button{justify-content:center;font-size:9px;padding:9px 7px}}
+
+
+/* MEDIX Enterprise — document center live overview */
+.mx-doc-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 4px}
+.mx-doc-metric{display:flex;align-items:center;gap:13px;min-width:0;padding:17px 18px;border:1px solid var(--mx-border,#e2e8f0);border-radius:18px;background:var(--mx-surface,#fff);box-shadow:0 5px 18px rgba(15,35,60,.045)}
+.mx-doc-metric-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:#e8f7f5;color:#087f78;font-size:17px}
+.mx-doc-metric-icon.mx-doc-blue{background:#eaf2ff;color:#2563c7}.mx-doc-metric-icon.mx-doc-violet{background:#f1edff;color:#7254c7}.mx-doc-metric-icon.mx-doc-green{background:#eaf8ef;color:#21834b}
+.mx-doc-metric p{margin:0;color:var(--mx-muted,#64748b);font-size:10px;font-weight:800;letter-spacing:.045em;text-transform:uppercase}
+.mx-doc-metric strong{display:block;margin-top:2px;color:var(--mx-text,#172b45);font-size:25px;line-height:1.15;font-weight:850;font-variant-numeric:tabular-nums}
+.mx-doc-metric small{display:block;margin-top:4px;color:var(--mx-muted,#64748b);font-size:10px;line-height:1.35}
+@media(max-width:900px){.mx-doc-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.mx-doc-overview{gap:9px}.mx-doc-metric{padding:13px 11px;gap:9px;border-radius:14px}.mx-doc-metric-icon{flex-basis:34px;width:34px;height:34px;font-size:14px}.mx-doc-metric strong{font-size:21px}.mx-doc-metric small{font-size:9px}}
+.dark .mx-doc-metric,.dark-mode .mx-doc-metric,[data-theme="dark"] .mx-doc-metric{background:#14243a;border-color:#29415e}.dark .mx-doc-metric strong,.dark-mode .mx-doc-metric strong,[data-theme="dark"] .mx-doc-metric strong{color:#f1f6fc}
+
+
+/* MEDIX Enterprise — service desk live queue overview */
+.mx-ticket-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0 0 4px}
+.mx-ticket-overview>article{display:flex;align-items:center;gap:12px;padding:16px 17px;border:1px solid var(--mx-border,#e2e8f0);border-radius:17px;background:var(--mx-surface,#fff);box-shadow:0 5px 18px rgba(15,35,60,.045);min-width:0}
+.mx-ticket-metric-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:13px;background:#eaf2ff;color:#2864bf;font-size:16px}
+.mx-ticket-metric-icon.is-open{background:#fff4df;color:#b66a0a}.mx-ticket-metric-icon.is-progress{background:#f0ebff;color:#7254c7}.mx-ticket-metric-icon.is-done{background:#e8f7ed;color:#21834b}
+.mx-ticket-overview small{display:block;color:var(--mx-muted,#64748b);font-size:10px;font-weight:750;line-height:1.35}.mx-ticket-overview strong{display:block;margin-top:3px;color:var(--mx-text,#172b45);font-size:25px;font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.mx-ticket-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.mx-ticket-overview{gap:8px}.mx-ticket-overview>article{padding:12px 10px;gap:8px;border-radius:14px}.mx-ticket-metric-icon{flex-basis:33px;width:33px;height:33px;font-size:13px}.mx-ticket-overview strong{font-size:21px}.mx-ticket-overview small{font-size:9px}}
+.dark .mx-ticket-overview>article,.dark-mode .mx-ticket-overview>article,[data-theme="dark"] .mx-ticket-overview>article{background:#14243a;border-color:#29415e}.dark .mx-ticket-overview strong,.dark-mode .mx-ticket-overview strong,[data-theme="dark"] .mx-ticket-overview strong{color:#f1f6fc}
+
+
+/* MEDIX Enterprise — asset register operational overview */
+.mx-asset-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0 0 4px}
+.mx-asset-overview>article{display:flex;align-items:center;gap:12px;padding:16px 17px;min-width:0;border:1px solid var(--mx-border,#e2e8f0);border-radius:17px;background:var(--mx-surface,#fff);box-shadow:0 5px 18px rgba(15,35,60,.045)}
+.mx-asset-metric-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:13px;background:#eaf2ff;color:#2864bf;font-size:16px}.mx-asset-metric-icon.is-ready{background:#e8f7ed;color:#21834b}.mx-asset-metric-icon.is-service{background:#fff3e4;color:#b66a0a}.mx-asset-metric-icon.is-cal{background:#fff0f0;color:#c24141}
+.mx-asset-overview small{display:block;color:var(--mx-muted,#64748b);font-size:10px;font-weight:750;line-height:1.35}.mx-asset-overview strong{display:block;margin-top:3px;color:var(--mx-text,#172b45);font-size:25px;font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.mx-asset-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.mx-asset-overview{gap:8px}.mx-asset-overview>article{padding:12px 10px;gap:8px;border-radius:14px}.mx-asset-metric-icon{flex-basis:33px;width:33px;height:33px;font-size:13px}.mx-asset-overview strong{font-size:21px}.mx-asset-overview small{font-size:9px}}
+.dark .mx-asset-overview>article,.dark-mode .mx-asset-overview>article,[data-theme="dark"] .mx-asset-overview>article{background:#14243a;border-color:#29415e}.dark .mx-asset-overview strong,.dark-mode .mx-asset-overview strong,[data-theme="dark"] .mx-asset-overview strong{color:#f1f6fc}
+
+
+/* MEDIX Enterprise — BHP inventory health cards */
+.mx-bhp-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0 0 4px}.mx-bhp-overview>article{display:flex;align-items:center;gap:12px;min-width:0;padding:16px 17px;border:1px solid var(--mx-border,#e2e8f0);border-radius:17px;background:var(--mx-surface,#fff);box-shadow:0 5px 18px rgba(15,35,60,.045)}.mx-bhp-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:13px;background:#eaf2ff;color:#2864bf;font-size:16px}.mx-bhp-icon.is-safe{background:#e8f7ed;color:#21834b}.mx-bhp-icon.is-low{background:#fff3e4;color:#b66a0a}.mx-bhp-icon.is-empty{background:#fff0f0;color:#c24141}.mx-bhp-overview small{display:block;color:var(--mx-muted,#64748b);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.mx-bhp-overview strong{display:block;margin-top:2px;color:var(--mx-text,#172b45);font-size:25px;font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums}.mx-bhp-overview em{display:block;margin-top:4px;color:var(--mx-muted,#64748b);font-size:9px;font-style:normal;line-height:1.3}@media(max-width:900px){.mx-bhp-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.mx-bhp-overview{gap:8px}.mx-bhp-overview>article{padding:12px 10px;gap:8px;border-radius:14px}.mx-bhp-icon{flex-basis:33px;width:33px;height:33px;font-size:13px}.mx-bhp-overview strong{font-size:21px}.mx-bhp-overview em{font-size:8px}}.dark .mx-bhp-overview>article,.dark-mode .mx-bhp-overview>article,[data-theme="dark"] .mx-bhp-overview>article{background:#14243a;border-color:#29415e}.dark .mx-bhp-overview strong,.dark-mode .mx-bhp-overview strong,[data-theme="dark"] .mx-bhp-overview strong{color:#f1f6fc}
+
+
+/* MEDIX Enterprise — LK authoring workspace */
+#area-lembar-kerja-resmi{background:rgba(9,20,38,.72)!important;backdrop-filter:blur(12px);padding:clamp(8px,2vw,22px)!important}
+#area-lembar-kerja-resmi>div{max-width:1080px!important;border:1px solid #dbe5ef!important;border-radius:22px!important;box-shadow:0 28px 90px rgba(4,16,32,.28)!important;padding:clamp(14px,2.2vw,28px)!important;gap:14px!important}
+#area-lembar-kerja-resmi .medix-letterhead{border-color:#0d6570!important;padding-bottom:12px!important}
+#area-lembar-kerja-resmi .medix-letterhead-content .letterhead-city{color:#64748b!important;letter-spacing:.16em;font-size:9px;font-weight:800}
+#area-lembar-kerja-resmi .medix-letterhead-content .letterhead-dinas{color:#334155!important;font-size:11px;font-weight:800}
+#area-lembar-kerja-resmi .medix-letterhead-content .letterhead-rsud{color:#0d6570!important;font-size:14px;font-weight:900;letter-spacing:.035em}
+#area-lembar-kerja-resmi .medix-letterhead-content .letterhead-address{color:#64748b!important;font-size:9px}
+#area-lembar-kerja-resmi h3{text-decoration:none!important;color:#15314b!important;font-size:14px!important;letter-spacing:.055em;padding:10px 0 2px;border-bottom:1px solid #e2eaf1}
+#area-lembar-kerja-resmi .lk-info-top-card{border:1px solid #dce6ef!important;border-radius:13px!important;background:linear-gradient(180deg,#fff,#f8fbfd)!important;box-shadow:0 4px 14px rgba(20,45,70,.045)!important;padding:12px!important}
+#area-lembar-kerja-resmi .lk-info-top-card h4{color:#164b5b!important;font-size:10px!important;letter-spacing:.055em;text-transform:uppercase}
+#area-lembar-kerja-resmi input:not([type=radio]):not([type=checkbox]),#area-lembar-kerja-resmi select,#area-lembar-kerja-resmi textarea{border-color:#d7e2ec!important;border-radius:7px!important;color:#172b45!important;outline:none;transition:border-color .16s,box-shadow .16s}
+#area-lembar-kerja-resmi input:focus,#area-lembar-kerja-resmi select:focus,#area-lembar-kerja-resmi textarea:focus{border-color:#0d9488!important;box-shadow:0 0 0 3px rgba(13,148,136,.12)!important}
+#area-lembar-kerja-resmi #dlk-verification-panel{border:1px solid #cfe8df!important;border-radius:12px!important;background:#f0faf6!important;padding:12px!important}
+#area-lembar-kerja-resmi #dlk-audit-details{border-radius:12px!important;border-color:#dce6ef!important}
+@media(max-width:640px){#area-lembar-kerja-resmi{align-items:flex-start!important}#area-lembar-kerja-resmi>div{max-height:none!important;margin:0!important;border-radius:16px!important;padding:12px!important}#area-lembar-kerja-resmi .medix-letterhead{gap:8px}#area-lembar-kerja-resmi .medix-letterhead-content .letterhead-rsud{font-size:11px}}
+@media print{#area-lembar-kerja-resmi{background:#fff!important;padding:0!important}#area-lembar-kerja-resmi>div{max-width:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}}
+
+
+/* MEDIX Enterprise — Equipment Management PM distribution insight */
+.mx-em-insight{padding:19px 21px;border:1px solid var(--mx-border,#e2e8f0);border-radius:20px;background:linear-gradient(135deg,var(--mx-surface,#fff),#f4fafb);box-shadow:0 8px 24px rgba(15,35,60,.045)}.mx-em-insight-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}.mx-em-insight-head h3{margin:3px 0 2px;color:var(--mx-text,#172b45);font-size:16px;font-weight:850}.mx-em-insight-head p{margin:0;color:var(--mx-muted,#64748b);font-size:11px}.mx-em-insight-total{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:72px;height:66px;border:1px solid #cce5e4;border-radius:16px;background:#eaf7f6;color:#087f78}.mx-em-insight-total strong{font-size:23px;font-weight:900;line-height:1}.mx-em-insight-total small{margin-top:3px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}.mx-em-insight-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 24px}.mx-em-bar-row{min-width:0}.mx-em-bar-label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;color:var(--mx-text,#263b52);font-size:11px;font-weight:750}.mx-em-bar-label strong{white-space:nowrap;font-size:11px;font-variant-numeric:tabular-nums}.mx-em-bar-label small{color:var(--mx-muted,#64748b);font-size:9px}.mx-em-bar-track{height:9px;overflow:hidden;border-radius:99px;background:#e8eef3}.mx-em-bar-fill{display:block;height:100%;min-width:0;border-radius:99px;transition:width .35s ease}.mx-em-bar-fill.is-four{background:linear-gradient(90deg,#e58b45,#d96b42)}.mx-em-bar-fill.is-six{background:linear-gradient(90deg,#e8b34b,#d49a31)}.mx-em-bar-fill.is-annual{background:linear-gradient(90deg,#3996bc,#2879a7)}.mx-em-bar-fill.is-ad-hoc{background:linear-gradient(90deg,#42a889,#18836f)}.mx-em-insight-empty{grid-column:1/-1;padding:12px;border:1px dashed #cbd8e2;border-radius:12px;color:var(--mx-muted,#64748b);font-size:11px;text-align:center}.dark .mx-em-insight,.dark-mode .mx-em-insight,[data-theme="dark"] .mx-em-insight{background:linear-gradient(135deg,#14243a,#172e43);border-color:#29415e}.dark .mx-em-insight-head h3,.dark .mx-em-bar-label,.dark-mode .mx-em-insight-head h3,.dark-mode .mx-em-bar-label,[data-theme="dark"] .mx-em-insight-head h3,[data-theme="dark"] .mx-em-bar-label{color:#edf4fb}.dark .mx-em-bar-track,.dark-mode .mx-em-bar-track,[data-theme="dark"] .mx-em-bar-track{background:#263b51}.dark .mx-em-insight-total,.dark-mode .mx-em-insight-total,[data-theme="dark"] .mx-em-insight-total{background:#123d42;border-color:#23666a;color:#75d5cb}@media(max-width:640px){.mx-em-insight{padding:15px;border-radius:16px}.mx-em-insight-bars{grid-template-columns:1fr;gap:12px}.mx-em-insight-head h3{font-size:14px}}
+
+/* Dashboard service trend: current-year context chip */
+#dashboard-trend-year{align-self:center;white-space:nowrap;padding:7px 11px;border-radius:999px;border:1px solid #cce5e4;background:#eaf7f6;color:#087f78;font-size:10px;font-weight:900;letter-spacing:.04em}body.dark-mode #dashboard-trend-year{background:#123d42;border-color:#23666a;color:#75d5cb}@media(max-width:640px){#dashboard-trend-year{margin-left:auto}}
+
+
+/* MEDIX enterprise ticket queue filters */
+.mx-ticket-filterbar{display:grid;grid-template-columns:minmax(220px,1fr) minmax(150px,170px) minmax(135px,155px) minmax(135px,155px) auto auto;gap:10px;align-items:center;margin:14px 0;padding:12px;border:1px solid #dce7ef;border-radius:16px;background:linear-gradient(120deg,#f8fbfd,#fff)}
+.mx-ticket-search{display:flex;align-items:center;gap:9px;min-width:0;padding:0 12px;border:1px solid #d7e2eb;border-radius:11px;background:#fff;color:#648096}
+.mx-ticket-search input{width:100%;min-width:0;height:40px;border:0!important;outline:0!important;background:transparent!important;color:#183247!important;font-size:12px}
+.mx-ticket-filterbar select{height:42px;min-width:0;padding:0 12px;border:1px solid #d7e2eb;border-radius:11px;background:#fff;color:#183247;font-size:11px;font-weight:700}
+.mx-ticket-date{height:42px;min-width:0;width:100%;padding:0 10px;border:1px solid #d7e2eb;border-radius:11px;background:#fff;color:#183247;font-size:11px;font-weight:700}
+body.dark-mode .mx-ticket-date{background:#0d1c2a;border-color:#3a5367;color:#e2edf5}
+.mx-ticket-filter-reset{height:40px;padding:0 12px;border:1px solid #d7e2eb;border-radius:11px;background:#fff;color:#476174;font-size:11px;font-weight:800;white-space:nowrap}
+.mx-ticket-filter-reset:hover{background:#eef5f8;border-color:#9bb6c8}
+.mx-ticket-filter-count{color:#60798b;font-size:10px;font-weight:800;white-space:nowrap}
+body.dark-mode .mx-ticket-filterbar{background:#172b3e;border-color:#365064}
+body.dark-mode .mx-ticket-search,body.dark-mode .mx-ticket-filterbar select,body.dark-mode .mx-ticket-filter-reset,body.dark-mode .mx-ticket-date{background:#0d1c2a!important;border-color:#3a5367;color:#e2edf5}
+body.dark-mode .mx-ticket-search input{color:#e2edf5!important}
+body.dark-mode .mx-ticket-filter-count{color:#afc4d4}
+@media(max-width:700px){.mx-ticket-filterbar{grid-template-columns:1fr 1fr}.mx-ticket-search{grid-column:1/-1}.mx-ticket-filter-count{text-align:right}}
+@media(max-width:390px){.mx-ticket-filterbar{grid-template-columns:1fr}.mx-ticket-search{grid-column:auto}.mx-ticket-filter-count{text-align:left}}
+
+/* Respect permission-driven visibility despite dashboard component specificity. */
+#tab-dashboard .mx-kpi-card.hidden,
+#tab-dashboard .mx-quick-grid button.hidden{display:none!important}
