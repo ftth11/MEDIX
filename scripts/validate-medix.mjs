@@ -113,6 +113,13 @@ if (!appLogic.includes(sidebarBhpRule) || !appLogic.includes("riwayat: izinMenu(
   pass('Navigasi BHP mengikuti izin bhp.read dan Dokumen mengikuti izin kalibrasi.read');
 }
 
+const documentUploadPermission = appLogic.includes("const riwayatUpload = izinMenu('kalibrasi', 'upload');") && appLogic.includes("if (!izinMenu('kalibrasi', 'upload'))");
+const documentDeletePermission = appLogic.includes("if (izinMenu('kalibrasi', 'hapus'))") && appLogic.includes("if (!izinMenu('kalibrasi', 'hapus')) { showToast('Anda tidak memiliki izin menghapus dokumen arsip.");
+if (!documentUploadPermission) fail('Aksi upload arsip belum konsisten memakai izin kalibrasi.upload');
+else pass('Upload arsip mengikuti izin kalibrasi.upload pada tombol dan handler');
+if (!documentDeletePermission) fail('Aksi hapus arsip belum konsisten memakai izin kalibrasi.hapus');
+else pass('Penghapusan arsip mengikuti izin kalibrasi.hapus pada tombol dan handler');
+
 const equipmentListenerGate = appLogic.includes("if (izinMenu('equipment', 'read'))") && appLogic.includes("dataBukuPetunjuk = [];") && appLogic.includes("dataMaintenance = [];");
 const bhpListenerGate = appLogic.includes("if (izinMenu('bhp', 'read'))") && appLogic.includes("dataBHPItems = [];") && appLogic.includes("dataBHPTransactions = [];");
 if (!equipmentListenerGate) fail('Listener data teknis Equipment belum mengikuti izin equipment.read');
@@ -140,7 +147,7 @@ for (const item of shell) {
   if (item !== '' && !exists(item)) fail('APP_SHELL service worker tidak ditemukan: ' + item);
 }
 if (shell.length) pass('Referensi APP_SHELL service worker tersedia');
-if (!sw.includes('medix-cache-v36')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
+if (!sw.includes('medix-cache-v37')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
 else pass('Service worker memakai cache versi terbaru: medix-cache-v35');
 if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
 else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
