@@ -69,6 +69,18 @@ if (!appLogic.includes("hitungStokTersediaBHP(item.id, window._medixEditingLkId|
   pass('Informasi stok BHP pada LK memperhitungkan alokasi LK yang sedang diedit');
 }
 
+const bhpSyncFn = appLogic.slice(appLogic.indexOf('async function sinkronkanTransaksiBHPUntukLK'), appLogic.indexOf('\n\n        function switchTab', appLogic.indexOf('async function sinkronkanTransaksiBHPUntukLK')));
+if (!bhpSyncFn.includes("String(oldData.sumber||'').toUpperCase()==='LK'") || !bhpSyncFn.includes('Array.isArray(newUsage)?newUsage:[]')) {
+  fail('Sinkronisasi BHP LK berisiko menghapus transaksi manual atau tidak menangani daftar pemakaian kosong');
+} else {
+  pass('Sinkronisasi BHP hanya mengganti transaksi sumber LK dan mendukung pemakaian kosong');
+}
+if (!appLogic.includes('if (Array.isArray(payload.bhpUsage)) {')) {
+  fail('Sinkronisasi transaksi BHP tidak dijalankan saat daftar pemakaian LK kosong');
+} else {
+  pass('Sinkronisasi transaksi BHP tetap dijalankan untuk membersihkan pemakaian lama saat LK dikoreksi');
+}
+
 if (!html.includes('id="ticket-filter-search"') || !html.includes('id="ticket-filter-status"') || !html.includes('id="ticket-filter-from"') || !html.includes('id="ticket-filter-to"') || !html.includes('value="Menunggu Tindakan"') || !appLogic.includes('function resetFilterTiket()') || !appLogic.includes('reportDate>=fromDate') || !appLogic.includes('reportDate<=toDate') || !appLogic.includes('invalidDateRange')) {
   fail('Pencarian, status, dan rentang tanggal trouble ticket belum lengkap');
 } else {
