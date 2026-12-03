@@ -5843,7 +5843,7 @@ function renderMaintenanceHistory() {
                 const dateText=String(t.tanggal||t.tanggalLk||'');
                 const dateMatch=dateText.match(/^(20\d{2})-(\d{1,2})-(\d{1,2})/);
                 if(!dateMatch || Number(dateMatch[1])!==selectedYear || Number(dateMatch[2])-1!==selectedMonth) return false;
-                const hay=[t.noLk,t.alatId,t.keterangan,t.createdByNama,item.namaItem,item.namaAlkes,item.jenisItem].join(' ').toLowerCase();
+                const hay=[t.noLk,t.alatId,t.keterangan,t.createdByNama,t.namaItem,t.namaAlkes,t.jenisItem,item.namaItem,item.namaAlkes,item.jenisItem].join(' ').toLowerCase();
                 return !q||hay.includes(q);
             }).sort((a,b)=>String(b.t.tanggal||b.t.tanggalLk||'').localeCompare(String(a.t.tanggal||a.t.tanggalLk||'')));
             const count=document.getElementById('bhp-rekap-lk-count');
@@ -5856,7 +5856,7 @@ function renderMaintenanceHistory() {
             body.innerHTML=rows.slice(0,200).map(({t,item})=>{
                 const alat=dataAlat.find(a=>String(a.id)===String(t.alatId))||{};
                 const canOpen=!!t.lkId && (dataLembarKerja||[]).some(l=>String(l.id)===String(t.lkId));
-                return `<tr class="hover:bg-emerald-50/50"><td class="p-3 font-mono text-[10px]">${escBHP(t.tanggal||t.tanggalLk||'-')}</td><td class="p-3 font-mono font-bold text-indigo-700">${escBHP(t.noLk||'-')}</td><td class="p-3">${escBHP(alat.nama||t.alatId||'-')}<br><span class="text-[9px] text-slate-400">SN ${escBHP(alat.seri||'-')}</span></td><td class="p-3 font-bold">${escBHP(item.namaItem||'-')}<br><span class="text-[9px] text-slate-500">${escBHP(item.namaAlkes||'-')}</span></td><td class="p-3 text-center font-black">${angkaBHP(t.qty)} ${escBHP(item.satuan||'')}</td><td class="p-3">${escBHP(t.createdByNama||'-')}</td><td class="p-3 text-center">${canOpen?`<button type="button" onclick="bukaLembarKerjaDinamisDarlLog('${String(t.lkId).replace(/'/g,'&#39;')}')" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold text-[9px]">Lihat LK</button>`:'-'}</td></tr>`;
+                const namaItem=t.namaItem||item.namaItem||'-', namaAlkes=t.namaAlkes||item.namaAlkes||'-', satuan=t.satuan||item.satuan||'';\n                return `<tr class="hover:bg-emerald-50/50"><td class="p-3 font-mono text-[10px]">${escBHP(t.tanggal||t.tanggalLk||'-')}</td><td class="p-3 font-mono font-bold text-indigo-700">${escBHP(t.noLk||'-')}</td><td class="p-3">${escBHP(alat.nama||t.alatId||'-')}<br><span class="text-[9px] text-slate-400">SN ${escBHP(alat.seri||'-')}</span></td><td class="p-3 font-bold">${escBHP(namaItem)}<br><span class="text-[9px] text-slate-500">${escBHP(namaAlkes)}</span></td><td class="p-3 text-center font-black">${angkaBHP(t.qty)} ${escBHP(satuan)}</td><td class="p-3">${escBHP(t.createdByNama||'-')}</td><td class="p-3 text-center">${canOpen?`<button type="button" onclick="bukaLembarKerjaDinamisDarlLog('${String(t.lkId).replace(/'/g,'&#39;')}')" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold text-[9px]">Lihat LK</button>`:'-'}</td></tr>`;
             }).join('');
             if(rows.length>200){
                 body.insertAdjacentHTML('beforeend','<tr><td colspan="7" class="p-2 text-center text-[9px] text-slate-400">Menampilkan 200 transaksi terbaru. Gunakan pencarian untuk mempersempit hasil.</td></tr>');
@@ -5886,7 +5886,7 @@ function renderMaintenanceHistory() {
                     "Jenis":item.jenisItem||t.jenisItem||'-',
                     "Spesifikasi":item.spesifikasi||'-',
                     "Qty":angkaBHP(t.qty),
-                    "Satuan":item.satuan||t.satuan||'-',
+                    "Satuan":t.satuan||item.satuan||'-',
                     "Teknisi":t.createdByNama||'-',
                     "Sumber":t.sumber||'LK'
                 };
@@ -5941,7 +5941,7 @@ function renderMaintenanceHistory() {
         function bukaModalTransaksiBHP(tipe='IN', itemId=''){
             let m=document.getElementById('modal-bhp-tx'); if(!m){m=document.createElement('div');m.id='modal-bhp-tx';m.className='fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[100000] flex items-center justify-center p-4 no-print';document.body.appendChild(m);}
             const opts=dataBHPItems.map(i=>`<option value="${escBHP(i.id)}" ${String(i.id)===String(itemId)?'selected':''}>${escBHP(i.namaAlkes)} — ${escBHP(i.namaItem)} (${escBHP(i.satuan)})</option>`).join('');
-            m.innerHTML=`<form onsubmit="simpanTransaksiBHP(event)" class="bg-white w-full max-w-md rounded-2xl shadow-2xl"><div class="p-4 border-b font-black">${tipe==='IN'?'Stok Masuk':'Stok Keluar'}</div><div class="p-5 space-y-3 text-xs"><input type="hidden" id="bhp-tx-tipe" value="${tipe}"><label class="font-bold block">Item<select required id="bhp-tx-item" class="w-full border rounded-xl p-2.5 mt-1 bg-white"><option value="">-- Pilih Item --</option>${opts}</select></label><label class="font-bold block">Jumlah<input required min="0.01" step="0.01" type="number" id="bhp-tx-qty" value="1" class="w-full border rounded-xl p-2.5 mt-1"></label><label class="font-bold block">Tanggal<input required type="date" id="bhp-tx-tgl" value="${new Date().toISOString().slice(0,10)}" class="w-full border rounded-xl p-2.5 mt-1"></label><label class="font-bold block">Keterangan<input id="bhp-tx-ket" placeholder="Contoh: pembelian / pemakaian umum" class="w-full border rounded-xl p-2.5 mt-1"></label></div><div class="p-4 border-t bg-slate-50 flex justify-end gap-2"><button type="button" onclick="document.getElementById('modal-bhp-tx').remove()" class="px-4 py-2 rounded-xl bg-slate-200">Batal</button><button class="px-5 py-2 rounded-xl bg-blue-600 text-white font-bold">Simpan</button></div></form>`;
+            m.innerHTML=`<form onsubmit="simpanTransaksiBHP(event)" class="bg-white w-full max-w-md rounded-2xl shadow-2xl"><div class="p-4 border-b font-black">${tipe==='IN'?'Stok Masuk':'Stok Keluar'}</div><div class="p-5 space-y-3 text-xs"><input type="hidden" id="bhp-tx-tipe" value="${tipe}"><label class="font-bold block">Item<select required id="bhp-tx-item" class="w-full border rounded-xl p-2.5 mt-1 bg-white"><option value="">-- Pilih Item --</option>${opts}</select></label><label class="font-bold block">Jumlah<input required min="0.01" step="0.01" type="number" id="bhp-tx-qty" value="1" class="w-full border rounded-xl p-2.5 mt-1"></label><label class="font-bold block">Tanggal<input required type="date" id="bhp-tx-tgl" value="${new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)}" class="w-full border rounded-xl p-2.5 mt-1"></label><label class="font-bold block">Keterangan<input id="bhp-tx-ket" placeholder="Contoh: pembelian / pemakaian umum" class="w-full border rounded-xl p-2.5 mt-1"></label></div><div class="p-4 border-t bg-slate-50 flex justify-end gap-2"><button type="button" onclick="document.getElementById('modal-bhp-tx').remove()" class="px-4 py-2 rounded-xl bg-slate-200">Batal</button><button class="px-5 py-2 rounded-xl bg-blue-600 text-white font-bold">Simpan</button></div></form>`;
         }
         async function simpanTransaksiBHP(e){
             e.preventDefault();
@@ -5966,7 +5966,7 @@ function renderMaintenanceHistory() {
             if(submitBtn)submitBtn.disabled=true;
             const ref=db.collection('bhpTransactions').doc();
             try{
-                await ref.set({itemId,tipe,qty,tanggal,keterangan:document.getElementById('bhp-tx-ket')?.value.trim()||'',sumber:'Manual',createdByUid:auth.currentUser?.uid||'',createdByNama:currentUserNama||'',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+                await ref.set({itemId,tipe,qty,tanggal,keterangan:document.getElementById('bhp-tx-ket')?.value.trim()||'',sumber:'Manual',namaItem:item.namaItem||'',namaAlkes:item.namaAlkes||'',jenisItem:item.jenisItem||'',spesifikasi:item.spesifikasi||'',satuan:item.satuan||'',createdByUid:auth.currentUser?.uid||'',createdByNama:currentUserNama||'',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
                 document.getElementById('modal-bhp-tx')?.remove();
                 showToast('Transaksi stok berhasil disimpan.','success');
             }catch(err){
@@ -6042,7 +6042,7 @@ function renderMaintenanceHistory() {
         }
         function hapusBHPDariLK(i){bhpUsageLK.splice(i,1);renderBHPUsageLK();}
         function hitungStokTersediaBHP(itemId, excludeLkId=''){const s=getStokBHP(itemId);let out=0;dataBHPTransactions.filter(t=>String(t.itemId)===String(itemId)&&String(t.lkId||'')===String(excludeLkId)).forEach(t=>{if(String(t.tipe||'').toUpperCase()==='OUT')out+=angkaBHP(t.qty);});return s.stok+out;}
-        function siapkanTransaksiBHPUntukLK(batch, lkId, noLk, alatId, tanggal, usage){usage.forEach(u=>{if(angkaBHP(u.qty)<=0)return;const ref=db.collection('bhpTransactions').doc();batch.set(ref,{itemId:u.itemId,tipe:'OUT',qty:angkaBHP(u.qty),tanggal,tanggalLk:tanggal,lkId,noLk,alatId,sumber:'LK',keterangan:`Pemakaian BHP pada ${noLk}`,createdByUid:auth.currentUser?.uid||'',createdByNama:currentUserNama||'',createdAt:firebase.firestore.FieldValue.serverTimestamp()});});}
+        function siapkanTransaksiBHPUntukLK(batch, lkId, noLk, alatId, tanggal, usage){usage.forEach(u=>{if(angkaBHP(u.qty)<=0)return;const ref=db.collection('bhpTransactions').doc();batch.set(ref,{itemId:u.itemId,namaItem:u.namaItem||'',namaAlkes:u.namaAlkes||'',jenisItem:u.jenisItem||'',spesifikasi:u.spesifikasi||'',satuan:u.satuan||'',tipe:'OUT',qty:angkaBHP(u.qty),tanggal,tanggalLk:tanggal,lkId,noLk,alatId,sumber:'LK',keterangan:`Pemakaian BHP pada ${noLk}`,createdByUid:auth.currentUser?.uid||'',createdByNama:currentUserNama||'',createdAt:firebase.firestore.FieldValue.serverTimestamp()});});}
         async function sinkronkanTransaksiBHPUntukLK(existingLkId, newUsage, batch, noLk, alatId, tanggal){
             // Hanya transaksi yang memang dibuat otomatis dari LK yang boleh
             // diganti. Transaksi manual atau sumber lain tidak boleh ikut terhapus.
