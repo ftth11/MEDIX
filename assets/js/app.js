@@ -6011,14 +6011,14 @@ function renderMaintenanceHistory() {
             }
             body.innerHTML=`<table class="lk-bhp-print-table"><thead><tr><th style="width:34%">BHP / Aksesoris</th><th style="width:28%">Alkes</th><th style="width:16%">Jenis</th><th style="width:10%">Qty</th><th style="width:12%">Satuan</th></tr></thead><tbody>${bhpUsageLK.map(u=>{
                 const item=dataBHPItems.find(x=>String(x.id)===String(u.itemId))||{};
-                return `<tr><td><b>${escBHP(item.namaItem||u.namaItem||'-')}</b>${item.spesifikasi?`<br><span style="color:#64748b">${escBHP(item.spesifikasi)}</span>`:''}</td><td>${escBHP(item.namaAlkes||u.namaAlkes||'-')}</td><td>${escBHP(item.jenisItem||u.jenisItem||'-')}</td><td style="text-align:center;font-weight:900">${angkaBHP(u.qty)}</td><td>${escBHP(item.satuan||u.satuan||'-')}</td></tr>`;
+                return `<tr><td><b>${escBHP(u.namaItem||item.namaItem||'-')}</b>${(u.spesifikasi||item.spesifikasi)?`<br><span style="color:#64748b">${escBHP(u.spesifikasi||item.spesifikasi)}</span>`:''}</td><td>${escBHP(u.namaAlkes||item.namaAlkes||'-')}</td><td>${escBHP(u.jenisItem||item.jenisItem||'-')}</td><td style="text-align:center;font-weight:900">${angkaBHP(u.qty)}</td><td>${escBHP(u.satuan||item.satuan||'-')}</td></tr>`;
             }).join('')}</tbody></table>`;
         }
 
         function renderBHPUsageLK(){
             const body=document.getElementById('dlk-bhp-list'), empty=document.getElementById('dlk-bhp-empty'), count=document.getElementById('dlk-bhp-count'); if(!body)return;
             const usage=Array.isArray(bhpUsageLK)?bhpUsageLK:[];
-            body.innerHTML=usage.map((u,i)=>{const item=dataBHPItems.find(x=>String(x.id)===String(u.itemId))||u;return `<div class="lk-bhp-row"><div class="min-w-0"><div class="font-black text-slate-800 text-[10px] truncate">${escBHP(item.namaItem||u.namaItem||'-')}</div><div class="lk-bhp-meta text-[8px] text-slate-500 truncate">${escBHP(item.namaAlkes||u.namaAlkes||'-')}</div></div><div class="lk-bhp-stock-pill">${angkaBHP(u.qty)} ${escBHP(item.satuan||u.satuan||'')}</div><button type="button" class="lk-bhp-remove" onclick="hapusBHPDariLK(${i})"><i class="fa-solid fa-trash"></i></button></div>`}).join('');
+            body.innerHTML=usage.map((u,i)=>{const item=dataBHPItems.find(x=>String(x.id)===String(u.itemId))||{};return `<div class="lk-bhp-row"><div class="min-w-0"><div class="font-black text-slate-800 text-[10px] truncate">${escBHP(u.namaItem||item.namaItem||'-')}</div><div class="lk-bhp-meta text-[8px] text-slate-500 truncate">${escBHP(u.namaAlkes||item.namaAlkes||'-')}</div></div><div class="lk-bhp-stock-pill">${angkaBHP(u.qty)} ${escBHP(u.satuan||item.satuan||'')}</div><button type="button" class="lk-bhp-remove" onclick="hapusBHPDariLK(${i})"><i class="fa-solid fa-trash"></i></button></div>`}).join('');
             if(empty) empty.style.display=usage.length?'none':'block';
             if(count) count.textContent=`${usage.length} item`;
             renderBHPUsageLKPrint();
@@ -6038,7 +6038,7 @@ function renderMaintenanceHistory() {
                 const lanjut = window.confirm(`Stok tercatat ${available} ${item.satuan||''}, sedangkan pemakaian menjadi ${qty+currentQty} ${item.satuan||''}. Tetap catat pemakaian aktual pada LK?`);
                 if(!lanjut) return;
             }
-            if(existing)existing.qty=currentQty+qty; else bhpUsageLK.push({itemId,qty,namaItem:item.namaItem,namaAlkes:item.namaAlkes,jenisItem:item.jenisItem,satuan:item.satuan});
+            if(existing)existing.qty=currentQty+qty; else bhpUsageLK.push({itemId,qty,namaItem:item.namaItem,namaAlkes:item.namaAlkes,jenisItem:item.jenisItem,spesifikasi:item.spesifikasi||'',satuan:item.satuan});
             renderBHPUsageLK(); document.getElementById('dlk-bhp-qty').value=1; document.getElementById('dlk-bhp-item').value=''; updateStokInfoBHPDiLK();
         }
         function hapusBHPDariLK(i){bhpUsageLK.splice(i,1);renderBHPUsageLK();}
