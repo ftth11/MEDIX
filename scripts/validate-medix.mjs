@@ -113,6 +113,10 @@ if (!appLogic.includes(sidebarBhpRule) || !appLogic.includes("riwayat: izinMenu(
   pass('Navigasi BHP mengikuti izin bhp.read dan Dokumen mengikuti izin kalibrasi.read');
 }
 
+const lkCreatePermission = appLogic.includes("if (!izinMenu('lk', 'create'))") && !appLogic.includes("if (currentActiveRole === 'User') {\n                showToast('Akses ditolak! Akun User hanya dapat melihat Lembar Kerja.'");
+if (!lkCreatePermission) fail('Handler simpan LK belum mengikuti izin lk.create per akun');
+else pass('Pembuatan LK mengikuti izin lk.create tanpa membatasi berdasarkan nama role');
+
 const documentUploadPermission = appLogic.includes("const riwayatUpload = izinMenu('kalibrasi', 'upload');") && appLogic.includes("if (!izinMenu('kalibrasi', 'upload'))");
 const documentDeletePermission = appLogic.includes("if (izinMenu('kalibrasi', 'hapus'))") && appLogic.includes("if (!izinMenu('kalibrasi', 'hapus')) { showToast('Anda tidak memiliki izin menghapus dokumen arsip.");
 if (!documentUploadPermission) fail('Aksi upload arsip belum konsisten memakai izin kalibrasi.upload');
@@ -147,7 +151,7 @@ for (const item of shell) {
   if (item !== '' && !exists(item)) fail('APP_SHELL service worker tidak ditemukan: ' + item);
 }
 if (shell.length) pass('Referensi APP_SHELL service worker tersedia');
-if (!sw.includes('medix-cache-v37')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
+if (!sw.includes('medix-cache-v38')) fail('Versi cache service worker belum diperbarui untuk redesign MEDIX');
 else pass('Service worker memakai cache versi terbaru: medix-cache-v35');
 if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
 else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
