@@ -2042,8 +2042,7 @@ async function logoutFirebase() {
 
         function bukaFormMaintenance(equipmentId) {
 
-            const permission =
-                userAksesMenuArray?.equipment?.maintenance;
+            const permission = izinMenu('equipment', 'maintenance');
         
             if (permission !== true) {
         
@@ -2161,9 +2160,7 @@ async function logoutFirebase() {
 
         async function simpanMaintenance() {
 
-            if (
-                userAksesMenuArray?.equipment?.maintenance !== true
-            ) {
+            if (!izinMenu('equipment', 'maintenance')) {
                 showToast(
                     "Anda tidak memiliki izin untuk menyimpan maintenance.",
                     "error"
@@ -2657,9 +2654,7 @@ function renderMaintenanceHistory() {
                 return;
             }
         
-            if (
-                userAksesMenuArray?.equipment?.maintenance !== true
-            ) {
+            if (!izinMenu('equipment', 'maintenance')) {
                 showToast(
                     "Anda tidak memiliki izin mengedit maintenance.",
                     "error"
