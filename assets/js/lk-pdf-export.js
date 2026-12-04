@@ -136,12 +136,26 @@
 
       var pageStyle = document.createElement('style');
       pageStyle.id = 'medix-lk-f4-page-rule';
-      pageStyle.textContent = '@media print { @page { size: 210mm 330mm; margin: 5mm; } }';
+      pageStyle.textContent = [
+        '@media print { @page { size: 210mm 330mm; margin: 5mm; } }',
+        '@media print { #area-lembar-kerja-resmi #dlk-txt-deskripsi-tunggal { height:auto !important; min-height:0 !important; max-height:none !important; overflow:visible !important; } }',
+        '@media print { #area-lembar-kerja-resmi .uraian-pekerjaan-wrapper { height:auto !important; max-height:none !important; overflow:visible !important; } }'
+      ].join('\\n');
       document.head.appendChild(pageStyle);
 
       await waitForImages(printClone);
-      // Beri browser satu frame untuk menghitung ulang layout clone sebelum print.
+      // Hitung skala berdasarkan tinggi konten aktual. Uraian panjang tidak dipotong;
+      // seluruh isi diperkecil proporsional agar masuk area cetak F4 (320 mm).
       await new Promise(function (resolve) { requestAnimationFrame(function () { requestAnimationFrame(resolve); }); });
+      var maxScale = 0.86;
+      var availableHeightPx = 320 * 96 / 25.4;
+      for (var pass = 0; pass < 3; pass += 1) {
+        var renderedHeight = printClone.getBoundingClientRect().height;
+        if (!renderedHeight || renderedHeight <= availableHeightPx) break;
+        maxScale = Math.max(0.35, maxScale * (availableHeightPx / renderedHeight) * 0.995);
+        printClone.style.setProperty('zoom', String(maxScale), 'important');
+        await new Promise(function (resolve) { requestAnimationFrame(resolve); });
+      }
       window.focus();
       awaitingPrintReturn = true;
       window.print();
