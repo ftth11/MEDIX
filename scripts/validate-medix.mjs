@@ -36,6 +36,8 @@ else pass('Script ekspor PDF LK terhubung di index.html');
 const pdfExporter = read('assets/js/lk-pdf-export.js');
 if (!pdfExporter.includes('pdf.save(') || !pdfExporter.includes('html2canvas(staging') || !pdfExporter.includes('window.medixClosePrintSettings')) fail('Ekspor LK PDF langsung atau alur batal belum lengkap');
 else pass('Ekspor LK menghasilkan file PDF langsung dan tombol Batal menutup pengaturan');
+if (!pdfExporter.includes('var fitRatio = Math.min(usableWidth / canvas.width, usableHeight / canvas.height)') || !pdfExporter.includes('var pageCount = 1;') || /pdf\.addPage\(/.test(pdfExporter)) fail('Ekspor LK belum memuat seluruh konten dalam tepat satu halaman');
+else pass('Ekspor LK memakai skala proporsional dan tepat satu halaman');
 if (!html.includes(premiumScript)) fail('Script aksesibilitas premium belum dimuat oleh index.html');
 else pass('Script aksesibilitas premium terhubung di index.html');
 
