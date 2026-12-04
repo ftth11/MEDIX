@@ -985,7 +985,7 @@ function updateBadgeEquipmentSync(text, mode = 'ready') {
                     }, { merge: true });
                 });
                 relevant.filter(change => change.type === 'removed').forEach(change => batch.delete(collection.doc(change.doc.id)));
-                await medixAwaitStage(batch.commit(), 45000, 'Penyimpanan LK ke Firestore');
+                await batch.commit();
                 updateBadgeEquipmentSync(`${dataAlat.length} aset siap`, 'ready');
             } catch (error) {
                 console.error('Sinkronisasi perubahan equipment gagal:', error);
