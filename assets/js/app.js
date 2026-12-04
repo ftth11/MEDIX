@@ -4243,8 +4243,8 @@ function renderMaintenanceHistory() {
         async function medixGenerateLkPdf(payload, documentId) {
             if (!window.jspdf?.jsPDF) throw new Error('Library PDF belum termuat. Muat ulang aplikasi lalu coba kembali.');
             const { jsPDF } = window.jspdf;
-            const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true, putOnlyUsedFonts: true });
-            const pageW = 210, pageH = 297, left = 8, right = 202, width = right - left;
+            const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: [210, 330], compress: true, putOnlyUsedFonts: true });
+            const pageW = 210, pageH = 330, left = 8, right = 202, width = right - left;
             let y = 8, pageNo = 1;
             const lineColor = [75, 85, 99], light = [235, 239, 243], dark = [25, 38, 52];
             const alat = (dataAlat || []).find(a => String(a.id) === String(payload.alatId)) || {};
@@ -4607,24 +4607,15 @@ function renderMaintenanceHistory() {
         }
 
         function medixPrintSavedLKPdf() {
-            const frame = document.getElementById('medix-lk-pdf-frame');
             const link = document.getElementById('medix-lk-pdf-print');
             const url = link?.getAttribute('href') || window.__medixActiveLkPdfUrl || '';
             if (!url) {
                 showToast('PDF belum tersedia. Tutup lalu buka kembali dokumen LK.', 'error');
                 return false;
             }
-
-            // PDF di iframe lintas-origin tidak mengizinkan pemanggilan print()
-            // secara konsisten. Buka PDF langsung dari gestur klik pengguna agar
-            // viewer PDF bawaan browser menampilkan kontrol Cetak/Unduh.
-            const opened = window.open(url, '_blank', 'noopener,noreferrer');
-            if (opened) {
-                try { opened.opener = null; } catch (_) {}
-                return true;
-            }
-            // Jika popup diblokir, navigasikan tab aktif agar PDF tetap terbuka.
-            window.location.assign(url);
+            // Gunakan navigasi tab aktif agar tidak bergantung popup atau iframe lintas-origin.
+            // Viewer PDF bawaan browser menyediakan kontrol cetak dan unduh.
+            window.location.href = url;
             return true;
         }
 
@@ -4753,14 +4744,6 @@ function renderMaintenanceHistory() {
                 return;
             }
 
-            const btnSimpan = document.getElementById('btn-simpan-lk-aksi');
-            if (btnSimpan?.dataset.saving === '1') return;
-            if (btnSimpan) {
-                btnSimpan.dataset.saving = '1';
-                btnSimpan.disabled = true;
-                btnSimpan.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i>Menyimpan...';
-            }
-
             const existingFirebaseId = document.getElementById('dlk-firebase-id')?.value || '';
             const tglKalibrasiInput = document.getElementById('dlk-tglcal')?.value || '';
             const tglExpKalibrasiInput = document.getElementById('dlk-nokal')?.value || '';
@@ -4823,6 +4806,14 @@ function renderMaintenanceHistory() {
                 payload.statusVerifikasi = 'Menunggu Verifikasi';
                 payload.diverifikasiOleh = '';
                 payload.diverifikasiAt = null;
+            }
+
+            const btnSimpan = document.getElementById('btn-simpan-lk-aksi');
+            if (btnSimpan?.dataset.saving === '1') return;
+            if (btnSimpan) {
+                btnSimpan.dataset.saving = '1';
+                btnSimpan.disabled = true;
+                btnSimpan.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i>Menyimpan...';
             }
 
             let uploadedPdfRef = null;
