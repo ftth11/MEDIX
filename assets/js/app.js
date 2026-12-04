@@ -4753,7 +4753,9 @@ function renderMaintenanceHistory() {
             const bulanVal = tglLek.getMonth() + 1;
 
             const selectedAsset = dataAlat.find(item => String(item.id) === String(alatIdRaw)) || {};
-            const payload = {
+            let payload;
+            try {
+                payload = {
                 alatId: alatIdRaw,
                 noInventaris: selectedAsset.noInventaris || selectedAsset.nomorInventaris || selectedAsset.noAset || selectedAsset.kodeAlat || selectedAsset.kodeAset || '',
                 noLk: document.getElementById('dlk-no')?.value || '',
@@ -4787,7 +4789,12 @@ function renderMaintenanceHistory() {
                 tglExpKalibrasi: tglExpKalibrasiInput,
                 isLocked: true,
                 updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-            };
+                };
+            } catch (prepareError) {
+                console.error('Gagal menyiapkan data LK sebelum penyimpanan:', prepareError);
+                showToast('LK belum disimpan. Gagal menyiapkan data: ' + (prepareError?.message || 'periksa isian, foto, dan data pemeriksaan.'), 'error');
+                return;
+            }
 
             const newStatus = payload.hasilTunggal === 'Alat Rusak Perlu Perbaikan'
                 ? 'Dalam Perbaikan'
