@@ -386,7 +386,7 @@
         @media print {
             /* Cetak hanya area LK. Menggunakan display:none pada elemen lain
                mencegah blank page yang sebelumnya muncul sebelum LK. */
-            @page { size: A4 portrait; margin: 6mm; }
+            @page { size: 210mm 330mm; margin: 5mm; }
             html, body {
                 background:#fff !important;
                 width:100% !important;
