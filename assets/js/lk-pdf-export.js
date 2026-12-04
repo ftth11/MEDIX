@@ -1,4 +1,4 @@
-/* MEDIX LK: export a real PDF file without invoking the browser print dialog. */
+/* MEDIX LK: print a native, vector-quality F4 worksheet or save it as PDF. */
 (function () {
   'use strict';
 
@@ -119,9 +119,20 @@
       document.body.classList.remove('medix-lk-printing');
       area.classList.remove('medix-lk-print-ready');
     } finally {
+      // Chrome print dialog blocks until Print/Save or Cancel. Always restore the
+      // application view after either choice so Cancel never leaves a print preview state.
+      area.classList.remove('medix-lk-print-ready');
+      document.body.classList.remove('medix-lk-printing');
       busy = false;
     }
   }
+
+  window.addEventListener('afterprint', function () {
+    var area = el('area-lembar-kerja-resmi');
+    if (area) area.classList.remove('medix-lk-print-ready');
+    document.body.classList.remove('medix-lk-printing');
+    busy = false;
+  });
 
   document.addEventListener('DOMContentLoaded', function () {
     var action = el('medix-print-action');
