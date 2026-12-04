@@ -547,3 +547,8 @@ body.dark-mode .mx-ticket-filter-count{color:#afc4d4}
   background:#fff !important;
   color:#0f172a !important;
 }
+
+
+/* LK uses a fixed F4 portrait one-page print preset; avoid misleading inactive controls. */
+.medix-print-controls.medix-print-lk-fixed > :not(#medix-print-summary){display:none!important}
+.medix-print-controls.medix-print-lk-fixed #medix-print-summary{display:block!important}
