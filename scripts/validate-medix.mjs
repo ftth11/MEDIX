@@ -257,6 +257,10 @@ if (!bhpSnapshotFn.includes('namaItem:u.namaItem') || !bhpSnapshotFn.includes('s
   pass('Histori transaksi BHP menyimpan snapshot identitas item dan tetap konsisten setelah master diedit');
 }
 
+const printCss = read('assets/css/main.css');
+if (!printCss.includes('@page { size: 210mm 330mm; margin: 5mm; }')) fail('Ukuran cetak LK belum menggunakan F4 portrait');
+else pass('Ukuran cetak LK menggunakan F4 portrait 210 × 330 mm');
+
 if (failures.length) {
   console.error('\\nVALIDATION FAILED');
   for (const failure of failures) console.error('- ' + failure);
@@ -264,6 +268,3 @@ if (failures.length) {
 }
 console.log('\\nMEDIX static validation passed.');
 
-const printCss = read('assets/css/main.css');
-if (!printCss.includes('@page { size: 210mm 330mm; margin: 5mm; }')) fail('Ukuran cetak LK belum menggunakan F4 portrait');
-else pass('Ukuran cetak LK menggunakan F4 portrait 210 × 330 mm');
