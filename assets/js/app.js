@@ -4308,8 +4308,7 @@ function renderMaintenanceHistory() {
             }
 
             function pageBreak(required = 18) {
-                // Seluruh elemen ditata pada satu kanvas F4 virtual; skala akhir
-                // dihitung setelah tinggi konten diketahui agar tidak membuat halaman kedua.
+                // Seluruh elemen ditata pada satu kanvas F4 virtual; skala akhir dihitung setelah tinggi konten diketahui.
                 return y + required <= pageH - 12;
             }
             function footer() {
@@ -4528,9 +4527,6 @@ function renderMaintenanceHistory() {
             pdf.setFont('helvetica','italic'); pdf.setFontSize(6); pdf.setTextColor(90,100,110);
             pdf.text('Dokumen ini diterbitkan melalui MEDIX. Data dokumen tidak dapat diedit setelah disimpan.', left, y + 2);
 
-            // Hitung tinggi aktual dari seluruh bagian, termasuk tanda tangan dan footer.
-            // Pass pertama hanya mengukur; pass kedua menggambar seluruh dokumen dalam
-            // satu halaman F4 dengan skala proporsional dan posisi tetap terbaca.
             if (!fitScale) {
                 const contentBottom = y + 8;
                 const requiredScale = Math.min(1, (pageH - 18) / (contentBottom - 8));
@@ -5189,7 +5185,20 @@ function renderMaintenanceHistory() {
             if (kepalaRuanganInput) kepalaRuanganInput.value = record.saksiTtd || "";
             setPenanggungJawabAlkesOtomatis();
             
-            terapkanModeLockedPer        async function pemicuCetakDokumen() {
+            terapkanModeLockedPermanenLk();
+            renderBHPUsageLK();
+            const areaLK = document.getElementById('area-lembar-kerja-resmi'); 
+            areaLK.classList.remove('hidden'); areaLK.scrollTop = 0;
+
+            setTimeout(async () => {
+                initSignatures();
+                if(record.ttdTeknisi) muatTandaTanganKeCanvas('sig-teknisi', record.ttdTeknisi);
+                if(record.ttdUser) muatTandaTanganKeCanvas('sig-user', record.ttdUser);
+                if(record.ttdPJ) muatTandaTanganKeCanvas('sig-pj', record.ttdPJ);
+            }, 300);
+        }
+
+        async function pemicuCetakDokumen() {
             if (!izinMenu('lk','print')) {
                 showToast('Anda tidak memiliki izin mencetak LK.', 'error');
                 return;
@@ -5202,11 +5211,7 @@ function renderMaintenanceHistory() {
             try {
                 let record = (dataLembarKerja || []).find(item => String(item.id) === String(savedId));
                 if (!record) {
-                    const snapshot = await medixAwaitStage(
-                        db.collection('lembarKerja').doc(savedId).get(),
-                        20000,
-                        'Memuat arsip LK'
-                    );
+                    const snapshot = await medixAwaitStage(db.collection('lembarKerja').doc(savedId).get(), 20000, 'Memuat arsip LK');
                     if (!snapshot.exists) throw new Error('Arsip LK tidak ditemukan di Firestore.');
                     record = { id: snapshot.id, ...snapshot.data() };
                 }
@@ -5215,20 +5220,6 @@ function renderMaintenanceHistory() {
                 console.error('[MEDIX] Preview LK dari formulir gagal:', error);
                 showToast('Preview LK gagal dibuka: ' + (error.message || error), 'error');
             }
-        }
-       console.error('Area LK tidak ditemukan.');
-                return;
-            }
-            area.classList.remove('hidden');
-            try { siapkanLKUntukCetak(); } catch (err) { console.warn('Persiapan print LK:', err); }
-            medixOpenPrintSettings(window, {
-                title: 'Lembar Kerja Pemeliharaan',
-                mode: 'lk',
-                defaultPreset: 'F4',
-                defaultOrientation: 'portrait',
-                defaultMargin: 5,
-                targetSelector: '#area-lembar-kerja-resmi'
-            });
         }
 
         // Fallback: pastikan tombol LK tetap memiliki handler meskipun inline
