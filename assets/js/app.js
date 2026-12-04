@@ -4692,8 +4692,10 @@ function renderMaintenanceHistory() {
             const hariVal = tglLek.getDate();
             const bulanVal = tglLek.getMonth() + 1;
 
+            const selectedAsset = dataAlat.find(item => String(item.id) === String(alatIdRaw)) || {};
             const payload = {
                 alatId: alatIdRaw,
+                noInventaris: selectedAsset.noInventaris || selectedAsset.nomorInventaris || selectedAsset.noAset || selectedAsset.kodeAlat || selectedAsset.kodeAset || '',
                 noLk: document.getElementById('dlk-no')?.value || '',
                 statusVerifikasi: 'Menunggu Verifikasi',
                 diverifikasiOleh: '',
@@ -5571,10 +5573,13 @@ function renderMaintenanceHistory() {
             if(a) {
                 document.getElementById('dlk-selected-alat-id').value = a.id;
                 let dMerk = a.merk || '-', dTipe = a.tipe || '-', dSeri = a.seri || '-', dLokasi = a.ruangan || a.lokasi || '-';
+                const dInventaris = a.noInventaris || a.nomorInventaris || a.noAset || a.kodeAlat || a.kodeAset || '-';
                 document.getElementById('dlk-nama').value = a.nama; 
                 document.getElementById('dlk-merk').value = dMerk; 
                 document.getElementById('dlk-tipe').value = dTipe; 
-                document.getElementById('dlk-seri').value = dSeri; 
+                document.getElementById('dlk-seri').value = dSeri;
+                const inventarisField = document.getElementById('dlk-inventaris');
+                if (inventarisField) inventarisField.value = dInventaris;
                 document.getElementById('dlk-lokasi').value = dLokasi;
 
                 // Otomatis isi kepala ruangan/petugas berdasarkan lokasi alat.
@@ -6239,6 +6244,7 @@ function renderMaintenanceHistory() {
             document.getElementById('form-alat-merk').value = ""; 
             document.getElementById('form-alat-tipe').value = ""; 
             document.getElementById('form-alat-seri').value = ""; 
+            document.getElementById('form-alat-inventaris').value = "";
             document.getElementById('form-alat-izin').value = ""; 
             document.getElementById('form-alat-lokasi').value = "";
             ['form-alat-em-fungsi','form-alat-em-risiko','form-alat-em-perawatan','form-alat-em-insiden'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
@@ -6254,6 +6260,7 @@ function renderMaintenanceHistory() {
             document.getElementById('form-alat-merk').value = a.merk || ''; 
             document.getElementById('form-alat-tipe').value = a.tipe || ''; 
             document.getElementById('form-alat-seri').value = a.seri || ''; 
+            document.getElementById('form-alat-inventaris').value = a.noInventaris || a.nomorInventaris || a.noAset || a.kodeAlat || a.kodeAset || '';
             document.getElementById('form-alat-izin').value = a.izinEdar || a.edar || ''; 
             document.getElementById('form-alat-lokasi').value = a.ruangan || a.lokasi || '';
             const em = ambilNilaiEMDariEquipment(a) || normalisasiAssetUntukEquipment(a, 0, {}) || a;
@@ -6283,7 +6290,8 @@ function renderMaintenanceHistory() {
             if (anyEM && !completeEM) { showToast('Jika penilaian EM diisi, semua 4 komponen harus lengkap.', 'error'); return; }
             const payload = { 
                 nama: document.getElementById('form-alat-nama').value, merk: document.getElementById('form-alat-merk').value, 
-                tipe: document.getElementById('form-alat-tipe').value, seri: document.getElementById('form-alat-seri').value, 
+                tipe: document.getElementById('form-alat-tipe').value, seri: document.getElementById('form-alat-seri').value,
+                noInventaris: document.getElementById('form-alat-inventaris').value.trim(),
                 izinEdar: document.getElementById('form-alat-izin').value, ruangan: document.getElementById('form-alat-lokasi').value,
                 emFungsi: parseOptionalNumber('form-alat-em-fungsi'),
                 emRisiko: parseOptionalNumber('form-alat-em-risiko'),
