@@ -34,11 +34,12 @@ const lkPdfScript = './assets/js/lk-pdf-export.js';
 if (!html.includes(lkPdfScript)) fail('Script ekspor PDF LK belum dimuat oleh index.html');
 else pass('Script ekspor PDF LK terhubung di index.html');
 const lkHtml = read('index.html');
+const lkApp = read('assets/js/app.js');
+const printCss = read('assets/css/main.css');
 if (!lkHtml.includes('id="form-alat-inventaris"') || !lkHtml.includes('id="dlk-inventaris"') || !lkHtml.includes('No. Inventaris</th>')) fail('Kolom No. Inventaris belum tersedia di Master Aset dan LK');
 else pass('Kolom No. Inventaris tersedia pada Master Aset dan otomatis tampil di LK');
 if (!lkApp.includes('noInventaris: selectedAsset.noInventaris') || !lkApp.includes("document.getElementById('dlk-inventaris')")) fail('Snapshot No. Inventaris LK belum tersimpan');
 else pass('No. Inventaris disalin ke snapshot dokumen LK');
-const lkApp = read('assets/js/app.js');
 if (!lkApp.includes('function normalisasiNomorSeriWorksheet') || !lkApp.includes('exactMatches.length === 1') || !lkApp.includes('sinkronisasiDataAlatKeWorksheet(exactMatches[0].id)')) fail('Pencarian S/N LK belum mendukung pengisian otomatis untuk kecocokan unik');
 else pass('LK otomatis mengisi data aset saat S/N cocok tepat dan unik');
 const pdfExporter = read('assets/js/lk-pdf-export.js');
@@ -269,7 +270,6 @@ if (!bhpSnapshotFn.includes('namaItem:u.namaItem') || !bhpSnapshotFn.includes('s
 
 if (!printCss.includes('zoom:0.86 !important;') || !printCss.includes('width:232mm !important;')) fail('Skala satu halaman LK belum dioptimalkan untuk F4');
 else pass('Skala cetak LK dioptimalkan untuk satu halaman F4 portrait');
-const printCss = read('assets/css/main.css');
 if (!printCss.includes('@page { size: 210mm 330mm; margin: 5mm; }')) fail('Ukuran cetak LK belum menggunakan F4 portrait');
 else pass('Ukuran cetak LK menggunakan F4 portrait 210 × 330 mm');
 
