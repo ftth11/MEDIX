@@ -40,6 +40,8 @@
       modal.querySelectorAll('[data-orient]').forEach(function (button) {
         button.classList.toggle('active', button.getAttribute('data-orient') === orient);
       });
+      var controls = modal.querySelector('.medix-print-controls');
+      if (controls) controls.classList.toggle('medix-print-lk-fixed', activeConfig && activeConfig.mode === 'lk');
       var summary = el('medix-print-summary');
       if (summary) summary.textContent = 'LK dicetak pada kertas F4 portrait (210 × 330 mm), satu halaman. Pilih Save as PDF pada tujuan printer. Teks dan tabel tetap tajam, bukan gambar.';
     }
