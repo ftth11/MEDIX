@@ -4560,41 +4560,20 @@ function renderMaintenanceHistory() {
             medixRenderPdfViewerMeta(record);
 
             try {
-                let url = '';
-                // Selalu minta URL unduhan terbaru dari Storage jika path tersedia.
-                // Ini menghindari token URL lama/kedaluwarsa yang tersimpan di Firestore.
-                if (record.pdfStoragePath) {
-                    try {
-                        url = await storage.ref(record.pdfStoragePath).getDownloadURL();
-                        const head = await fetch(url, { method: 'GET', headers: { Range: 'bytes=0-4' } });
-                        if (!head.ok) throw new Error('PDF tidak dapat diakses dari Firebase Storage (' + head.status + ').');
-                    } catch (storageError) {
-                        if (record.pdfUrl) {
-                            console.warn('[MEDIX] PDF Storage lama tidak tersedia; memakai URL arsip cadangan.', storageError);
-                            url = record.pdfUrl;
-                        } else {
-                            console.warn('[MEDIX] Storage tidak tersedia; PDF diregenerasi lokal dari data LK.', storageError);
-                        }
-                    }
-                } else if (record.pdfUrl) {
-                    url = record.pdfUrl;
+                // Semua preview dan cetak selalu dibangun ulang dari snapshot Firestore.
+                // PDF lama/URL Storage diabaikan agar format arsip lama ikut seragam
+                // dan aplikasi tidak bergantung pada Firebase Storage atau billing.
+                const localPdfBlob = await medixAwaitStage(
+                    medixGenerateLkPdf(record, record.id || ''),
+                    90000,
+                    'Pembuatan PDF lokal dari arsip Firestore'
+                );
+                if (!(localPdfBlob instanceof Blob) || localPdfBlob.type !== 'application/pdf') {
+                    throw new Error('PDF lokal gagal dibuat dari data LK.');
                 }
-
-                // Mode gratis: jika Storage tidak tersedia, bentuk PDF langsung di browser
-                // dari data LK yang tersimpan di Firestore. Tidak ada upload atau billing.
-                if (!url) {
-                    const localPdfBlob = await medixAwaitStage(
-                        medixGenerateLkPdf(record, record.id || ''),
-                        90000,
-                        'Pembuatan PDF lokal'
-                    );
-                    if (!(localPdfBlob instanceof Blob) || localPdfBlob.type !== 'application/pdf') {
-                        throw new Error('PDF lokal gagal dibuat dari data LK.');
-                    }
-                    if (window.__medixLkPdfObjectUrl) URL.revokeObjectURL(window.__medixLkPdfObjectUrl);
-                    window.__medixLkPdfObjectUrl = URL.createObjectURL(localPdfBlob);
-                    url = window.__medixLkPdfObjectUrl;
-                }
+                if (window.__medixLkPdfObjectUrl) URL.revokeObjectURL(window.__medixLkPdfObjectUrl);
+                window.__medixLkPdfObjectUrl = URL.createObjectURL(localPdfBlob);
+                const url = window.__medixLkPdfObjectUrl;
 
                 window.__medixActiveLkPdfUrl = url;
                 // Tunggu PDF selesai dimuat di iframe sebelum mengaktifkan tombol Cetak.
