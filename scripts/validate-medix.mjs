@@ -42,7 +42,7 @@ const lkApp = read('assets/js/app.js');
 if (!lkApp.includes('function normalisasiNomorSeriWorksheet') || !lkApp.includes('exactMatches.length === 1') || !lkApp.includes('sinkronisasiDataAlatKeWorksheet(exactMatches[0].id)')) fail('Pencarian S/N LK belum mendukung pengisian otomatis untuk kecocokan unik');
 else pass('LK otomatis mengisi data aset saat S/N cocok tepat dan unik');
 const pdfExporter = read('assets/js/lk-pdf-export.js');
-if (!pdfExporter.includes('window.print()') || !pdfExporter.includes('document.body.classList.add(\'medix-lk-printing\')') || !pdfExporter.includes('window.medixClosePrintSettings')) fail('Alur cetak native LK atau tombol Batal belum lengkap');
+if (!pdfExporter.includes('window.print()') || !pdfExporter.includes('document.body.classList.add(\'medix-lk-printing\')') || !pdfExporter.includes('window.medixClosePrintSettings') || !pdfExporter.includes("window.addEventListener('afterprint'") || !pdfExporter.includes("area.classList.remove('medix-lk-print-ready')")) fail('Alur cetak native LK atau pemulihan halaman setelah batal belum lengkap');
 else pass('LK memakai mesin cetak native browser dan tombol Batal menutup pengaturan');
 if (pdfExporter.includes('html2canvas') || pdfExporter.includes('pdf.addImage(')) fail('PDF LK tidak boleh diraster menjadi satu gambar');
 else pass('PDF LK tidak diraster; teks dan elemen dokumen tetap tajam');
