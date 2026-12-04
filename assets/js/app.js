@@ -4870,7 +4870,7 @@ function renderMaintenanceHistory() {
                         immutable: 'true',
                         generatedBy: auth.currentUser?.uid || ''
                     }
-                });
+                }), 90000, 'Unggah PDF ke Firebase Storage');
                 payload.pdfStoragePath = pdfStoragePath;
                 payload.pdfFileName = `${safeFileNo}.pdf`;
                 payload.pdfMimeType = 'application/pdf';
@@ -4888,7 +4888,7 @@ function renderMaintenanceHistory() {
                     status: newStatus,
                     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                 }, { merge: true });
-                await batch.commit();
+                await medixAwaitStage(batch.commit(), 45000, 'Penyimpanan LK ke Firestore');
                 // Setelah Firestore berhasil commit, PDF sudah menjadi dokumen arsip.
                 // Jangan hapus PDF bila ada proses pasca-simpan yang gagal.
                 uploadedPdfRef = null;
@@ -4936,13 +4936,13 @@ function renderMaintenanceHistory() {
                             certPdf: '-',
                             hasil: payload.hasilTunggal.includes('Rusak') ? 'Alat Tidak Laik Digunakan' : 'Alat Laik Digunakan',
                             createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                        });
+                        }), 20000, 'Penyimpanan data kalibrasi');
                     } catch (calError) {
                         console.warn('Kalibrasi tidak tersimpan:', calError);
                     }
                 }
                 // Sertifikat/kalibrasi juga masuk projection publik setelah tersimpan.
-                medixSyncCurrentAssetPublicHistory(alatIdRaw);
+                medixSyncCurrentAssetPublicHistory(alatIdRaw).catch(err => console.warn('Sinkronisasi riwayat publik tertunda:', err));
 
                 // Projection equipment hanya cache/kompatibilitas.
                 try {
@@ -4953,7 +4953,7 @@ function renderMaintenanceHistory() {
                         teknisi: tekNama,
                         kondisi: payload.hasilTunggal.includes('Rusak') ? 'Kurang Baik' : 'Baik',
                         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-                    }, { merge: true });
+                    }, { merge: true }), 20000, 'Pembaruan status equipment');
                 } catch (equipmentError) {
                     console.warn('Projection equipment tidak dapat diperbarui:', equipmentError);
                 }
