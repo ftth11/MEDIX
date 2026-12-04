@@ -4560,27 +4560,33 @@ function renderMaintenanceHistory() {
                         url = await storage.ref(record.pdfStoragePath).getDownloadURL();
                         const head = await fetch(url, { method: 'GET', headers: { Range: 'bytes=0-4' } });
                         if (!head.ok) throw new Error('PDF tidak dapat diakses dari Firebase Storage (' + head.status + ').');
-                        const contentType = head.headers.get('content-type') || '';
-                        if (!contentType.toLowerCase().includes('pdf') && head.status !== 206) {
-                            const sample = await head.arrayBuffer();
-                            const signature = new TextDecoder().decode(sample.slice(0, 5));
-                            if (signature !== '%PDF-') throw new Error('Berkas di Firebase Storage bukan PDF yang valid.');
-                        }
                     } catch (storageError) {
-                        // Arsip lama dapat memiliki pdfUrl langsung meskipun path Storage
-                        // sudah tidak tersedia. Gunakan URL arsip sebagai fallback.
                         if (record.pdfUrl) {
-                            console.warn('[MEDIX] PDF Storage tidak tersedia; memakai URL arsip cadangan.', storageError);
+                            console.warn('[MEDIX] PDF Storage lama tidak tersedia; memakai URL arsip cadangan.', storageError);
                             url = record.pdfUrl;
                         } else {
-                            throw storageError;
+                            console.warn('[MEDIX] Storage tidak tersedia; PDF diregenerasi lokal dari data LK.', storageError);
                         }
                     }
                 } else if (record.pdfUrl) {
                     url = record.pdfUrl;
                 }
 
-                if (!url) throw new Error('URL PDF dan lokasi penyimpanan PDF tidak tersedia pada data LK.');
+                // Mode gratis: jika Storage tidak tersedia, bentuk PDF langsung di browser
+                // dari data LK yang tersimpan di Firestore. Tidak ada upload atau billing.
+                if (!url) {
+                    const localPdfBlob = await medixAwaitStage(
+                        medixGenerateLkPdf(record, record.id || ''),
+                        90000,
+                        'Pembuatan PDF lokal'
+                    );
+                    if (!(localPdfBlob instanceof Blob) || localPdfBlob.type !== 'application/pdf') {
+                        throw new Error('PDF lokal gagal dibuat dari data LK.');
+                    }
+                    if (window.__medixLkPdfObjectUrl) URL.revokeObjectURL(window.__medixLkPdfObjectUrl);
+                    window.__medixLkPdfObjectUrl = URL.createObjectURL(localPdfBlob);
+                    url = window.__medixLkPdfObjectUrl;
+                }
 
                 window.__medixActiveLkPdfUrl = url;
                 frame.src = url + (url.includes('#') ? '' : '#toolbar=1&navpanes=0&view=FitH');
@@ -4844,7 +4850,7 @@ function renderMaintenanceHistory() {
             let saveStage = 'persiapan nomor dokumen (lokal, tanpa akses systemCounters)';
             try {
                 if (!auth.currentUser) throw new Error('Sesi login tidak aktif. Silakan login ulang.');
-                if (!storage || !db) throw new Error('Layanan Firebase belum siap. Muat ulang aplikasi.');
+                if (!db) throw new Error('Firestore belum siap. Muat ulang aplikasi.');
                 // Dokumen utama dan status aset diprioritaskan. Sinkronisasi stok BHP
                 // dan penutupan tiket dilakukan sesudah commit agar izin koleksi tambahan
                 // tidak menggagalkan arsip LK/PDF yang utama.
@@ -4866,31 +4872,15 @@ function renderMaintenanceHistory() {
                     lkRef = db.collection('lembarKerja').doc();
                 }
 
-                // PDF final dibuat dan diunggah SEBELUM commit Firestore. Dengan demikian,
-                // dokumen LK tidak akan tercatat tersimpan bila berkas PDF resminya gagal dibuat.
-                saveStage = 'pembuatan PDF';
-                const pdfBlob = await medixAwaitStage(medixGenerateLkPdf(payload, lkRef.id), 90000, 'Pembuatan PDF');
-                if (!(pdfBlob instanceof Blob) || pdfBlob.size < 500 || pdfBlob.type !== 'application/pdf') {
-                    throw new Error('Generator tidak menghasilkan berkas PDF yang valid.');
-                }
-                const pdfSha256 = await medixSha256(pdfBlob);
-                const safeFileNo = String(payload.noLk || 'LK').replace(/[^a-zA-Z0-9_-]+/g, '_');
-                const pdfStoragePath = `lembarKerjaPdf/${lkRef.id}/${safeFileNo}.pdf`;
-                uploadedPdfRef = storage.ref(pdfStoragePath);
-                await medixAwaitStage(uploadedPdfRef.put(pdfBlob, {
-                    contentType: 'application/pdf',
-                    customMetadata: {
-                        lkId: lkRef.id,
-                        noLk: payload.noLk,
-                        immutable: 'true',
-                        generatedBy: auth.currentUser?.uid || ''
-                    }
-                }), 90000, 'Unggah PDF ke Firebase Storage');
-                payload.pdfStoragePath = pdfStoragePath;
-                payload.pdfFileName = `${safeFileNo}.pdf`;
+                // Mode gratis tanpa Firebase Storage: PDF dibuat saat dibuka/cetak.
+                // Data LK tetap disimpan permanen di Firestore; tidak ada upload berbayar.
+                saveStage = 'menyiapkan arsip LK tanpa Firebase Storage';
+                payload.pdfStoragePath = '';
+                payload.pdfUrl = '';
+                payload.pdfFileName = String(payload.noLk || 'LK').replace(/[^a-zA-Z0-9_-]+/g, '_') + '.pdf';
                 payload.pdfMimeType = 'application/pdf';
-                payload.pdfSha256 = pdfSha256;
-                payload.pdfStatus = 'ready';
+                payload.pdfSha256 = '';
+                payload.pdfStatus = 'generated-on-demand';
                 payload.pdfImmutable = true;
                 payload.pdfVersion = 1;
                 payload.pdfGeneratedAt = firebase.firestore.FieldValue.serverTimestamp();
