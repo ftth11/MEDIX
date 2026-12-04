@@ -43,8 +43,8 @@ else pass('No. Inventaris disalin ke snapshot dokumen LK');
 if (!lkApp.includes('function normalisasiNomorSeriWorksheet') || !lkApp.includes('exactMatches.length === 1') || !lkApp.includes('sinkronisasiDataAlatKeWorksheet(exactMatches[0].id)')) fail('Pencarian S/N LK belum mendukung pengisian otomatis untuk kecocokan unik');
 else pass('LK otomatis mengisi data aset saat S/N cocok tepat dan unik');
 const pdfExporter = read('assets/js/lk-pdf-export.js');
-if (!pdfExporter.includes("@page { size: 210mm 330mm; margin: 5mm; }") || !pdfExporter.includes("var pageStyle = el('medix-lk-f4-page-rule')") || !pdfExporter.includes("if (pageStyle) pageStyle.remove()")) fail('Ukuran F4 LK belum dikunci sementara atau tidak dibersihkan setelah cetak');
-else pass('Ukuran F4 LK dikunci sementara dan aturan dibersihkan setelah cetak');
+if (!pdfExporter.includes("@page { size: 210mm 330mm; margin: 10mm; }") || !pdfExporter.includes("var pageStyle = el('medix-lk-f4-page-rule')") || !pdfExporter.includes("if (pageStyle) pageStyle.remove()")) fail('Ukuran F4 LK dengan margin 10 mm belum dikunci sementara atau tidak dibersihkan setelah cetak');
+else pass('Ukuran F4 LK dengan margin 10 mm dikunci sementara dan aturan dibersihkan setelah cetak');
 if (!pdfExporter.includes('window.print()') || !pdfExporter.includes('printClone = area.cloneNode(true)') || !pdfExporter.includes('event.stopImmediatePropagation()') || !pdfExporter.includes("window.addEventListener('afterprint', cleanupPrint)") || !pdfExporter.includes('pendingPrintClone.parentNode.removeChild(pendingPrintClone)') || !pdfExporter.includes('awaitingPrintReturn = true')) fail('Tombol cetak LK, clone dokumen, atau pemulihan setelah dialog ditutup belum lengkap');
 else pass('Tombol cetak memakai delegasi event, clone LK di BODY, dan pemulihan Print/Cancel desktop/mobile');
 if (pdfExporter.includes('html2canvas') || pdfExporter.includes('pdf.addImage(')) fail('PDF LK tidak boleh diraster menjadi satu gambar');
@@ -74,14 +74,12 @@ const saveLockAt = saveFn.indexOf("btnSimpan.dataset.saving = '1'");
 const payloadReadyAt = saveFn.indexOf('payload.riwayatAudit =');
 if (saveLockAt < 0 || payloadReadyAt < 0 || saveLockAt < payloadReadyAt) fail('Tombol Simpan LK dikunci sebelum payload siap dan dapat tertinggal loading');
 else pass('Tombol Simpan LK baru dikunci setelah seluruh payload selesai disiapkan');
-if (!appLogic.includes("format: [210, 330]") || !appLogic.includes("pageH = 330")) fail('PDF arsip LK belum menggunakan ukuran F4 portrait');
-else pass('PDF arsip LK menggunakan ukuran F4 portrait 210 × 330 mm');
-if (!appLogic.includes("printLink.dataset.pdfUrl = url;") || !appLogic.includes("frame.contentWindow.print()") || !appLogic.includes("window.open(url, '_blank')")) fail('Cetak PDF arsip belum mencetak viewer aktif dan menyediakan fallback tab PDF');
-else pass('Cetak PDF arsip mencetak viewer aktif dengan fallback tab PDF');
-if (!appLogic.includes("payload.pemeriksaanKinerjaLK ?? payload.pemeriksaanKinerja") || !appLogic.includes("parsePdfList(payload.paramAlatKerja") || !appLogic.includes("payload.envSuhu")) fail('Generator PDF arsip belum menggunakan snapshot data LK tersimpan');
-else pass('Generator PDF arsip menggunakan snapshot data LK tersimpan, bukan state form aktif');
-if (!appLogic.includes("medixOpenLKPdf({ id: lkRef.id, ...payload }).catch") || appLogic.includes("await medixOpenLKPdf({ id: lkRef.id, ...payload })")) fail('Penyimpanan LK masih menunggu preview PDF sehingga tombol dapat tertahan loading');
-else pass('Preview PDF berjalan nonblocking setelah penyimpanan LK selesai');
+if (!pdfExporter.includes("window.medixPrintLKFromForm = exportLKPdf") || !appLogic.includes("await window.medixPrintLKFromForm()")) fail('Tombol cetak LK belum memakai clone HTML dari formulir yang sama');
+else pass('Cetak LK memakai snapshot layout HTML formulir yang sama untuk preview PDF');
+if (!appLogic.includes("window.medixPrintLKFromForm().catch") || appLogic.includes("await medixOpenLKPdf({ id: lkRef.id, ...payload })")) fail('Preview cetak setelah penyimpanan LK belum berjalan nonblocking');
+else pass('Preview cetak berjalan nonblocking setelah penyimpanan LK selesai');
+if (!appLogic.includes("Riwayat LK selalu dibuka melalui layout formulir yang sama")) fail('Riwayat LK belum menggunakan layout formulir yang sama');
+else pass('Riwayat LK diarahkan ke preview PDF dengan layout formulir yang sama');
 
 for (const marker of ["'asset-stat-total': dataAlat.length", "'ticket-stat-total': dataTiket.length", "'doc-stat-total': docCountAll"]) {
   if (!appLogic.includes(marker)) fail('Penghitung KPI berbasis data tidak ditemukan: ' + marker);
@@ -284,10 +282,10 @@ if (!bhpSnapshotFn.includes('namaItem:u.namaItem') || !bhpSnapshotFn.includes('s
   pass('Histori transaksi BHP menyimpan snapshot identitas item dan tetap konsisten setelah master diedit');
 }
 
-if (!printCss.includes('zoom:0.86 !important;') || !printCss.includes('width:232mm !important;') || !pdfExporter.includes("addEventListener('beforeprint'") || !pdfExporter.includes('availableHeightPx = 320 * 96 / 25.4') || !pdfExporter.includes('max-height:none !important; overflow:visible !important;')) fail('Skala dinamis F4 belum dihitung saat beforeprint atau perlindungan konten uraian LK belum lengkap');
-else pass('Skala LK dihitung saat beforeprint berdasarkan layout F4 dan uraian tidak dipotong');
-if (!printCss.includes('@page { size: 210mm 330mm; margin: 5mm; }')) fail('Ukuran cetak LK belum menggunakan F4 portrait');
-else pass('Ukuran cetak LK menggunakan F4 portrait 210 × 330 mm');
+if (!pdfExporter.includes("addEventListener('beforeprint'") || !pdfExporter.includes('availableHeightPx = 310 * 96 / 25.4') || !printCss.includes('max-height:none !important; overflow:visible !important;')) fail('Skala dinamis F4 belum dihitung saat beforeprint atau perlindungan konten uraian LK belum lengkap');
+else pass('Skala LK dihitung saat beforeprint berdasarkan area cetak F4 dan uraian tidak dipotong');
+if (!printCss.includes('size:210mm 330mm !important;margin:10mm !important;') || !printCss.includes('width:190mm !important;')) fail('Ukuran cetak LK belum menggunakan F4 portrait dengan margin 10 mm');
+else pass('Ukuran cetak LK menggunakan F4 portrait 210 × 330 mm dan margin 10 mm');
 
 if (failures.length) {
   console.error('\\nVALIDATION FAILED');
