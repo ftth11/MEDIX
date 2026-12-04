@@ -4574,11 +4574,9 @@ function renderMaintenanceHistory() {
                 window.__medixActiveLkPdfUrl = url;
                 frame.src = url + (url.includes('#') ? '' : '#toolbar=1&navpanes=0&view=FitH');
 
-                // Link native browser: tidak memakai listener/aksi popup JavaScript.
-                printLink.href = url;
-                printLink.target = '_blank';
-                printLink.removeAttribute('href');
-                printLink.removeAttribute('target');
+                // Tombol Cetak memakai URL PDF aktif secara langsung melalui handler klik.
+                // Tidak memasang lalu menghapus href karena elemen ini adalah BUTTON, bukan tautan.
+                printLink.dataset.pdfUrl = url;
                 printLink.disabled = false;
                 printLink.removeAttribute('aria-disabled');
                 printLink.removeAttribute('tabindex');
@@ -4608,14 +4606,23 @@ function renderMaintenanceHistory() {
 
         function medixPrintSavedLKPdf() {
             const link = document.getElementById('medix-lk-pdf-print');
-            const url = link?.getAttribute('href') || window.__medixActiveLkPdfUrl || '';
+            const url = link?.dataset.pdfUrl || window.__medixActiveLkPdfUrl || '';
             if (!url) {
                 showToast('PDF belum tersedia. Tutup lalu buka kembali dokumen LK.', 'error');
                 return false;
             }
-            // Gunakan navigasi tab aktif agar tidak bergantung popup atau iframe lintas-origin.
-            // Viewer PDF bawaan browser menyediakan kontrol cetak dan unduh.
-            window.location.href = url;
+            // Buka PDF langsung dari aksi pengguna agar browser menampilkan toolbar
+            // cetak/unduh native. Jika popup diblokir, gunakan tab aktif sebagai fallback.
+            try {
+                const pdfWindow = window.open(url, '_blank');
+                if (pdfWindow) {
+                    try { pdfWindow.opener = null; } catch (_) {}
+                    return true;
+                }
+            } catch (error) {
+                console.warn('[MEDIX] Tab PDF baru diblokir:', error);
+            }
+            window.location.assign(url);
             return true;
         }
 
@@ -4958,7 +4965,11 @@ function renderMaintenanceHistory() {
 
                 document.getElementById('area-lembar-kerja-resmi')?.classList.add('hidden');
                 showToast(`Lembar Kerja ${payload.noLk} berhasil disimpan sebagai PDF final dan masuk rekapan.${bhpSyncWarning}`, bhpSyncWarning ? 'warning' : 'success');
-                await medixOpenLKPdf({ id: lkRef.id, ...payload });
+                // Preview arsip adalah proses terpisah. Jangan menahan tombol Simpan
+                // menunggu Firebase Storage/iframe selesai memuat PDF.
+                medixOpenLKPdf({ id: lkRef.id, ...payload }).catch(error => {
+                    console.warn('[MEDIX] LK tersimpan, tetapi preview PDF belum terbuka:', error);
+                });
                 jadwalkanRenderAll();
             } catch (error) {
                 if (uploadedPdfRef) {
