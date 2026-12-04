@@ -111,6 +111,13 @@
       area.classList.remove('hidden');
       area.classList.add('medix-lk-print-ready');
       document.body.classList.add('medix-lk-printing');
+      // Beberapa modul cetak MEDIX mendefinisikan @page A4 secara global.
+      // Sisipkan aturan F4 paling akhir hanya selama LK dicetak agar tidak
+      // mengubah ukuran label, laporan rekap, atau dokumen lainnya.
+      var pageStyle = document.createElement('style');
+      pageStyle.id = 'medix-lk-f4-page-rule';
+      pageStyle.textContent = '@media print { @page { size: 210mm 330mm; margin: 5mm; } }';
+      document.head.appendChild(pageStyle);
       window.focus();
       window.print();
     } catch (error) {
@@ -123,6 +130,8 @@
       // application view after either choice so Cancel never leaves a print preview state.
       area.classList.remove('medix-lk-print-ready');
       document.body.classList.remove('medix-lk-printing');
+      var pageStyle = el('medix-lk-f4-page-rule');
+      if (pageStyle) pageStyle.remove();
       busy = false;
     }
   }
@@ -131,6 +140,8 @@
     var area = el('area-lembar-kerja-resmi');
     if (area) area.classList.remove('medix-lk-print-ready');
     document.body.classList.remove('medix-lk-printing');
+    var pageStyle = el('medix-lk-f4-page-rule');
+    if (pageStyle) pageStyle.remove();
     busy = false;
   });
 
