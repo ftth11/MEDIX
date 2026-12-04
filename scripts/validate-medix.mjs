@@ -34,10 +34,10 @@ const lkPdfScript = './assets/js/lk-pdf-export.js';
 if (!html.includes(lkPdfScript)) fail('Script ekspor PDF LK belum dimuat oleh index.html');
 else pass('Script ekspor PDF LK terhubung di index.html');
 const pdfExporter = read('assets/js/lk-pdf-export.js');
-if (!pdfExporter.includes('pdf.save(') || !pdfExporter.includes('html2canvas(staging') || !pdfExporter.includes('window.medixClosePrintSettings')) fail('Ekspor LK PDF langsung atau alur batal belum lengkap');
-else pass('Ekspor LK menghasilkan file PDF langsung dan tombol Batal menutup pengaturan');
-if (!pdfExporter.includes('var fitRatio = Math.min(usableWidth / canvas.width, usableHeight / canvas.height)') || !pdfExporter.includes('var pageCount = 1;') || /pdf\.addPage\(/.test(pdfExporter)) fail('Ekspor LK belum memuat seluruh konten dalam tepat satu halaman');
-else pass('Ekspor LK memakai skala proporsional dan tepat satu halaman');
+if (!pdfExporter.includes('window.print()') || !pdfExporter.includes('document.body.classList.add(\'medix-lk-printing\')') || !pdfExporter.includes('window.medixClosePrintSettings')) fail('Alur cetak native LK atau tombol Batal belum lengkap');
+else pass('LK memakai mesin cetak native browser dan tombol Batal menutup pengaturan');
+if (pdfExporter.includes('html2canvas') || pdfExporter.includes('pdf.addImage(')) fail('PDF LK tidak boleh diraster menjadi satu gambar');
+else pass('PDF LK tidak diraster; teks dan elemen dokumen tetap tajam');
 if (!html.includes(premiumScript)) fail('Script aksesibilitas premium belum dimuat oleh index.html');
 else pass('Script aksesibilitas premium terhubung di index.html');
 
@@ -263,3 +263,7 @@ if (failures.length) {
   process.exit(1);
 }
 console.log('\\nMEDIX static validation passed.');
+
+const printCss = read('assets/css/main.css');
+if (!printCss.includes('@page { size: 210mm 330mm; margin: 5mm; }')) fail('Ukuran cetak LK belum menggunakan F4 portrait');
+else pass('Ukuran cetak LK menggunakan F4 portrait 210 × 330 mm');
