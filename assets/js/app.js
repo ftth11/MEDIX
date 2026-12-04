@@ -3429,9 +3429,26 @@ function renderMaintenanceHistory() {
             if(containerEl) { populasikanDropdownAlatDiWorksheet(document.getElementById('input-search-alat-worksheet').value); containerEl.style.display = "block"; }
         }
 
+        function normalisasiNomorSeriWorksheet(value) {
+            return String(value || '').trim().toUpperCase().replace(/\\s+/g, '');
+        }
+
         function handleSearchWorksheetAlat(kw) {
-            populasikanDropdownAlatDiWorksheet(kw);
             const containerEl = document.getElementById('dropdown-pilih-alat-worksheet');
+            const serialInput = normalisasiNomorSeriWorksheet(kw);
+            if (serialInput) {
+                // Pemindaian barcode/ketik SN: pilih otomatis hanya bila cocok tepat
+                // dengan satu aset. Jika SN ganda, biarkan pengguna memilih dari daftar.
+                const exactMatches = dataAlat.filter(item =>
+                    normalisasiNomorSeriWorksheet(item.seri || item.serialNumber || item.sn) === serialInput
+                );
+                if (exactMatches.length === 1) {
+                    sinkronisasiDataAlatKeWorksheet(exactMatches[0].id);
+                    if (containerEl) containerEl.style.display = "none";
+                    return;
+                }
+            }
+            populasikanDropdownAlatDiWorksheet(kw);
             if(containerEl) containerEl.style.display = "block";
         }
 
