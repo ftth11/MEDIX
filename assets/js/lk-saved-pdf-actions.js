@@ -1,66 +1,76 @@
 // Penangan aksi Cetak / Simpan PDF arsip LK.
+// Menggunakan event delegation agar tetap aktif meskipun modal/tombol dirender ulang.
 (function () {
+    'use strict';
+
     function notify(message, type) {
-        if (typeof window.showToast === 'function') window.showToast(message, type || 'info');
-        else window.alert(message);
+        try {
+            if (typeof window.showToast === 'function') window.showToast(message, type || 'info');
+            else window.alert(message);
+        } catch (error) {
+            console.warn('Notifikasi MEDIX tidak tersedia:', error);
+        }
+    }
+
+    function getPdfUrl() {
+        const frame = document.getElementById('medix-lk-pdf-frame');
+        const raw = window.__medixActiveLkPdfUrl ||
+            (frame && frame.getAttribute('src') && frame.getAttribute('src') !== 'about:blank' ? frame.getAttribute('src') : '');
+        return String(raw || '').split('#')[0];
     }
 
     function printSavedLKPdf() {
-        const frame = document.getElementById('medix-lk-pdf-frame');
-        const rawUrl = window.__medixActiveLkPdfUrl ||
-            (frame && frame.src && frame.src !== 'about:blank' ? frame.src : '');
-        const url = String(rawUrl || '').split('#')[0];
-
+        const url = getPdfUrl();
         if (!url) {
-            notify('PDF belum tersedia. Tutup preview, lalu buka kembali dokumen LK dari daftar.', 'warning');
+            notify('PDF belum siap. Tutup preview, lalu buka kembali dokumen LK dari daftar.', 'warning');
             return false;
         }
 
-        // Buka tab secara sinkron dari klik pengguna agar tidak dianggap popup otomatis.
-        let opened = null;
-        try { opened = window.open(url, '_blank'); } catch (error) {
-            console.error('Gagal membuka tab PDF LK:', error);
-        }
-        if (opened) {
-            try { opened.opener = null; } catch (_) {}
-            notify('PDF dibuka di tab baru. Gunakan ikon Cetak atau Download pada toolbar PDF.', 'success');
-            return true;
-        }
-
-        // Jika popup diblokir, blob PDF tetap dapat disimpan langsung tanpa popup.
+        // Untuk URL blob, unduh langsung sebagai fallback yang tidak membutuhkan popup.
         if (url.startsWith('blob:')) {
             const link = document.createElement('a');
             link.href = url;
             link.download = 'Lembar-Kerja-MEDIX.pdf';
-            link.style.display = 'none';
+            link.style.position = 'fixed';
+            link.style.left = '-10000px';
             document.body.appendChild(link);
             link.click();
             link.remove();
-            notify('Tab baru diblokir. PDF sedang diunduh; buka file tersebut untuk mencetak.', 'warning');
+            notify('Perintah simpan PDF telah dikirim. Periksa hasil unduhan browser.', 'success');
             return true;
         }
 
-        notify('Browser memblokir tab PDF. Izinkan pop-up untuk MEDIX, lalu tekan tombol ini kembali.', 'warning');
-        return false;
+        // URL HTTPS dibuka langsung dari aksi klik pengguna.
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.style.position = 'fixed';
+        link.style.left = '-10000px';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        notify('PDF dibuka pada tab baru. Gunakan tombol Cetak atau Download di toolbar PDF.', 'info');
+        return true;
     }
 
     window.medixPrintSavedLKPdf = printSavedLKPdf;
 
-    // Binding langsung ke elemen tombol; tidak bergantung pada inline onclick.
-    function bindPrintButton() {
-        const button = document.getElementById('medix-lk-pdf-print');
-        if (!button || button.dataset.medixPrintBound === '1') return;
-        button.dataset.medixPrintBound = '1';
-        button.addEventListener('click', function (event) {
-            event.preventDefault();
-            event.stopPropagation();
-            printSavedLKPdf();
-        });
-    }
+    // Listener pada document menangani tombol yang dibuat ulang/dipindahkan.
+    // Capture phase juga mencegah handler lain menelan klik tombol ini.
+    document.addEventListener('click', function (event) {
+        const target = event.target;
+        const button = target && typeof target.closest === 'function'
+            ? target.closest('#medix-lk-pdf-print')
+            : null;
+        if (!button) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+        printSavedLKPdf();
+    }, true);
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', bindPrintButton, { once: true });
-    } else {
-        bindPrintButton();
-    }
+    // Tanda diagnostik untuk memastikan file aksi benar-benar termuat.
+    window.__medixLkPdfActionsReady = true;
+    console.info('[MEDIX] Aksi Cetak PDF arsip aktif.');
 })();
