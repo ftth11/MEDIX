@@ -386,7 +386,7 @@
         @media print {
             /* Cetak hanya area LK. Menggunakan display:none pada elemen lain
                mencegah blank page yang sebelumnya muncul sebelum LK. */
-            @page { size: 210mm 330mm; margin: 5mm; }
+            @page { size: 210mm 330mm !important; margin: 10mm !important; }
             html, body {
                 background:#fff !important;
                 width:100% !important;
@@ -405,8 +405,8 @@
                 position:static !important;
                 inset:auto !important;
                 transform:none !important;
-                width:194mm !important;
-                max-width:194mm !important;
+                width:190mm !important;
+                max-width:190mm !important;
                 min-height:0 !important;
                 height:auto !important;
                 margin:0 auto !important;
@@ -2647,15 +2647,15 @@ body.medix-public-rekam #modal-kartu .kartu-body { max-height:calc(100vh - 230px
 /* LK cetak: HTML asli, bukan efek "gambar ditempel". Satu A4 portrait,
    ukuran natural dan kompak tanpa zoom/transform. */
 @media print {
-  @page{size:A4 portrait !important;margin:5mm !important;}
+  @page{size:210mm 330mm !important;margin:10mm !important;}
   html, body{background:#fff !important;}
   body.medix-lk-printing > *{display:none !important;}
   body.medix-lk-printing > #area-lembar-kerja-resmi{display:block !important;}
   body > #area-lembar-kerja-resmi{
     display:block !important;
     position:static !important;
-    width:200mm !important;
-    max-width:200mm !important;
+    width:190mm !important;
+    max-width:190mm !important;
     min-height:0 !important;
     height:auto !important;
     margin:0 auto !important;
