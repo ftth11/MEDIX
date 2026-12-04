@@ -4591,13 +4591,7 @@ function renderMaintenanceHistory() {
             showToast('Tab PDF diblokir browser. Izinkan pop-up untuk MEDIX, kemudian tekan Cetak / Simpan PDF kembali.', 'warning');
         }
 
-        // Ekspos handler secara eksplisit dan ikat tombol tanpa inline onclick.
         window.medixPrintSavedLKPdf = medixPrintSavedLKPdf;
-        const savedLkPrintButton = document.getElementById('medix-lk-pdf-print');
-        if (savedLkPrintButton && !savedLkPrintButton.dataset.printBound) {
-            savedLkPrintButton.dataset.printBound = 'true';
-            savedLkPrintButton.addEventListener('click', medixPrintSavedLKPdf);
-        }
 
         function medixCloseLKPdf() {
             const modal = document.getElementById('medix-lk-pdf-modal');
