@@ -67,6 +67,18 @@ for (const selector of navButtons) {
 if (navButtons.every((selector) => html.includes(selector))) pass('Struktur navigasi mobile tersedia');
 
 const appLogic = read('assets/js/app.js');
+const saveFnStart = appLogic.indexOf('async function simpanPenuhIsianWorksheetDinamis');
+const saveFnEnd = appLogic.indexOf('function bukaLembarKerjaBaruKosong', saveFnStart);
+const saveFn = appLogic.slice(saveFnStart, saveFnEnd);
+const saveLockAt = saveFn.indexOf("btnSimpan.dataset.saving = '1'");
+const payloadReadyAt = saveFn.indexOf('payload.riwayatAudit =');
+if (saveLockAt < 0 || payloadReadyAt < 0 || saveLockAt < payloadReadyAt) fail('Tombol Simpan LK dikunci sebelum payload siap dan dapat tertinggal loading');
+else pass('Tombol Simpan LK baru dikunci setelah seluruh payload selesai disiapkan');
+if (!appLogic.includes("format: [210, 330]") || !appLogic.includes("pageH = 330")) fail('PDF arsip LK belum menggunakan ukuran F4 portrait');
+else pass('PDF arsip LK menggunakan ukuran F4 portrait 210 × 330 mm');
+if (!appLogic.includes("window.location.href = url;") || appLogic.includes("window.open(url, '_blank', 'noopener,noreferrer')")) fail('Cetak PDF arsip masih bergantung popup browser');
+else pass('Cetak PDF arsip menggunakan viewer native tanpa popup');
+
 for (const marker of ["'asset-stat-total': dataAlat.length", "'ticket-stat-total': dataTiket.length", "'doc-stat-total': docCountAll"]) {
   if (!appLogic.includes(marker)) fail('Penghitung KPI berbasis data tidak ditemukan: ' + marker);
 }
