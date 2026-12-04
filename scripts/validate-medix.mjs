@@ -78,8 +78,8 @@ if (!pdfExporter.includes("window.medixPrintLKFromForm = exportLKPdf") || !appLo
 else pass('Cetak LK memakai snapshot layout HTML formulir yang sama untuk preview PDF');
 if (!appLogic.includes("window.medixPrintLKFromForm().catch") || appLogic.includes("await medixOpenLKPdf({ id: lkRef.id, ...payload })")) fail('Preview cetak setelah penyimpanan LK belum berjalan nonblocking');
 else pass('Preview cetak berjalan nonblocking setelah penyimpanan LK selesai');
-if (!appLogic.includes("Riwayat LK selalu dibuka melalui layout formulir yang sama")) fail('Riwayat LK belum menggunakan layout formulir yang sama');
-else pass('Riwayat LK diarahkan ke preview PDF dengan layout formulir yang sama');
+if (!appLogic.includes('await medixOpenLKPdf({ ...record, id: record.id || id })')) fail('Riwayat LK belum membuka PDF viewer dari snapshot arsip');
+else pass('Riwayat LK membuka PDF viewer dari snapshot arsip');
 
 for (const marker of ["'asset-stat-total': dataAlat.length", "'ticket-stat-total': dataTiket.length", "'doc-stat-total': docCountAll"]) {
   if (!appLogic.includes(marker)) fail('Penghitung KPI berbasis data tidak ditemukan: ' + marker);
