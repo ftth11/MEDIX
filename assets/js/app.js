@@ -4559,6 +4559,14 @@ function renderMaintenanceHistory() {
                 if (!url) return false;
                 window.__medixActiveLkPdfUrl = url;
                 frame.src = url + (url.includes('#') ? '' : '#toolbar=1&navpanes=0&view=FitH');
+                const printLink = document.getElementById('medix-lk-pdf-print');
+                if (printLink) {
+                    printLink.href = url;
+                    printLink.target = '_blank';
+                    printLink.rel = 'noopener';
+                    printLink.removeAttribute('download');
+                    printLink.setAttribute('aria-disabled', 'false');
+                }
                 if (title) title.textContent = `Dokumen LK • ${record.noLk || '-'}`;
                 modal.classList.remove('hidden');
                 modal.setAttribute('aria-hidden', 'false');
@@ -4597,6 +4605,8 @@ function renderMaintenanceHistory() {
             const modal = document.getElementById('medix-lk-pdf-modal');
             const frame = document.getElementById('medix-lk-pdf-frame');
             if (frame) frame.src = 'about:blank';
+            const printLink = document.getElementById('medix-lk-pdf-print');
+            if (printLink) { printLink.href = '#'; printLink.setAttribute('aria-disabled', 'true'); }
             window.__medixActiveLkPdfUrl = '';
             if (window.__medixLkPdfObjectUrl) {
                 URL.revokeObjectURL(window.__medixLkPdfObjectUrl);
