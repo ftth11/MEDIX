@@ -4540,6 +4540,9 @@ function renderMaintenanceHistory() {
             }
             footer();
             pdf.internal.write('Q');
+            // Arsip LK adalah satu lembar F4. Buang halaman tambahan jika
+            // ada library/komponen eksternal yang tanpa sengaja menambah halaman.
+            while (pdf.getNumberOfPages() > 1) pdf.deletePage(pdf.getNumberOfPages());
             return pdf.output('blob');
         }
 
