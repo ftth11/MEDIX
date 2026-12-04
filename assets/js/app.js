@@ -4540,7 +4540,7 @@ function renderMaintenanceHistory() {
             if (!modal || !frame || !printLink) return false;
 
             // Nonaktifkan tautan lama sebelum memuat dokumen berikutnya.
-            printLink.removeAttribute('href');
+            printLink.disabled = true;
             printLink.setAttribute('aria-disabled', 'true');
             printLink.setAttribute('tabindex', '-1');
             window.__medixActivePdfLkId = record.id || '';
