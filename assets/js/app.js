@@ -4561,8 +4561,12 @@ function renderMaintenanceHistory() {
                 frame.src = url + (url.includes('#') ? '' : '#toolbar=1&navpanes=0&view=FitH');
                 const printLink = document.getElementById('medix-lk-pdf-print');
                 if (printLink) {
-                    printLink.disabled = false;
+                    // Tautan native: browser membuka PDF langsung dari gestur klik pengguna.
+                    printLink.href = url;
+                    printLink.target = '_blank';
+                    printLink.rel = 'noopener';
                     printLink.removeAttribute('aria-disabled');
+                    printLink.setAttribute('aria-label', 'Buka PDF untuk dicetak atau disimpan');
                 }
                 if (title) title.textContent = `Dokumen LK • ${record.noLk || '-'}`;
                 modal.classList.remove('hidden');
@@ -4604,7 +4608,11 @@ function renderMaintenanceHistory() {
             const frame = document.getElementById('medix-lk-pdf-frame');
             if (frame) frame.src = 'about:blank';
             const printLink = document.getElementById('medix-lk-pdf-print');
-            if (printLink) { printLink.disabled = true; printLink.setAttribute('aria-disabled', 'true'); }
+            if (printLink) {
+                printLink.href = '#';
+                printLink.removeAttribute('target');
+                printLink.setAttribute('aria-disabled', 'true');
+            }
             window.__medixActiveLkPdfUrl = '';
             if (window.__medixLkPdfObjectUrl) {
                 URL.revokeObjectURL(window.__medixLkPdfObjectUrl);
