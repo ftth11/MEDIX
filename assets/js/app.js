@@ -3739,7 +3739,7 @@ function renderMaintenanceHistory() {
                         aksiAksi = `<td class="p-3 text-center" data-label="Tindakan"><div class="inline-flex space-x-1">${actionButtons.join('')}</div></td>`;
                     } else {
                         let matchingLk = [...dataPerbaikan, ...dataPM, ...dataInspeksi].find(lk => lk.alatId === t.alatId);
-                        let tombolBukaLk = matchingLk ? `<button onclick="bukaLembarKerjaDinamisDarlLog('${matchingLk.id}')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-2.5 py-1 rounded-lg text-[10px] transition"><i class="fa-solid fa-file-lines mr-1"></i> Buka LK</button>` : `<span class="text-[10px] text-slate-400 italic">Arsip</span>`;
+                        let tombolBukaLk = matchingLk ? `<button onclick="bukaLembarKerjaDinamisDarlLog('${matchingLk.id}')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-2.5 py-1 rounded-lg text-[10px] transition"><i class="fa-solid fa-file-pdf mr-1"></i> PDF</button>` : `<span class="text-[10px] text-slate-400 italic">Arsip</span>`;
                         const actionButtons = [`<span class="text-emerald-600 font-bold text-[10px] mr-1">✅ Selesai</span>`];
                         if (matchingLk && izinMenu('ticket', 'kerjakan')) actionButtons.push(tombolBukaLk);
                         if (izinMenu('ticket', 'hapus')) actionButtons.push(`<button onclick="hapusTiketUser('${t.id}', '${t.alatId}')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-2 py-1 rounded-lg text-[10px] transition ml-1" title="Hapus Tiket"><i class="fa-solid fa-trash"></i></button>`);
@@ -5869,7 +5869,7 @@ function renderMaintenanceHistory() {
                 if(d.type === 'pdf') {
                     tombolLihat = `<button onclick="bukaDokumenPusat('${d.id}','${d.koleksiDb}','pdf','Sertifikat')" class="bg-blue-50 text-blue-600 p-1.5 rounded-l-lg hover:bg-blue-100 transition" title="Lihat Dokumen"><i class="fa-solid fa-eye"></i></button>`;
                 } else if(d.type === 'lk-print') {
-                    tombolLihat = `<button onclick="bukaLembarKerjaDinamisDarlLog('${d.file}')" class="bg-blue-50 text-blue-600 p-1.5 rounded-l-lg hover:bg-blue-100 transition" title="Lihat LK"><i class="fa-solid fa-eye"></i></button>`;
+                    tombolLihat = `<button onclick="bukaLembarKerjaDinamisDarlLog('${d.file}')" class="bg-blue-50 text-blue-600 p-1.5 rounded-l-lg hover:bg-blue-100 transition" title="Buka PDF"><i class="fa-solid fa-file-pdf"></i></button>`;
                 } else if(d.type === 'sop-preview') {
                     tombolLihat = `<button onclick="bukaDokumenPusat('${d.id}','${d.koleksiDb}','${d.fileType || 'application/pdf'}','${String(d.desc || '').replace(/'/g, '\&#39;')}')" class="bg-blue-50 text-blue-600 p-1.5 rounded-l-lg hover:bg-blue-100 transition" title="Preview SOP"><i class="fa-solid fa-book-open"></i></button>`;
                 } else { tombolLihat = `<span class="text-[10px] text-slate-400 italic px-2">Log</span>`; }
