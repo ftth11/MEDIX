@@ -6,6 +6,7 @@ const APP_SHELL = [
   './assets/css/main.css',
   './assets/css/medix-premium.css',
   './assets/js/app.js',
+  './assets/js/lk-saved-pdf-actions.js',
   './assets/js/table-filters.js',
   './assets/js/medix-polish.js', './assets/js/lk-pdf-export.js',
   './assets/images/logo.png'
