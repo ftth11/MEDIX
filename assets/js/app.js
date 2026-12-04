@@ -985,7 +985,7 @@ function updateBadgeEquipmentSync(text, mode = 'ready') {
                     }, { merge: true });
                 });
                 relevant.filter(change => change.type === 'removed').forEach(change => batch.delete(collection.doc(change.doc.id)));
-                await batch.commit();
+                await medixAwaitStage(batch.commit(), 45000, 'Penyimpanan LK ke Firestore');
                 updateBadgeEquipmentSync(`${dataAlat.length} aset siap`, 'ready');
             } catch (error) {
                 console.error('Sinkronisasi perubahan equipment gagal:', error);
@@ -4615,18 +4615,15 @@ function renderMaintenanceHistory() {
                 return false;
             }
 
-            // Cetak dokumen yang sedang tampil di pratinjau; tidak membuat popup baru.
-            try {
-                if (frame && frame.contentWindow && frame.src && frame.src !== 'about:blank') {
-                    frame.contentWindow.focus();
-                    frame.contentWindow.print();
-                    return true;
-                }
-            } catch (error) {
-                console.warn('[MEDIX] Cetak langsung dari pratinjau tidak didukung:', error);
+            // PDF di iframe lintas-origin tidak mengizinkan pemanggilan print()
+            // secara konsisten. Buka PDF langsung dari gestur klik pengguna agar
+            // viewer PDF bawaan browser menampilkan kontrol Cetak/Unduh.
+            const opened = window.open(url, '_blank', 'noopener,noreferrer');
+            if (opened) {
+                try { opened.opener = null; } catch (_) {}
+                return true;
             }
-
-            // Fallback yang tetap memberi respons nyata: buka PDF pada tab aktif.
+            // Jika popup diblokir, navigasikan tab aktif agar PDF tetap terbuka.
             window.location.assign(url);
             return true;
         }
@@ -4712,6 +4709,16 @@ function renderMaintenanceHistory() {
             } finally {
                 if (saveBtn) { saveBtn.dataset.busy = '0'; saveBtn.disabled = false; saveBtn.textContent = 'Simpan Addendum'; }
             }
+        }
+
+        function medixAwaitStage(promise, timeoutMs, stageLabel) {
+            let timer;
+            return Promise.race([
+                Promise.resolve(promise),
+                new Promise((_, reject) => {
+                    timer = setTimeout(() => reject(new Error(stageLabel + ' melebihi batas waktu ' + Math.round(timeoutMs / 1000) + ' detik. Periksa koneksi dan Firebase.')), timeoutMs);
+                })
+            ]).finally(() => clearTimeout(timer));
         }
 
         async function simpanPenuhIsianWorksheetDinamis() {
@@ -4847,7 +4854,7 @@ function renderMaintenanceHistory() {
                 // PDF final dibuat dan diunggah SEBELUM commit Firestore. Dengan demikian,
                 // dokumen LK tidak akan tercatat tersimpan bila berkas PDF resminya gagal dibuat.
                 saveStage = 'pembuatan PDF';
-                const pdfBlob = await medixGenerateLkPdf(payload, lkRef.id);
+                const pdfBlob = await medixAwaitStage(medixGenerateLkPdf(payload, lkRef.id), 90000, 'Pembuatan PDF');
                 if (!(pdfBlob instanceof Blob) || pdfBlob.size < 500 || pdfBlob.type !== 'application/pdf') {
                     throw new Error('Generator tidak menghasilkan berkas PDF yang valid.');
                 }
@@ -4855,7 +4862,7 @@ function renderMaintenanceHistory() {
                 const safeFileNo = String(payload.noLk || 'LK').replace(/[^a-zA-Z0-9_-]+/g, '_');
                 const pdfStoragePath = `lembarKerjaPdf/${lkRef.id}/${safeFileNo}.pdf`;
                 uploadedPdfRef = storage.ref(pdfStoragePath);
-                await uploadedPdfRef.put(pdfBlob, {
+                await medixAwaitStage(uploadedPdfRef.put(pdfBlob, {
                     contentType: 'application/pdf',
                     customMetadata: {
                         lkId: lkRef.id,
@@ -4888,11 +4895,11 @@ function renderMaintenanceHistory() {
                 // Sinkronisasi stok BHP merupakan proses turunan. Data pemakaian tetap
                 // tersimpan di payload LK/PDF walaupun aturan koleksi transaksi belum cocok.
                 let bhpSyncWarning = '';
-                if (Array.isArray(payload.bhpUsage)) {
+                if (Array.isArray(payload.bhpUsage) && payload.bhpUsage.length) {
                     try {
                         const bhpBatch = db.batch();
                         await sinkronkanTransaksiBHPUntukLK(lkRef.id, payload.bhpUsage, bhpBatch, payload.noLk, alatIdRaw, tglText);
-                        await bhpBatch.commit();
+                        await medixAwaitStage(bhpBatch.commit(), 20000, 'Sinkronisasi BHP');
                     } catch (bhpError) {
                         console.error('LK tersimpan, tetapi sinkronisasi transaksi BHP gagal:', bhpError);
                         bhpSyncWarning = ' Data penggunaan BHP sudah tercatat di LK/PDF, tetapi stok belum tersinkron; periksa Firestore Rules bhpTransactions.';
@@ -4901,7 +4908,7 @@ function renderMaintenanceHistory() {
                 // Penutupan tiket juga proses turunan, tidak boleh membatalkan LK final.
                 if (newStatus === 'Siap Digunakan') {
                     try {
-                        const ticketSnap = await db.collection('troubleTickets').where('alatId', '==', alatIdRaw).get();
+                        const ticketSnap = await medixAwaitStage(db.collection('troubleTickets').where('alatId', '==', alatIdRaw).get(), 20000, 'Pemeriksaan tiket terkait');
                         const ticketBatch = db.batch(); let ticketCount = 0;
                         ticketSnap.forEach(docT => {
                             if ((docT.data() || {}).statusTiket !== 'Selesai') {
@@ -4909,19 +4916,19 @@ function renderMaintenanceHistory() {
                                 ticketCount++;
                             }
                         });
-                        if (ticketCount) await ticketBatch.commit();
+                        if (ticketCount) await medixAwaitStage(ticketBatch.commit(), 20000, 'Pembaruan tiket terkait');
                     } catch (ticketError) { console.warn('LK tersimpan, tetapi tiket belum dapat ditutup:', ticketError); }
                 }
                 document.getElementById('dlk-firebase-id').value = lkRef.id;
                 renderStatusDanAuditLK({ ...payload, id: lkRef.id, statusVerifikasi: 'Menunggu Verifikasi' });
                 // Perbarui projection Rekam Jejak publik agar scan kamera tanpa login
                 // langsung melihat LK terbaru. Tidak mengganggu penyimpanan utama bila gagal.
-                medixSyncCurrentAssetPublicHistory(alatIdRaw);
+                medixSyncCurrentAssetPublicHistory(alatIdRaw).catch(err => console.warn('Sinkronisasi riwayat publik tertunda:', err));
 
                 // Kalibrasi adalah dokumen tambahan; jika gagal, LK utama tetap tersimpan.
                 if (tglKalibrasiInput && tglExpKalibrasiInput) {
                     try {
-                        await db.collection('dataKalibrasi').add({
+                        await medixAwaitStage(db.collection('dataKalibrasi').add({
                             alatId: alatIdRaw,
                             tgl: tglKalibrasiInput,
                             exp: tglExpKalibrasiInput,
@@ -4939,7 +4946,7 @@ function renderMaintenanceHistory() {
 
                 // Projection equipment hanya cache/kompatibilitas.
                 try {
-                    await db.collection('equipment').doc(alatIdRaw).set({
+                    await medixAwaitStage(db.collection('equipment').doc(alatIdRaw).set({
                         status: newStatus,
                         hari: hariVal,
                         bulan: bulanVal,
