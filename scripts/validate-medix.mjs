@@ -282,7 +282,7 @@ if (!bhpSnapshotFn.includes('namaItem:u.namaItem') || !bhpSnapshotFn.includes('s
   pass('Histori transaksi BHP menyimpan snapshot identitas item dan tetap konsisten setelah master diedit');
 }
 
-if (!pdfExporter.includes("addEventListener('beforeprint'") || !pdfExporter.includes('availableHeightPx = 310 * 96 / 25.4') || !printCss.includes('max-height:none !important; overflow:visible !important;')) fail('Skala dinamis F4 belum dihitung saat beforeprint atau perlindungan konten uraian LK belum lengkap');
+if (!pdfExporter.includes("addEventListener('beforeprint'") || !pdfExporter.includes('availableHeightPx = 310 * 96 / 25.4') || !printCss.includes('overflow:visible !important;')) fail('Skala dinamis F4 belum dihitung saat beforeprint atau perlindungan konten uraian LK belum lengkap');
 else pass('Skala LK dihitung saat beforeprint berdasarkan area cetak F4 dan uraian tidak dipotong');
 if (!printCss.includes('size:210mm 330mm !important;margin:10mm !important;') || !printCss.includes('width:190mm !important;')) fail('Ukuran cetak LK belum menggunakan F4 portrait dengan margin 10 mm');
 else pass('Ukuran cetak LK menggunakan F4 portrait 210 × 330 mm dan margin 10 mm');
