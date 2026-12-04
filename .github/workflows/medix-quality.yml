@@ -2,7 +2,7 @@ name: MEDIX Static Quality Checks
 
 on:
   push:
-    branches: [main, medix-premium-enterprise]
+    branches: [main, medix-premium-enterprise, medix-lk-pdf-brand-contrast]
   pull_request:
     branches: [main]
 
