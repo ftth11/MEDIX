@@ -41,7 +41,7 @@
         button.classList.toggle('active', button.getAttribute('data-orient') === orient);
       });
       var summary = el('medix-print-summary');
-      if (summary) summary.textContent = 'LK akan diringkas secara proporsional ke satu halaman PDF. Seluruh isi tetap dimuat; tulisan dapat mengecil jika isian sangat panjang.';
+      if (summary) summary.textContent = 'LK dicetak pada kertas F4 portrait (210 × 330 mm), satu halaman. Pilih Save as PDF pada tujuan printer. Teks dan tabel tetap tajam, bukan gambar.';
     }
   }
 
