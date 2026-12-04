@@ -268,8 +268,8 @@ if (!bhpSnapshotFn.includes('namaItem:u.namaItem') || !bhpSnapshotFn.includes('s
   pass('Histori transaksi BHP menyimpan snapshot identitas item dan tetap konsisten setelah master diedit');
 }
 
-if (!printCss.includes('zoom:0.86 !important;') || !printCss.includes('width:232mm !important;') || !pdfExporter.includes('availableHeightPx = 320 * 96 / 25.4') || !pdfExporter.includes('max-height:none !important; overflow:visible !important;')) fail('Skala dinamis satu halaman F4 atau perlindungan konten uraian LK belum lengkap');
-else pass('Skala cetak LK menyesuaikan tinggi isi secara dinamis ke F4 tanpa memotong uraian');
+if (!printCss.includes('zoom:0.86 !important;') || !printCss.includes('width:232mm !important;') || !pdfExporter.includes("addEventListener('beforeprint'") || !pdfExporter.includes('availableHeightPx = 320 * 96 / 25.4') || !pdfExporter.includes('max-height:none !important; overflow:visible !important;')) fail('Skala dinamis F4 belum dihitung saat beforeprint atau perlindungan konten uraian LK belum lengkap');
+else pass('Skala LK dihitung saat beforeprint berdasarkan layout F4 dan uraian tidak dipotong');
 if (!printCss.includes('@page { size: 210mm 330mm; margin: 5mm; }')) fail('Ukuran cetak LK belum menggunakan F4 portrait');
 else pass('Ukuran cetak LK menggunakan F4 portrait 210 × 330 mm');
 
