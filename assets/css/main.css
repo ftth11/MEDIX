@@ -2591,7 +2591,7 @@ body.dark-mode .medix-mobile-filter-btn { background:#172033; color:#e2e8f0; bor
   body.medix-generic-printing > *{display:none!important}
   body.medix-generic-printing > #medix-print-clone-root{display:block!important;position:static!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:#fff!important;color:#0f172a!important;overflow:visible!important}
   body.medix-generic-printing > #medix-print-clone-root .no-print{display:none!important}
-  body.medix-lk-printing > #area-lembar-kerja-resmi{width:var(--medix-lk-width,194mm)!important;max-width:var(--medix-lk-width,194mm)!important}
+  body.medix-lk-printing > #area-lembar-kerja-resmi{width:var(--medix-lk-width,190mm)!important;max-width:var(--medix-lk-width,194mm)!important}
   /* Label layout is defined by medix-label-layout-final above. Do not override its grid with display:block. */
   body.medix-label-printing > *{display:none!important}
   body.medix-label-printing > #medix-label-print-root{display:block!important;position:static!important;min-height:0!important;background:#fff!important;color:#0f172a!important;overflow:visible!important}
