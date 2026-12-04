@@ -76,8 +76,10 @@ if (saveLockAt < 0 || payloadReadyAt < 0 || saveLockAt < payloadReadyAt) fail('T
 else pass('Tombol Simpan LK baru dikunci setelah seluruh payload selesai disiapkan');
 if (!appLogic.includes("format: [210, 330]") || !appLogic.includes("pageH = 330")) fail('PDF arsip LK belum menggunakan ukuran F4 portrait');
 else pass('PDF arsip LK menggunakan ukuran F4 portrait 210 × 330 mm');
-if (!appLogic.includes("window.location.href = url;") || appLogic.includes("window.open(url, '_blank', 'noopener,noreferrer')")) fail('Cetak PDF arsip masih bergantung popup browser');
-else pass('Cetak PDF arsip menggunakan viewer native tanpa popup');
+if (!appLogic.includes("printLink.dataset.pdfUrl = url;") || !appLogic.includes("window.open(url, '_blank')") || !appLogic.includes("window.location.assign(url);")) fail('Cetak PDF arsip belum memiliki URL aktif, pembukaan tab PDF, dan fallback navigasi');
+else pass('Cetak PDF arsip membuka viewer native dengan fallback jika tab baru diblokir');
+if (!appLogic.includes("medixOpenLKPdf({ id: lkRef.id, ...payload }).catch") || appLogic.includes("await medixOpenLKPdf({ id: lkRef.id, ...payload })")) fail('Penyimpanan LK masih menunggu preview PDF sehingga tombol dapat tertahan loading');
+else pass('Preview PDF berjalan nonblocking setelah penyimpanan LK selesai');
 
 for (const marker of ["'asset-stat-total': dataAlat.length", "'ticket-stat-total': dataTiket.length", "'doc-stat-total': docCountAll"]) {
   if (!appLogic.includes(marker)) fail('Penghitung KPI berbasis data tidak ditemukan: ' + marker);
