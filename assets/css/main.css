@@ -3711,6 +3711,8 @@ img, canvas, video, iframe { max-width:100%; }
   border:0;border-radius:8px;padding:8px 12px;background:#0f766e;color:#fff;
   font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;
 }
+a.medix-lk-pdf-open{display:inline-flex;align-items:center;text-decoration:none}
+a.medix-lk-pdf-open[aria-disabled="true"]{pointer-events:none;opacity:.55}
 .medix-lk-pdf-close{
   width:34px;height:34px;border:0;border-radius:9px;background:#f1f5f9;color:#334155;
   display:flex;align-items:center;justify-content:center;cursor:pointer;
