@@ -5080,7 +5080,7 @@ function renderMaintenanceHistory() {
             medixOpenPrintSettings(window, {
                 title: 'Lembar Kerja Pemeliharaan',
                 mode: 'lk',
-                defaultPreset: 'A4',
+                defaultPreset: 'F4',
                 defaultOrientation: 'portrait',
                 defaultMargin: 5,
                 targetSelector: '#area-lembar-kerja-resmi'
