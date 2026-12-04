@@ -140,7 +140,7 @@
         '@media print { @page { size: 210mm 330mm; margin: 5mm; } }',
         '@media print { #area-lembar-kerja-resmi #dlk-txt-deskripsi-tunggal { height:auto !important; min-height:0 !important; max-height:none !important; overflow:visible !important; } }',
         '@media print { #area-lembar-kerja-resmi .uraian-pekerjaan-wrapper { height:auto !important; max-height:none !important; overflow:visible !important; } }'
-      ].join('\\n');
+      ].join('\n');
       document.head.appendChild(pageStyle);
 
       await waitForImages(printClone);
