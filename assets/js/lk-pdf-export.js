@@ -21,7 +21,7 @@
       var title = el('medix-print-title');
       var action = el('medix-print-action');
       if (title) title.textContent = (activeConfig && activeConfig.title) || 'Ekspor PDF';
-      if (action) action.textContent = 'Unduh File PDF';
+      if (action) action.textContent = 'Cetak / Simpan PDF';
       var paper = el('medix-print-paper');
       if (paper && !paper.options.length) {
         [['A4','A4'],['Letter','Letter'],['Legal','Legal']].forEach(function (item) {
@@ -99,78 +99,25 @@
   async function exportLKPdf() {
     if (busy) return;
     var area = el('area-lembar-kerja-resmi');
-    var html2canvas = window.html2canvas;
-    var jsPDF = window.jspdf && window.jspdf.jsPDF;
-    if (!area || !html2canvas || !jsPDF) {
-      toast('Komponen PDF belum tersedia. Muat ulang aplikasi lalu coba kembali.', 'error');
-      return;
-    }
+    if (!area) { toast('Area Lembar Kerja tidak ditemukan.', 'error'); return; }
+    if (typeof window.siapkanLKUntukCetak === 'function') window.siapkanLKUntukCetak();
     busy = true;
-    var action = el('medix-print-action');
-    if (action) { action.disabled = true; action.textContent = 'Menyiapkan PDF…'; }
-    var staging = null;
     try {
-      if (typeof window.siapkanLKUntukCetak === 'function') window.siapkanLKUntukCetak();
-      staging = area.cloneNode(true);
-      staging.id = 'medix-lk-pdf-staging';
-      staging.classList.remove('hidden', 'medix-lk-locked', 'medix-lk-print-ready');
-      staging.style.cssText = 'position:fixed;left:-100000px;top:0;width:794px;max-width:794px;height:auto;min-height:0;overflow:visible;transform:none;zoom:1;background:#fff;color:#0f172a;z-index:-1;';
-      staging.querySelectorAll('.no-print,button,[type="file"],.absolute.top-4.right-4').forEach(function (node) { node.remove(); });
-      staging.querySelectorAll('input,textarea,select').forEach(function (node) {
-        node.style.setProperty('color', '#0f172a', 'important');
-        node.style.setProperty('background', '#fff', 'important');
-        node.style.setProperty('opacity', '1', 'important');
-      });
-      staging.querySelectorAll('*,*::before,*::after').forEach(function (node) {
-        if (node.style) {
-          node.style.setProperty('box-shadow', 'none', 'important');
-          node.style.setProperty('text-shadow', 'none', 'important');
-        }
-      });
-      syncFormState(area, staging);
-      document.body.appendChild(staging);
-      await waitForImages(staging);
-      await new Promise(function (resolve) { requestAnimationFrame(function () { requestAnimationFrame(resolve); }); });
-
-      var canvas = await html2canvas(staging, {
-        scale: 2, backgroundColor: '#ffffff', useCORS: true,
-        allowTaint: false, logging: false, width: 794,
-        windowWidth: 794, scrollX: 0, scrollY: 0
-      });
-      if (!canvas.width || !canvas.height) throw new Error('Konten LK kosong atau tidak dapat dirender.');
-
-      var paper = (el('medix-print-paper') && el('medix-print-paper').value) || 'A4';
-      var orientation = (activeConfig && activeConfig.defaultOrientation) || 'portrait';
-      var margin = Math.max(0, Math.min(25, Number(el('medix-print-margin') && el('medix-print-margin').value) || 0));
-      var pdf = new jsPDF({ orientation: orientation, unit: 'mm', format: paper, compress: true });
-      var pageWidth = pdf.internal.pageSize.getWidth();
-      var pageHeight = pdf.internal.pageSize.getHeight();
-      var usableWidth = pageWidth - margin * 2;
-      var usableHeight = pageHeight - margin * 2;
-      // LK wajib muat dalam tepat satu halaman: skala proporsional tanpa memotong konten.
-      var fitRatio = Math.min(usableWidth / canvas.width, usableHeight / canvas.height);
-      var renderWidth = canvas.width * fitRatio;
-      var renderHeight = canvas.height * fitRatio;
-      var renderX = margin + (usableWidth - renderWidth) / 2;
-      var renderY = margin + (usableHeight - renderHeight) / 2;
-      var imageData = canvas.toDataURL('image/jpeg', 0.94);
-      pdf.addImage(imageData, 'JPEG', renderX, renderY, renderWidth, renderHeight, undefined, 'FAST');
-      var pageCount = 1;
-
-      var no = (el('dlk-no') && el('dlk-no').value) || 'Lembar-Kerja';
-      var safeName = String(no).replace(/[^a-z0-9_-]+/gi, '-').replace(/^-+|-+$/g, '') || 'Lembar-Kerja';
-      pdf.setProperties({ title: 'Lembar Kerja Pemeliharaan ' + no, subject: 'MEDIX - UPTD RSUD Kelas D Pondokgede', creator: 'MEDIX' });
-      pdf.save('LK-' + safeName + '.pdf');
+      // Gunakan mesin cetak native browser agar teks, garis, tabel, dan tanda tangan
+      // tetap berupa elemen PDF tajam, bukan satu gambar raster.
       setModal(false);
-      document.body.classList.remove('medix-lk-printing');
-      toast('File PDF satu halaman berhasil dibuat dan diunduh.', 'success');
+      area.classList.remove('hidden');
+      area.classList.add('medix-lk-print-ready');
+      document.body.classList.add('medix-lk-printing');
+      window.focus();
+      window.print();
     } catch (error) {
-      console.error('Ekspor PDF LK gagal:', error);
-      toast('PDF belum berhasil dibuat: ' + (error && error.message ? error.message : 'kesalahan tidak diketahui'), 'error');
+      console.error('Cetak / Simpan PDF LK gagal:', error);
+      toast('Cetak PDF belum dapat dibuka: ' + (error && error.message ? error.message : 'kesalahan tidak diketahui'), 'error');
+      document.body.classList.remove('medix-lk-printing');
+      area.classList.remove('medix-lk-print-ready');
     } finally {
-      if (staging && staging.parentNode) staging.parentNode.removeChild(staging);
       busy = false;
-      if (action) { action.disabled = false; action.textContent = 'Unduh File PDF'; }
     }
   }
 
