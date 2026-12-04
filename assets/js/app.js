@@ -4982,9 +4982,13 @@ function renderMaintenanceHistory() {
                 showToast(`Lembar Kerja ${payload.noLk} berhasil disimpan sebagai PDF final dan masuk rekapan.${bhpSyncWarning}`, bhpSyncWarning ? 'warning' : 'success');
                 // Preview arsip adalah proses terpisah. Jangan menahan tombol Simpan
                 // menunggu Firebase Storage/iframe selesai memuat PDF.
-                medixOpenLKPdf({ id: lkRef.id, ...payload }).catch(error => {
-                    console.warn('[MEDIX] LK tersimpan, tetapi preview PDF belum terbuka:', error);
-                });
+                if (typeof window.medixPrintLKFromForm === 'function') {
+                    window.medixPrintLKFromForm().catch(error => {
+                        console.warn('[MEDIX] LK tersimpan, tetapi preview cetak belum terbuka:', error);
+                    });
+                } else {
+                    showToast('LK tersimpan. Mesin cetak PDF belum siap; muat ulang untuk mencetak.', 'warning');
+                }
                 jadwalkanRenderAll();
             } catch (error) {
                 if (uploadedPdfRef) {
@@ -5119,10 +5123,8 @@ function renderMaintenanceHistory() {
             if (!izinMenu('lk','read')) { showToast('Anda tidak memiliki izin melihat LK.', 'error'); return; }
             let record = dataPerbaikan.find(r => r.id == id) || dataPM.find(p => p.id == id) || dataInspeksi.find(i => i.id == id);
             if(!record) { showToast("Dokumen lembar kerja tidak ditemukan.", "error"); return; }
-            if (record.pdfUrl || record.pdfStoragePath) {
-                const opened = await medixOpenLKPdf(record);
-                if (opened) return;
-            }
+            // Riwayat LK selalu dibuka melalui layout formulir yang sama,
+            // lalu dicetak sebagai PDF dari clone HTML formulir tersebut.
             document.getElementById('dlk-firebase-id').value = record.id;
             renderStatusDanAuditLK({ ...record, id: record.id });
             document.querySelectorAll('input[name="dlk-jenis"]').forEach(radio => { if(radio.value === record.jenisKerja) radio.checked = true; });
@@ -5185,7 +5187,12 @@ function renderMaintenanceHistory() {
                 if(record.ttdTeknisi) muatTandaTanganKeCanvas('sig-teknisi', record.ttdTeknisi);
                 if(record.ttdUser) muatTandaTanganKeCanvas('sig-user', record.ttdUser);
                 if(record.ttdPJ) muatTandaTanganKeCanvas('sig-pj', record.ttdPJ);
-            }, 300);
+                if (typeof window.medixPrintLKFromForm === 'function') {
+                    await window.medixPrintLKFromForm();
+                } else {
+                    showToast('Mesin cetak PDF belum siap. Muat ulang MEDIX.', 'error');
+                }
+            }, 350);
         }
 
         async function pemicuCetakDokumen() {
@@ -5205,7 +5212,10 @@ function renderMaintenanceHistory() {
                     if (!snapshot.exists) throw new Error('Arsip LK tidak ditemukan di Firestore.');
                     record = { id: snapshot.id, ...snapshot.data() };
                 }
-                await medixOpenLKPdf(record);
+                if (typeof window.medixPrintLKFromForm !== 'function') {
+                    throw new Error('Mesin cetak PDF belum siap. Muat ulang MEDIX.');
+                }
+                await window.medixPrintLKFromForm();
             } catch (error) {
                 console.error('[MEDIX] Preview LK dari formulir gagal:', error);
                 showToast('Preview LK gagal dibuka: ' + (error.message || error), 'error');
@@ -5985,7 +5995,7 @@ function renderMaintenanceHistory() {
                 const alat=dataAlat.find(a=>String(a.id)===String(t.alatId))||{};
                 const canOpen=!!t.lkId && (dataLembarKerja||[]).some(l=>String(l.id)===String(t.lkId));
                 const namaItem=t.namaItem||item.namaItem||'-', namaAlkes=t.namaAlkes||item.namaAlkes||'-', satuan=t.satuan||item.satuan||'';
-                return `<tr class="hover:bg-emerald-50/50"><td class="p-3 font-mono text-[10px]">${escBHP(t.tanggal||t.tanggalLk||'-')}</td><td class="p-3 font-mono font-bold text-indigo-700">${escBHP(t.noLk||'-')}</td><td class="p-3">${escBHP(alat.nama||t.alatId||'-')}<br><span class="text-[9px] text-slate-400">SN ${escBHP(alat.seri||'-')}</span></td><td class="p-3 font-bold">${escBHP(namaItem)}<br><span class="text-[9px] text-slate-500">${escBHP(namaAlkes)}</span></td><td class="p-3 text-center font-black">${angkaBHP(t.qty)} ${escBHP(satuan)}</td><td class="p-3">${escBHP(t.createdByNama||'-')}</td><td class="p-3 text-center">${canOpen?`<button type="button" onclick="bukaLembarKerjaDinamisDarlLog('${String(t.lkId).replace(/'/g,'&#39;')}')" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold text-[9px]">Lihat LK</button>`:'-'}</td></tr>`;
+                return `<tr class="hover:bg-emerald-50/50"><td class="p-3 font-mono text-[10px]">${escBHP(t.tanggal||t.tanggalLk||'-')}</td><td class="p-3 font-mono font-bold text-indigo-700">${escBHP(t.noLk||'-')}</td><td class="p-3">${escBHP(alat.nama||t.alatId||'-')}<br><span class="text-[9px] text-slate-400">SN ${escBHP(alat.seri||'-')}</span></td><td class="p-3 font-bold">${escBHP(namaItem)}<br><span class="text-[9px] text-slate-500">${escBHP(namaAlkes)}</span></td><td class="p-3 text-center font-black">${angkaBHP(t.qty)} ${escBHP(satuan)}</td><td class="p-3">${escBHP(t.createdByNama||'-')}</td><td class="p-3 text-center">${canOpen?`<button type="button" onclick="bukaLembarKerjaDinamisDarlLog('${String(t.lkId).replace(/'/g,'&#39;')}')" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold text-[9px]">PDF</button>`:'-'}</td></tr>`;
             }).join('');
             if(rows.length>200){
                 body.insertAdjacentHTML('beforeend','<tr><td colspan="7" class="p-2 text-center text-[9px] text-slate-400">Menampilkan 200 transaksi terbaru. Gunakan pencarian untuk mempersempit hasil.</td></tr>');
@@ -7185,7 +7195,7 @@ function renderMaintenanceHistory() {
                             <td class="p-3"><b>${item.jenis}</b><br><span class="text-[10px] text-slate-500 font-mono">${item.tgl.replace('T',' ')}</span></td>
                             <td class="p-3 text-slate-700">${item.ket}</td>
                             <td class="p-3 text-center"><span class="px-2 py-0.5 rounded font-bold text-[10px] ${item.hasil.includes('Baik')||item.hasil==='Laik'?'bg-emerald-50 text-emerald-700 border border-emerald-200':'bg-rose-50 text-rose-700 border border-rose-200'}">${item.hasil}</span></td>
-                            <td class="p-3 text-center">${item.tipeData === 'lk' ? `<button onclick="bukaLembarKerjaDinamisDarlLog('${item.id}')" class="bg-blue-600 text-white px-2.5 py-1 rounded text-[10px]">Lihat LK</button>` : item.tipeData === 'maintenance' ? `<span class="text-[10px] text-amber-600 font-mono">EM / Maintenance</span>` : `<span class="text-[10px] text-indigo-600 font-mono">Kalibrasi</span>`}</td>
+                            <td class="p-3 text-center">${item.tipeData === 'lk' ? `<button onclick="bukaLembarKerjaDinamisDarlLog('${item.id}')" class="bg-blue-600 text-white px-2.5 py-1 rounded text-[10px]">PDF</button>` : item.tipeData === 'maintenance' ? `<span class="text-[10px] text-amber-600 font-mono">EM / Maintenance</span>` : `<span class="text-[10px] text-indigo-600 font-mono">Kalibrasi</span>`}</td>
                         </tr>
                     `).join('');
                 }
@@ -7196,9 +7206,9 @@ function renderMaintenanceHistory() {
             const lkInspeksi = document.getElementById('kartu-list-inspeksi');
             const lkKalibrasi = document.getElementById('kartu-list-kalibrasi');
 
-            if(lkCorrective) lkCorrective.innerHTML = dataPerbaikan.filter(r => r.alatId == alatId).map(r => `<tr><td class="p-3"><b>No LK:</b> ${r.noLk||'-'}<br><span class="text-[10px] text-slate-500 font-mono">${(r.textTgl||'-').replace('T',' ')}</span><br>${r.desc_kerja||r.desc} ${mapTim(r)}</td>${mapFoto(r)}<td>${r.hasilTunggal}</td><td class="text-center space-x-1"><button onclick="bukaLembarKerjaDinamisDarlLog('${r.id}')" class="bg-blue-600 text-white px-2 py-0.5 rounded text-[10px]">Lihat LK</button>${izinMenu('riwayat','hapus')?`<button onclick="hapusDokumenLogSpesifik('${r.id}', 'lembarKerja')" class="bg-rose-600 text-white px-2 py-0.5 rounded text-[10px]"><i class="fa-solid fa-trash"></i></button>`:''}</td></tr>`).join('');
-            if(lkPreventive) lkPreventive.innerHTML = dataPM.filter(p => p.alatId == alatId).map(p => `<tr><td class="p-3"><b>No LK:</b> ${p.noLk||'-'}<br><span class="text-[10px] text-slate-500 font-mono">${(p.textTgl||'-').replace('T',' ')}</span><br>${p.desc_kerja||p.desc||'-'} ${mapTim(p)}</td>${mapFoto(p)}<td>${p.hasilTunggal}</td><td class="text-center space-x-1"><button onclick="bukaLembarKerjaDinamisDarlLog('${p.id}')" class="bg-blue-600 text-white px-2 py-0.5 rounded text-[10px]">Lihat LK</button>${izinMenu('riwayat','hapus')?`<button onclick="hapusDokumenLogSpesifik('${p.id}', 'lembarKerja')" class="bg-rose-600 text-white px-2 py-0.5 rounded text-[10px]"><i class="fa-solid fa-trash"></i></button>`:''}</td></tr>`).join('');
-            if(lkInspeksi) lkInspeksi.innerHTML = dataInspeksi.filter(i => i.alatId == alatId).map(i => `<tr><td class="p-3"><b>No LK:</b> ${i.noLk||'-'}<br><span class="text-[10px] text-slate-500 font-mono">${(i.textTgl||'-').replace('T',' ')}</span><br>${i.desc_kerja||i.desc||'-'} ${mapTim(i)}</td>${mapFoto(i)}<td>${i.hasilTunggal}</td><td class="text-center space-x-1"><button onclick="bukaLembarKerjaDinamisDarlLog('${i.id}')" class="bg-blue-600 text-white px-2 py-0.5 rounded text-[10px]">Lihat LK</button>${izinMenu('riwayat','hapus')?`<button onclick="hapusDokumenLogSpesifik('${i.id}', 'lembarKerja')" class="bg-rose-600 text-white px-2 py-0.5 rounded text-[10px]"><i class="fa-solid fa-trash"></i></button>`:''}</td></tr>`).join('');
+            if(lkCorrective) lkCorrective.innerHTML = dataPerbaikan.filter(r => r.alatId == alatId).map(r => `<tr><td class="p-3"><b>No LK:</b> ${r.noLk||'-'}<br><span class="text-[10px] text-slate-500 font-mono">${(r.textTgl||'-').replace('T',' ')}</span><br>${r.desc_kerja||r.desc} ${mapTim(r)}</td>${mapFoto(r)}<td>${r.hasilTunggal}</td><td class="text-center space-x-1"><button onclick="bukaLembarKerjaDinamisDarlLog('${r.id}')" class="bg-blue-600 text-white px-2 py-0.5 rounded text-[10px]">PDF</button>${izinMenu('riwayat','hapus')?`<button onclick="hapusDokumenLogSpesifik('${r.id}', 'lembarKerja')" class="bg-rose-600 text-white px-2 py-0.5 rounded text-[10px]"><i class="fa-solid fa-trash"></i></button>`:''}</td></tr>`).join('');
+            if(lkPreventive) lkPreventive.innerHTML = dataPM.filter(p => p.alatId == alatId).map(p => `<tr><td class="p-3"><b>No LK:</b> ${p.noLk||'-'}<br><span class="text-[10px] text-slate-500 font-mono">${(p.textTgl||'-').replace('T',' ')}</span><br>${p.desc_kerja||p.desc||'-'} ${mapTim(p)}</td>${mapFoto(p)}<td>${p.hasilTunggal}</td><td class="text-center space-x-1"><button onclick="bukaLembarKerjaDinamisDarlLog('${p.id}')" class="bg-blue-600 text-white px-2 py-0.5 rounded text-[10px]">PDF</button>${izinMenu('riwayat','hapus')?`<button onclick="hapusDokumenLogSpesifik('${p.id}', 'lembarKerja')" class="bg-rose-600 text-white px-2 py-0.5 rounded text-[10px]"><i class="fa-solid fa-trash"></i></button>`:''}</td></tr>`).join('');
+            if(lkInspeksi) lkInspeksi.innerHTML = dataInspeksi.filter(i => i.alatId == alatId).map(i => `<tr><td class="p-3"><b>No LK:</b> ${i.noLk||'-'}<br><span class="text-[10px] text-slate-500 font-mono">${(i.textTgl||'-').replace('T',' ')}</span><br>${i.desc_kerja||i.desc||'-'} ${mapTim(i)}</td>${mapFoto(i)}<td>${i.hasilTunggal}</td><td class="text-center space-x-1"><button onclick="bukaLembarKerjaDinamisDarlLog('${i.id}')" class="bg-blue-600 text-white px-2 py-0.5 rounded text-[10px]">PDF</button>${izinMenu('riwayat','hapus')?`<button onclick="hapusDokumenLogSpesifik('${i.id}', 'lembarKerja')" class="bg-rose-600 text-white px-2 py-0.5 rounded text-[10px]"><i class="fa-solid fa-trash"></i></button>`:''}</td></tr>`).join('');
             if(lkKalibrasi) lkKalibrasi.innerHTML = dataKalibrasi.filter(c => c.alatId == alatId).map(c => `<tr><td class="p-3 font-mono">${c.tgl||'-'}</td><td class="p-3 text-rose-600 font-bold">${c.exp||'-'}</td><td>${c.vendor||'-'}</td><td class="text-center space-x-1">${medixPublicRekamMode && !auth.currentUser ? `<span class="text-[10px] text-indigo-600 font-mono">Riwayat Publik</span>` : `<button onclick="bukaDokumenPusat('${c.id}','dataKalibrasi','pdf','Sertifikat')" class="bg-rose-50 text-rose-600 border border-rose-200 px-2 py-0.5 rounded text-[10px]">PDF</button>`}${izinMenu('riwayat','hapus')?`<button onclick="hapusDokumenLogSpesifik('${c.id}', 'dataKalibrasi')" class="bg-rose-600 text-white px-2 py-0.5 rounded text-[10px]"><i class="fa-solid fa-trash"></i></button>`:''}</td></tr>`).join('');
             
             const tbodyBuku = document.getElementById('kartu-list-buku-petunjuk');
