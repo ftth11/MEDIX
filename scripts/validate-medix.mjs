@@ -34,7 +34,7 @@ const lkPdfScript = './assets/js/lk-pdf-export.js';
 if (!html.includes(lkPdfScript)) fail('Script ekspor PDF LK belum dimuat oleh index.html');
 else pass('Script ekspor PDF LK terhubung di index.html');
 const lkHtml = read('index.html');
-if (!lkHtml.includes('id="form-alat-inventaris"') || !lkHtml.includes('id="dlk-inventaris"')) fail('Kolom No. Inventaris belum tersedia di Master Aset dan LK');
+if (!lkHtml.includes('id="form-alat-inventaris"') || !lkHtml.includes('id="dlk-inventaris"') || !lkHtml.includes('No. Inventaris</th>')) fail('Kolom No. Inventaris belum tersedia di Master Aset dan LK');
 else pass('Kolom No. Inventaris tersedia pada Master Aset dan otomatis tampil di LK');
 if (!lkApp.includes('noInventaris: selectedAsset.noInventaris') || !lkApp.includes("document.getElementById('dlk-inventaris')")) fail('Snapshot No. Inventaris LK belum tersimpan');
 else pass('No. Inventaris disalin ke snapshot dokumen LK');
