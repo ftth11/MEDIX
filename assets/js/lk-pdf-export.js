@@ -5,6 +5,7 @@
   var activeConfig = null;
   var busy = false;
   var pendingPrintClone = null;
+  var awaitingPrintReturn = false;
 
   function el(id) { return document.getElementById(id); }
   function toast(message, type) {
@@ -104,6 +105,7 @@
       pendingPrintClone.parentNode.removeChild(pendingPrintClone);
     }
     pendingPrintClone = null;
+    awaitingPrintReturn = false;
     document.body.classList.remove('medix-lk-printing');
     var pageStyle = el('medix-lk-f4-page-rule');
     if (pageStyle) pageStyle.remove();
@@ -141,6 +143,7 @@
       // Beri browser satu frame untuk menghitung ulang layout clone sebelum print.
       await new Promise(function (resolve) { requestAnimationFrame(function () { requestAnimationFrame(resolve); }); });
       window.focus();
+      awaitingPrintReturn = true;
       window.print();
       // Jangan hapus clone di finally: pada browser mobile print() dapat kembali
       // sebelum dialog cetak ditampilkan. afterprint menangani Print maupun Cancel.
@@ -155,7 +158,7 @@
   window.addEventListener('focus', function () {
     // Browser yang tidak mengirim afterprint tetap dipulihkan ketika fokus kembali
     // setelah dialog cetak ditutup. Hanya bersihkan jika clone memang sedang aktif.
-    if (pendingPrintClone && !document.body.classList.contains('medix-lk-printing')) cleanupPrint();
+    if (pendingPrintClone && awaitingPrintReturn) cleanupPrint();
   });
 
   // Delegasi fase capture memastikan tombol tetap bekerja meskipun modal dibuat ulang
