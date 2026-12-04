@@ -4536,80 +4536,85 @@ function renderMaintenanceHistory() {
             const modal = document.getElementById('medix-lk-pdf-modal');
             const frame = document.getElementById('medix-lk-pdf-frame');
             const title = document.getElementById('medix-lk-pdf-title');
-            if (!modal || !frame) return false;
+            const printLink = document.getElementById('medix-lk-pdf-print');
+            if (!modal || !frame || !printLink) return false;
+
+            // Nonaktifkan tautan lama sebelum memuat dokumen berikutnya.
+            printLink.removeAttribute('href');
+            printLink.setAttribute('aria-disabled', 'true');
+            printLink.setAttribute('tabindex', '-1');
             window.__medixActivePdfLkId = record.id || '';
-            if (record.id) document.getElementById('dlk-firebase-id').value = record.id;
+            if (record.id) {
+                const idField = document.getElementById('dlk-firebase-id');
+                if (idField) idField.value = record.id;
+            }
             renderStatusDanAuditLK(record);
             medixRenderPdfViewerMeta(record);
+
             try {
-                let url = record.pdfUrl || '';
-                if (!url && record.pdfStoragePath) {
-                    const downloadUrl = await storage.ref(record.pdfStoragePath).getDownloadURL();
-                    const response = await fetch(downloadUrl);
-                    if (!response.ok) throw new Error('Unduhan PDF ditolak oleh Storage.');
-                    const pdfBlob = await response.blob();
-                    if (record.pdfSha256) {
-                        const actualHash = await medixSha256(pdfBlob);
-                        if (actualHash && actualHash !== record.pdfSha256) throw new Error('Hash PDF tidak cocok. Berkas mungkin berubah atau rusak.');
+                let url = '';
+                // Selalu minta URL unduhan terbaru dari Storage jika path tersedia.
+                // Ini menghindari token URL lama/kedaluwarsa yang tersimpan di Firestore.
+                if (record.pdfStoragePath) {
+                    url = await storage.ref(record.pdfStoragePath).getDownloadURL();
+                    const head = await fetch(url, { method: 'GET', headers: { Range: 'bytes=0-4' } });
+                    if (!head.ok) throw new Error('PDF tidak dapat diakses dari Firebase Storage (' + head.status + ').');
+                    const contentType = head.headers.get('content-type') || '';
+                    if (!contentType.toLowerCase().includes('pdf') && head.status !== 206) {
+                        const sample = await head.arrayBuffer();
+                        const signature = new TextDecoder().decode(sample.slice(0, 5));
+                        if (signature !== '%PDF-') throw new Error('Berkas di Firebase Storage bukan PDF yang valid.');
                     }
-                    // Gunakan URL Firebase Storage permanen bertoken, bukan Blob URL
-                    // sementara. URL ini tetap valid saat dibuka di tab PDF baru.
-                    url = downloadUrl;
+                } else if (record.pdfUrl) {
+                    url = record.pdfUrl;
                 }
-                if (!url) return false;
+
+                if (!url) throw new Error('URL PDF dan lokasi penyimpanan PDF tidak tersedia pada data LK.');
+
                 window.__medixActiveLkPdfUrl = url;
                 frame.src = url + (url.includes('#') ? '' : '#toolbar=1&navpanes=0&view=FitH');
-                const printLink = document.getElementById('medix-lk-pdf-print');
-                if (printLink) {
-                    // Tautan native browser: buka URL PDF langsung di tab baru.
-                    printLink.href = url;
-                    printLink.target = '_blank';
-                    printLink.rel = 'noopener';
-                    printLink.removeAttribute('aria-disabled');
-                    printLink.removeAttribute('tabindex');
-                    printLink.setAttribute('aria-label', 'Buka PDF untuk dicetak atau disimpan');
-                }
-                if (title) title.textContent = `Dokumen LK • ${record.noLk || '-'}`;
+
+                // Link native browser: tidak memakai listener/aksi popup JavaScript.
+                printLink.href = url;
+                printLink.target = '_blank';
+                printLink.rel = 'noopener noreferrer';
+                printLink.removeAttribute('aria-disabled');
+                printLink.removeAttribute('tabindex');
+                printLink.setAttribute('aria-label', 'Buka PDF untuk dicetak atau disimpan');
+
+                if (title) title.textContent = 'Dokumen LK • ' + (record.noLk || '-');
                 modal.classList.remove('hidden');
                 modal.setAttribute('aria-hidden', 'false');
+
                 const openBtn = document.getElementById('medix-lk-pdf-open-tab');
-                if (openBtn) openBtn.onclick = () => window.open(url, '_blank', 'noopener');
+                if (openBtn) {
+                    openBtn.onclick = function () {
+                        const link = document.createElement('a');
+                        link.href = url;
+                        link.target = '_blank';
+                        link.rel = 'noopener noreferrer';
+                        link.click();
+                    };
+                }
                 return true;
             } catch (error) {
-                console.error('PDF LK tidak dapat dibuka:', error);
-                showToast('PDF LK tidak dapat dimuat. Periksa akses Firebase Storage.', 'error');
+                console.error('[MEDIX] PDF arsip gagal dimuat:', error);
+                showToast('PDF LK gagal dibuka: ' + (error.message || error), 'error');
                 return false;
             }
         }
 
         function medixPrintSavedLKPdf() {
-            const frame = document.getElementById('medix-lk-pdf-frame');
-            const url = window.__medixActiveLkPdfUrl ||
-                (frame?.src && frame.src !== 'about:blank' ? frame.src.split('#')[0] : '');
-            if (!url || url === 'about:blank') {
-                showToast('PDF LK belum siap dicetak. Tunggu sampai preview selesai dimuat.', 'warning');
+            const link = document.getElementById('medix-lk-pdf-print');
+            const url = link?.getAttribute('href') || window.__medixActiveLkPdfUrl || '';
+            if (!url) {
+                showToast('URL PDF belum tersedia. Periksa data PDF pada arsip LK.', 'error');
                 return false;
             }
-
-            // Buka tab kosong secara SINKRON saat gestur klik berlangsung.
-            // URL baru diberikan setelah tab dibuat, sehingga tidak terkena
-            // pemblokir popup akibat operasi async saat PDF dimuat.
-            let pdfTab = null;
-            try {
-                pdfTab = window.open('about:blank', '_blank');
-                if (!pdfTab) {
-                    showToast('Tab PDF diblokir browser. Izinkan pop-up untuk situs MEDIX lalu klik Cetak kembali.', 'warning');
-                    return false;
-                }
-                try { pdfTab.opener = null; } catch (_) {}
-                pdfTab.location.href = url;
-                return true;
-            } catch (error) {
-                try { if (pdfTab && !pdfTab.closed) pdfTab.close(); } catch (_) {}
-                console.error('[MEDIX] Gagal membuka tab PDF LK:', error);
-                showToast('PDF LK gagal dibuka: ' + (error.message || error), 'error');
-                return false;
-            }
+            // Fungsi kompatibilitas untuk pemanggil lama. Aksi utama tetap tautan native.
+            const tab = window.open(url, '_blank', 'noopener,noreferrer');
+            if (!tab) showToast('Browser memblokir tab PDF. Izinkan pop-up untuk situs MEDIX.', 'warning');
+            return Boolean(tab);
         }
 
         window.medixPrintSavedLKPdf = medixPrintSavedLKPdf;
@@ -4621,6 +4626,7 @@ function renderMaintenanceHistory() {
             const printLink = document.getElementById('medix-lk-pdf-print');
             if (printLink) {
                 printLink.removeAttribute('href');
+                printLink.removeAttribute('target');
                 printLink.setAttribute('aria-disabled', 'true');
                 printLink.setAttribute('tabindex', '-1');
             }
