@@ -4573,26 +4573,22 @@ function renderMaintenanceHistory() {
         }
 
         function medixPrintSavedLKPdf() {
-            if (!izinMenu('lk', 'print')) {
-                showToast('Anda tidak memiliki izin mencetak LK.', 'error');
-                return;
-            }
             const frame = document.getElementById('medix-lk-pdf-frame');
-            const url = window.__medixActiveLkPdfUrl || frame?.src || '';
-            if (!url || url === 'about:blank') {
-                showToast('PDF LK belum siap dicetak. Buka ulang dokumen dari daftar LK.', 'warning');
+            const url = window.__medixActiveLkPdfUrl || (frame?.src && frame.src !== 'about:blank' ? frame.src : '');
+            if (!url) {
+                showToast('PDF LK belum siap dicetak. Tutup preview lalu buka kembali dokumen dari daftar LK.', 'warning');
                 return;
             }
-            // Cetak dari viewer PDF. Jika browser membatasi print pada iframe,
-            // buka PDF di tab baru agar kontrol cetak bawaan browser tersedia.
-            try {
-                if (!frame || !frame.contentWindow) throw new Error('PDF viewer tidak tersedia');
-                frame.contentWindow.focus();
-                frame.contentWindow.print();
-            } catch (error) {
-                const opened = window.open(url, '_blank');
-                if (!opened) showToast('Browser memblokir tab PDF. Izinkan pop-up untuk MEDIX, lalu tekan Buka PDF.', 'warning');
+
+            // Jangan memanggil print() pada iframe PDF: Chrome dapat mengabaikannya
+            // tanpa error. Buka PDF langsung sebagai respons klik pengguna agar
+            // browser menampilkan toolbar PDF dengan aksi Cetak dan Download.
+            const opened = window.open(url, '_blank');
+            if (opened) {
+                try { opened.opener = null; } catch (_) {}
+                return;
             }
+            showToast('Tab PDF diblokir browser. Izinkan pop-up untuk MEDIX, kemudian tekan Cetak / Simpan PDF kembali.', 'warning');
         }
 
         function medixCloseLKPdf() {
