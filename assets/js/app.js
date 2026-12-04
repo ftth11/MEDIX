@@ -4248,12 +4248,17 @@ function renderMaintenanceHistory() {
             let y = 8, pageNo = 1;
             const lineColor = [75, 85, 99], light = [235, 239, 243], dark = [25, 38, 52];
             const alat = (dataAlat || []).find(a => String(a.id) === String(payload.alatId)) || {};
-            const envSuhu = document.getElementById('dlk-env-suhu')?.value || '-';
-            const envLembab = document.getElementById('dlk-env-lembab')?.value || '-';
-            const tools = Array.isArray(terpakaiAlatKerja) ? terpakaiAlatKerja : [];
-            const fisik = Array.isArray(terpakaiFisik) ? terpakaiFisik : [];
-            const fungsi = Array.isArray(terpakaiFungsi) ? terpakaiFungsi : [];
-            const pfa = Array.isArray(payload.pemeriksaanKinerja) ? payload.pemeriksaanKinerja : [];
+            const envSuhu = payload.envSuhu ?? document.getElementById('dlk-env-suhu')?.value ?? '-';
+            const envLembab = payload.envLembab ?? document.getElementById('dlk-env-lembab')?.value ?? '-';
+            const parsePdfList = (value, fallback) => {
+                if (Array.isArray(value)) return value;
+                if (typeof value === 'string') { try { const parsed = JSON.parse(value); if (Array.isArray(parsed)) return parsed; } catch (_) {} }
+                return Array.isArray(fallback) ? fallback : [];
+            };
+            const tools = parsePdfList(payload.paramAlatKerja, terpakaiAlatKerja);
+            const fisik = parsePdfList(payload.paramFisik, terpakaiFisik);
+            const fungsi = parsePdfList(payload.paramFungsi, terpakaiFungsi);
+            const pfa = parsePdfList(payload.pemeriksaanKinerjaLK ?? payload.pemeriksaanKinerja, []);
             const bhp = Array.isArray(payload.bhpUsage) ? payload.bhpUsage : [];
             const fotoBefore = await medixGetPdfImageData(payload.fotoBefore);
             const fotoAfter = await medixGetPdfImageData(payload.fotoAlat);
@@ -4624,23 +4629,34 @@ function renderMaintenanceHistory() {
         function medixPrintSavedLKPdf() {
             const link = document.getElementById('medix-lk-pdf-print');
             const url = link?.dataset.pdfUrl || window.__medixActiveLkPdfUrl || '';
+            const frame = document.getElementById('medix-lk-pdf-frame');
             if (!url) {
                 showToast('PDF belum tersedia. Tutup lalu buka kembali dokumen LK.', 'error');
                 return false;
             }
-            // Buka PDF langsung dari aksi pengguna agar browser menampilkan toolbar
-            // cetak/unduh native. Jika popup diblokir, gunakan tab aktif sebagai fallback.
+            // Cetak dokumen yang sedang tampil pada viewer yang sama.
+            try {
+                if (frame?.contentWindow) {
+                    frame.contentWindow.focus();
+                    frame.contentWindow.print();
+                    return true;
+                }
+            } catch (error) {
+                console.warn('[MEDIX] Cetak dari viewer gagal, mencoba tab PDF:', error);
+            }
+            // Fallback jika browser tidak mengizinkan print dari iframe.
             try {
                 const pdfWindow = window.open(url, '_blank');
                 if (pdfWindow) {
                     try { pdfWindow.opener = null; } catch (_) {}
+                    pdfWindow.addEventListener?.('load', () => { try { pdfWindow.focus(); pdfWindow.print(); } catch (_) {} });
                     return true;
                 }
             } catch (error) {
                 console.warn('[MEDIX] Tab PDF baru diblokir:', error);
             }
-            window.location.assign(url);
-            return true;
+            showToast('Browser memblokir cetak otomatis. Gunakan tombol buka tab PDF lalu tekan Ctrl+P.', 'warning');
+            return false;
         }
 
         window.medixPrintSavedLKPdf = medixPrintSavedLKPdf;
@@ -4803,6 +4819,8 @@ function renderMaintenanceHistory() {
                 pjTtd: 'Arrief Nurcahyo, S.Tr.Em.',
                 fotoAlat: stringFotoBase64 || '-',
                 fotoBefore: stringFotoBeforeBase64 || '-',
+                envSuhu: document.getElementById('dlk-env-suhu')?.value || '-',
+                envLembab: document.getElementById('dlk-env-lembab')?.value || '-',
                 paramAlatKerja: JSON.stringify(terpakaiAlatKerja),
                 paramFisik: JSON.stringify(terpakaiFisik),
                 paramFungsi: JSON.stringify(terpakaiFungsi),
