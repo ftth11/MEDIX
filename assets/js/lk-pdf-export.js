@@ -144,18 +144,10 @@
       document.head.appendChild(pageStyle);
 
       await waitForImages(printClone);
-      // Hitung skala berdasarkan tinggi konten aktual. Uraian panjang tidak dipotong;
-      // seluruh isi diperkecil proporsional agar masuk area cetak F4 (320 mm).
+      // Skala akhir dihitung pada event beforeprint, saat browser sudah
+      // mengaktifkan seluruh aturan @media print untuk layout F4 sebenarnya.
+      printClone.style.removeProperty('zoom');
       await new Promise(function (resolve) { requestAnimationFrame(function () { requestAnimationFrame(resolve); }); });
-      var maxScale = 0.86;
-      var availableHeightPx = 320 * 96 / 25.4;
-      for (var pass = 0; pass < 3; pass += 1) {
-        var renderedHeight = printClone.getBoundingClientRect().height;
-        if (!renderedHeight || renderedHeight <= availableHeightPx) break;
-        maxScale = Math.max(0.35, maxScale * (availableHeightPx / renderedHeight) * 0.995);
-        printClone.style.setProperty('zoom', String(maxScale), 'important');
-        await new Promise(function (resolve) { requestAnimationFrame(resolve); });
-      }
       window.focus();
       awaitingPrintReturn = true;
       window.print();
@@ -167,6 +159,22 @@
       cleanupPrint();
     }
   }
+
+  window.addEventListener('beforeprint', function () {
+    if (!pendingPrintClone) return;
+    // Area cetak F4 = 330 mm dikurangi margin atas/bawah 5 mm.
+    var availableHeightPx = 320 * 96 / 25.4;
+    var scale = 0.86;
+    pendingPrintClone.style.setProperty('zoom', String(scale), 'important');
+    for (var pass = 0; pass < 4; pass += 1) {
+      var renderedHeight = pendingPrintClone.getBoundingClientRect().height;
+      if (!renderedHeight || renderedHeight <= availableHeightPx * 0.985) break;
+      scale = Math.max(0.25, scale * (availableHeightPx * 0.985 / renderedHeight) * 0.995);
+      pendingPrintClone.style.setProperty('zoom', String(scale), 'important');
+    }
+    // Paksa browser memperbarui layout setelah skala akhir diterapkan.
+    pendingPrintClone.getBoundingClientRect();
+  });
 
   window.addEventListener('afterprint', cleanupPrint);
   window.addEventListener('focus', function () {
