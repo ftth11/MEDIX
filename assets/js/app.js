@@ -4561,11 +4561,8 @@ function renderMaintenanceHistory() {
                 frame.src = url + (url.includes('#') ? '' : '#toolbar=1&navpanes=0&view=FitH');
                 const printLink = document.getElementById('medix-lk-pdf-print');
                 if (printLink) {
-                    printLink.href = url;
-                    printLink.target = '_blank';
-                    printLink.rel = 'noopener';
-                    printLink.removeAttribute('download');
-                    printLink.setAttribute('aria-disabled', 'false');
+                    printLink.disabled = false;
+                    printLink.removeAttribute('aria-disabled');
                 }
                 if (title) title.textContent = `Dokumen LK • ${record.noLk || '-'}`;
                 modal.classList.remove('hidden');
@@ -4582,21 +4579,22 @@ function renderMaintenanceHistory() {
 
         function medixPrintSavedLKPdf() {
             const frame = document.getElementById('medix-lk-pdf-frame');
-            const url = window.__medixActiveLkPdfUrl || (frame?.src && frame.src !== 'about:blank' ? frame.src : '');
-            if (!url) {
-                showToast('PDF LK belum siap dicetak. Tutup preview lalu buka kembali dokumen dari daftar LK.', 'warning');
-                return;
+            const url = window.__medixActiveLkPdfUrl ||
+                (frame?.src && frame.src !== 'about:blank' ? frame.src.split('#')[0] : '');
+            if (!url || url === 'about:blank') {
+                showToast('PDF LK belum siap dicetak. Tunggu sampai preview selesai dimuat.', 'warning');
+                return false;
             }
 
-            // Jangan memanggil print() pada iframe PDF: Chrome dapat mengabaikannya
-            // tanpa error. Buka PDF langsung sebagai respons klik pengguna agar
-            // browser menampilkan toolbar PDF dengan aksi Cetak dan Download.
+            // Dibuka sinkron dari klik tombol (bukan setelah await) agar tidak
+            // dianggap popup otomatis oleh Chrome/Edge.
             const opened = window.open(url, '_blank');
             if (opened) {
                 try { opened.opener = null; } catch (_) {}
-                return;
+                return true;
             }
-            showToast('Tab PDF diblokir browser. Izinkan pop-up untuk MEDIX, kemudian tekan Cetak / Simpan PDF kembali.', 'warning');
+            showToast('Browser memblokir tab PDF. Izinkan pop-up untuk situs MEDIX lalu tekan tombol ini kembali.', 'warning');
+            return false;
         }
 
         window.medixPrintSavedLKPdf = medixPrintSavedLKPdf;
@@ -4606,7 +4604,7 @@ function renderMaintenanceHistory() {
             const frame = document.getElementById('medix-lk-pdf-frame');
             if (frame) frame.src = 'about:blank';
             const printLink = document.getElementById('medix-lk-pdf-print');
-            if (printLink) { printLink.href = '#'; printLink.setAttribute('aria-disabled', 'true'); }
+            if (printLink) { printLink.disabled = true; printLink.setAttribute('aria-disabled', 'true'); }
             window.__medixActiveLkPdfUrl = '';
             if (window.__medixLkPdfObjectUrl) {
                 URL.revokeObjectURL(window.__medixLkPdfObjectUrl);
