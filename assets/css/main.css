@@ -3699,9 +3699,18 @@ img, canvas, video, iframe { max-width:100%; }
   box-shadow:0 24px 70px rgba(0,0,0,.32);display:flex;flex-direction:column;overflow:hidden;
 }
 .medix-lk-pdf-head{
+  position:relative !important; z-index:20 !important; isolation:isolate;
   min-height:58px;padding:10px 14px;border-bottom:1px solid #e2e8f0;
   display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;
+  pointer-events:auto !important;
 }
+.medix-lk-pdf-head > *{position:relative;z-index:21;pointer-events:auto !important}
+#medix-lk-pdf-print{
+  position:relative !important;z-index:30 !important;display:inline-flex !important;
+  align-items:center;justify-content:center;min-height:38px;pointer-events:auto !important;
+  opacity:1 !important;cursor:pointer !important;touch-action:manipulation;
+}
+#medix-lk-pdf-modal .medix-lk-pdf-frame{position:relative;z-index:1;pointer-events:auto}
 .medix-lk-pdf-frame{display:block;width:100%;height:100%;flex:1;border:0;background:#e2e8f0}
 .medix-lk-pdf-foot{
   min-height:42px;padding:7px 14px;border-top:1px solid #e2e8f0;display:flex;
@@ -3712,7 +3721,7 @@ img, canvas, video, iframe { max-width:100%; }
   font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;
 }
 a.medix-lk-pdf-open{display:inline-flex;align-items:center;text-decoration:none}
-a.medix-lk-pdf-open[aria-disabled="true"]{pointer-events:none;opacity:.55}
+a.medix-lk-pdf-open[aria-disabled="true"]{opacity:.7;cursor:not-allowed}
 .medix-lk-pdf-close{
   width:34px;height:34px;border:0;border-radius:9px;background:#f1f5f9;color:#334155;
   display:flex;align-items:center;justify-content:center;cursor:pointer;
