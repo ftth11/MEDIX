@@ -41,7 +41,7 @@
         button.classList.toggle('active', button.getAttribute('data-orient') === orient);
       });
       var summary = el('medix-print-summary');
-      if (summary) summary.textContent = 'Dokumen akan dibuat sebagai PDF dan diunduh langsung. Tidak membuka dialog cetak browser.';
+      if (summary) summary.textContent = 'LK akan diringkas secara proporsional ke satu halaman PDF. Seluruh isi tetap dimuat; tulisan dapat mengecil jika isian sangat panjang.';
     }
   }
 
@@ -147,22 +147,15 @@
       var pageHeight = pdf.internal.pageSize.getHeight();
       var usableWidth = pageWidth - margin * 2;
       var usableHeight = pageHeight - margin * 2;
-      var sliceHeight = Math.max(1, Math.floor(canvas.width * usableHeight / usableWidth));
-      var pageCount = Math.ceil(canvas.height / sliceHeight);
-
-      for (var page = 0; page < pageCount; page++) {
-        if (page > 0) pdf.addPage(paper, orientation);
-        var sourceY = page * sliceHeight;
-        var currentHeight = Math.min(sliceHeight, canvas.height - sourceY);
-        var pageCanvas = document.createElement('canvas');
-        pageCanvas.width = canvas.width;
-        pageCanvas.height = currentHeight;
-        pageCanvas.getContext('2d').drawImage(canvas, 0, sourceY, canvas.width, currentHeight, 0, 0, canvas.width, currentHeight);
-        var imageData = pageCanvas.toDataURL('image/jpeg', 0.94);
-        var renderHeight = currentHeight * usableWidth / canvas.width;
-        pdf.addImage(imageData, 'JPEG', margin, margin, usableWidth, renderHeight, undefined, 'FAST');
-        pageCanvas.width = 1; pageCanvas.height = 1;
-      }
+      // LK wajib muat dalam tepat satu halaman: skala proporsional tanpa memotong konten.
+      var fitRatio = Math.min(usableWidth / canvas.width, usableHeight / canvas.height);
+      var renderWidth = canvas.width * fitRatio;
+      var renderHeight = canvas.height * fitRatio;
+      var renderX = margin + (usableWidth - renderWidth) / 2;
+      var renderY = margin + (usableHeight - renderHeight) / 2;
+      var imageData = canvas.toDataURL('image/jpeg', 0.94);
+      pdf.addImage(imageData, 'JPEG', renderX, renderY, renderWidth, renderHeight, undefined, 'FAST');
+      var pageCount = 1;
 
       var no = (el('dlk-no') && el('dlk-no').value) || 'Lembar-Kerja';
       var safeName = String(no).replace(/[^a-z0-9_-]+/gi, '-').replace(/^-+|-+$/g, '') || 'Lembar-Kerja';
@@ -170,7 +163,7 @@
       pdf.save('LK-' + safeName + '.pdf');
       setModal(false);
       document.body.classList.remove('medix-lk-printing');
-      toast('File PDF berhasil dibuat dan diunduh (' + pageCount + ' halaman).', 'success');
+      toast('File PDF satu halaman berhasil dibuat dan diunduh.', 'success');
     } catch (error) {
       console.error('Ekspor PDF LK gagal:', error);
       toast('PDF belum berhasil dibuat: ' + (error && error.message ? error.message : 'kesalahan tidak diketahui'), 'error');
