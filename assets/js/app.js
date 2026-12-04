@@ -4594,15 +4594,19 @@ function renderMaintenanceHistory() {
                 }
 
                 window.__medixActiveLkPdfUrl = url;
-                frame.src = url + (url.includes('#') ? '' : '#toolbar=1&navpanes=0&view=FitH');
-
-                // Tombol Cetak memakai URL PDF aktif secara langsung melalui handler klik.
-                // Tidak memasang lalu menghapus href karena elemen ini adalah BUTTON, bukan tautan.
+                // Tunggu PDF selesai dimuat di iframe sebelum mengaktifkan tombol Cetak.
                 printLink.dataset.pdfUrl = url;
-                printLink.disabled = false;
-                printLink.removeAttribute('aria-disabled');
-                printLink.removeAttribute('tabindex');
-                printLink.setAttribute('aria-label', 'Cetak atau simpan PDF yang sedang ditampilkan');
+                printLink.disabled = true;
+                printLink.setAttribute('aria-disabled', 'true');
+                printLink.setAttribute('tabindex', '-1');
+                frame.onload = function () {
+                    if (printLink.dataset.pdfUrl !== url) return;
+                    printLink.disabled = false;
+                    printLink.removeAttribute('aria-disabled');
+                    printLink.removeAttribute('tabindex');
+                    printLink.setAttribute('aria-label', 'Cetak dokumen LK yang sedang ditampilkan');
+                };
+                frame.src = url + (url.includes('#') ? '' : '#toolbar=1&navpanes=0&view=FitH');
 
                 if (title) title.textContent = 'Dokumen LK • ' + (record.noLk || '-');
                 modal.classList.remove('hidden');
