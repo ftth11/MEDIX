@@ -3429,9 +3429,26 @@ function renderMaintenanceHistory() {
             if(containerEl) { populasikanDropdownAlatDiWorksheet(document.getElementById('input-search-alat-worksheet').value); containerEl.style.display = "block"; }
         }
 
+        function normalisasiNomorSeriWorksheet(value) {
+            return String(value || '').trim().toUpperCase().replace(/\s+/g, '');
+        }
+
         function handleSearchWorksheetAlat(kw) {
-            populasikanDropdownAlatDiWorksheet(kw);
             const containerEl = document.getElementById('dropdown-pilih-alat-worksheet');
+            const serialInput = normalisasiNomorSeriWorksheet(kw);
+            if (serialInput) {
+                // Pemindaian barcode/ketik SN: pilih otomatis hanya bila cocok tepat
+                // dengan satu aset. Jika SN ganda, biarkan pengguna memilih dari daftar.
+                const exactMatches = dataAlat.filter(item =>
+                    normalisasiNomorSeriWorksheet(item.seri || item.serialNumber || item.sn) === serialInput
+                );
+                if (exactMatches.length === 1) {
+                    sinkronisasiDataAlatKeWorksheet(exactMatches[0].id);
+                    if (containerEl) containerEl.style.display = "none";
+                    return;
+                }
+            }
+            populasikanDropdownAlatDiWorksheet(kw);
             if(containerEl) containerEl.style.display = "block";
         }
 
@@ -3986,7 +4003,7 @@ function renderMaintenanceHistory() {
                 let infoCal = `<br><span class="text-[9px] text-slate-400 italic">Belum Kalibrasi</span>`;
                 if(lastCal) { infoCal = `<br><span class="text-[9px] text-indigo-600 font-bold font-mono">Cal Exp: ${lastCal.exp}</span>`; }
                 
-                let dNama = a.nama || '-', dMerk = a.merk || '-', dTipe = a.tipe || '-', dSeri = a.seri || '-', dIzin = a.izinEdar || a.edar || '-', dLokasi = a.ruangan || a.lokasi || '-';
+                let dNama = a.nama || '-', dMerk = a.merk || '-', dTipe = a.tipe || '-', dSeri = a.seri || '-', dInventaris = a.noInventaris || a.nomorInventaris || a.noAset || a.kodeAlat || a.kodeAset || '-', dIzin = a.izinEdar || a.edar || '-', dLokasi = a.ruangan || a.lokasi || '-';
                 let aksiManajemenHTML = "";
                 const canMasterEdit = izinMenu('master', 'edit');
                 const canMasterDelete = izinMenu('master', 'hapus');
@@ -4002,6 +4019,7 @@ function renderMaintenanceHistory() {
                         <td class="p-3">${dMerk}</td>
                         <td class="p-3">${dTipe}</td>
                         <td class="p-3 font-mono font-bold">${dSeri}</td>
+                        <td class="p-3 font-mono text-slate-700">${dInventaris}</td>
                         <td class="p-3 font-mono text-cyan-700">${dIzin}</td>
                         <td class="p-3">${dLokasi}</td>
                         <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${a.status==='Siap Digunakan'?'bg-emerald-50 text-emerald-700 border border-emerald-200':'bg-rose-50 text-rose-700 border border-rose-200'}">${a.status || 'Siap Pakai'}</span>${infoCal}</td>
@@ -4675,8 +4693,10 @@ function renderMaintenanceHistory() {
             const hariVal = tglLek.getDate();
             const bulanVal = tglLek.getMonth() + 1;
 
+            const selectedAsset = dataAlat.find(item => String(item.id) === String(alatIdRaw)) || {};
             const payload = {
                 alatId: alatIdRaw,
+                noInventaris: selectedAsset.noInventaris || selectedAsset.nomorInventaris || selectedAsset.noAset || selectedAsset.kodeAlat || selectedAsset.kodeAset || '',
                 noLk: document.getElementById('dlk-no')?.value || '',
                 statusVerifikasi: 'Menunggu Verifikasi',
                 diverifikasiOleh: '',
@@ -5080,7 +5100,7 @@ function renderMaintenanceHistory() {
             medixOpenPrintSettings(window, {
                 title: 'Lembar Kerja Pemeliharaan',
                 mode: 'lk',
-                defaultPreset: 'A4',
+                defaultPreset: 'F4',
                 defaultOrientation: 'portrait',
                 defaultMargin: 5,
                 targetSelector: '#area-lembar-kerja-resmi'
@@ -5554,10 +5574,13 @@ function renderMaintenanceHistory() {
             if(a) {
                 document.getElementById('dlk-selected-alat-id').value = a.id;
                 let dMerk = a.merk || '-', dTipe = a.tipe || '-', dSeri = a.seri || '-', dLokasi = a.ruangan || a.lokasi || '-';
+                const dInventaris = a.noInventaris || a.nomorInventaris || a.noAset || a.kodeAlat || a.kodeAset || '-';
                 document.getElementById('dlk-nama').value = a.nama; 
                 document.getElementById('dlk-merk').value = dMerk; 
                 document.getElementById('dlk-tipe').value = dTipe; 
-                document.getElementById('dlk-seri').value = dSeri; 
+                document.getElementById('dlk-seri').value = dSeri;
+                const inventarisField = document.getElementById('dlk-inventaris');
+                if (inventarisField) inventarisField.value = dInventaris;
                 document.getElementById('dlk-lokasi').value = dLokasi;
 
                 // Otomatis isi kepala ruangan/petugas berdasarkan lokasi alat.
@@ -6222,6 +6245,7 @@ function renderMaintenanceHistory() {
             document.getElementById('form-alat-merk').value = ""; 
             document.getElementById('form-alat-tipe').value = ""; 
             document.getElementById('form-alat-seri').value = ""; 
+            document.getElementById('form-alat-inventaris').value = "";
             document.getElementById('form-alat-izin').value = ""; 
             document.getElementById('form-alat-lokasi').value = "";
             ['form-alat-em-fungsi','form-alat-em-risiko','form-alat-em-perawatan','form-alat-em-insiden'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
@@ -6237,6 +6261,7 @@ function renderMaintenanceHistory() {
             document.getElementById('form-alat-merk').value = a.merk || ''; 
             document.getElementById('form-alat-tipe').value = a.tipe || ''; 
             document.getElementById('form-alat-seri').value = a.seri || ''; 
+            document.getElementById('form-alat-inventaris').value = a.noInventaris || a.nomorInventaris || a.noAset || a.kodeAlat || a.kodeAset || '';
             document.getElementById('form-alat-izin').value = a.izinEdar || a.edar || ''; 
             document.getElementById('form-alat-lokasi').value = a.ruangan || a.lokasi || '';
             const em = ambilNilaiEMDariEquipment(a) || normalisasiAssetUntukEquipment(a, 0, {}) || a;
@@ -6266,7 +6291,8 @@ function renderMaintenanceHistory() {
             if (anyEM && !completeEM) { showToast('Jika penilaian EM diisi, semua 4 komponen harus lengkap.', 'error'); return; }
             const payload = { 
                 nama: document.getElementById('form-alat-nama').value, merk: document.getElementById('form-alat-merk').value, 
-                tipe: document.getElementById('form-alat-tipe').value, seri: document.getElementById('form-alat-seri').value, 
+                tipe: document.getElementById('form-alat-tipe').value, seri: document.getElementById('form-alat-seri').value,
+                noInventaris: document.getElementById('form-alat-inventaris').value.trim(),
                 izinEdar: document.getElementById('form-alat-izin').value, ruangan: document.getElementById('form-alat-lokasi').value,
                 emFungsi: parseOptionalNumber('form-alat-em-fungsi'),
                 emRisiko: parseOptionalNumber('form-alat-em-risiko'),

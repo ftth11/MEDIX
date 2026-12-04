@@ -386,7 +386,7 @@
         @media print {
             /* Cetak hanya area LK. Menggunakan display:none pada elemen lain
                mencegah blank page yang sebelumnya muncul sebelum LK. */
-            @page { size: A4 portrait; margin: 6mm; }
+            @page { size: 210mm 330mm; margin: 5mm; }
             html, body {
                 background:#fff !important;
                 width:100% !important;
@@ -434,13 +434,12 @@
             }
             #area-lembar-kerja-resmi > div > * { box-sizing:border-box !important; }
 
-            /* LK cetak dipaksa masuk satu halaman A4. Zoom hanya pada area LK
-               sehingga proporsi tetap, sementara browser mendapat ruang vertikal
-               yang cukup untuk seluruh form. Lebar layout diperbesar balik agar
-               ukuran visual tetap memenuhi lebar A4 setelah zoom. */
+            /* LK dicetak satu halaman F4 portrait. Skala 0.86 memanfaatkan
+               tambahan tinggi F4 dibanding A4, sedangkan lebar layout 232 mm
+               menghasilkan lebar efektif sekitar 199.5 mm setelah zoom. */
             #area-lembar-kerja-resmi {
-                zoom:0.78 !important;
-                width:248mm !important;
+                zoom:0.86 !important;
+                width:232mm !important;
                 max-width:248mm !important;
                 transform:none !important;
                 page-break-after:avoid !important;

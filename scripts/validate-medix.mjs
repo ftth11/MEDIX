@@ -9,7 +9,7 @@ const fail = (message) => failures.push(message);
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const exists = (file) => fs.existsSync(path.join(root, file));
 
-for (const file of ['index.html', 'manifest.json', 'sw.js', 'assets/css/main.css', 'assets/css/medix-premium.css', 'assets/js/app.js', 'assets/js/table-filters.js']) {
+for (const file of ['index.html', 'manifest.json', 'sw.js', 'assets/css/main.css', 'assets/css/medix-premium.css', 'assets/js/app.js', 'assets/js/table-filters.js', 'assets/js/lk-pdf-export.js']) {
   if (exists(file)) pass('File inti tersedia: ' + file);
   else fail('File inti tidak ditemukan: ' + file);
 }
@@ -30,6 +30,25 @@ for (const icon of manifest.icons || []) {
 if ((manifest.icons || []).length) pass('Manifest PWA dan ikon dapat dibaca');
 
 const premiumScript = './assets/js/medix-polish.js';
+const lkPdfScript = './assets/js/lk-pdf-export.js';
+if (!html.includes(lkPdfScript)) fail('Script ekspor PDF LK belum dimuat oleh index.html');
+else pass('Script ekspor PDF LK terhubung di index.html');
+const lkHtml = read('index.html');
+const lkApp = read('assets/js/app.js');
+const printCss = read('assets/css/main.css');
+if (!lkHtml.includes('id="form-alat-inventaris"') || !lkHtml.includes('id="dlk-inventaris"') || !lkHtml.includes('No. Inventaris</th>')) fail('Kolom No. Inventaris belum tersedia di Master Aset dan LK');
+else pass('Kolom No. Inventaris tersedia pada Master Aset dan otomatis tampil di LK');
+if (!lkApp.includes('noInventaris: selectedAsset.noInventaris') || !lkApp.includes("document.getElementById('dlk-inventaris')")) fail('Snapshot No. Inventaris LK belum tersimpan');
+else pass('No. Inventaris disalin ke snapshot dokumen LK');
+if (!lkApp.includes('function normalisasiNomorSeriWorksheet') || !lkApp.includes('exactMatches.length === 1') || !lkApp.includes('sinkronisasiDataAlatKeWorksheet(exactMatches[0].id)')) fail('Pencarian S/N LK belum mendukung pengisian otomatis untuk kecocokan unik');
+else pass('LK otomatis mengisi data aset saat S/N cocok tepat dan unik');
+const pdfExporter = read('assets/js/lk-pdf-export.js');
+if (!pdfExporter.includes("@page { size: 210mm 330mm; margin: 5mm; }") || !pdfExporter.includes("var pageStyle = el('medix-lk-f4-page-rule')") || !pdfExporter.includes("if (pageStyle) pageStyle.remove()")) fail('Ukuran F4 LK belum dikunci sementara atau tidak dibersihkan setelah cetak');
+else pass('Ukuran F4 LK dikunci sementara dan aturan dibersihkan setelah cetak');
+if (!pdfExporter.includes('window.print()') || !pdfExporter.includes('printClone = area.cloneNode(true)') || !pdfExporter.includes('event.stopImmediatePropagation()') || !pdfExporter.includes("window.addEventListener('afterprint', cleanupPrint)") || !pdfExporter.includes('pendingPrintClone.parentNode.removeChild(pendingPrintClone)') || !pdfExporter.includes('awaitingPrintReturn = true')) fail('Tombol cetak LK, clone dokumen, atau pemulihan setelah dialog ditutup belum lengkap');
+else pass('Tombol cetak memakai delegasi event, clone LK di BODY, dan pemulihan Print/Cancel desktop/mobile');
+if (pdfExporter.includes('html2canvas') || pdfExporter.includes('pdf.addImage(')) fail('PDF LK tidak boleh diraster menjadi satu gambar');
+else pass('PDF LK tidak diraster; teks dan elemen dokumen tetap tajam');
 if (!html.includes(premiumScript)) fail('Script aksesibilitas premium belum dimuat oleh index.html');
 else pass('Script aksesibilitas premium terhubung di index.html');
 
@@ -199,6 +218,8 @@ if (!cacheVersion || Number(cacheVersion) < 39) fail('Versi cache service worker
 else pass('Service worker memakai cache versi terbaru: v' + cacheVersion);
 if (!sw.includes(premiumScript)) fail('Script aksesibilitas premium belum dimasukkan ke APP_SHELL');
 else pass('Script aksesibilitas premium masuk ke APP_SHELL PWA');
+if (!sw.includes(lkPdfScript)) fail('Script ekspor PDF LK belum dimasukkan ke APP_SHELL');
+else pass('Script ekspor PDF LK masuk ke APP_SHELL PWA');
 if (!sw.includes('./assets/css/medix-premium.css')) fail('Stylesheet premium belum dimasukkan ke APP_SHELL');
 else pass('Stylesheet premium masuk ke APP_SHELL PWA');
 
@@ -247,9 +268,15 @@ if (!bhpSnapshotFn.includes('namaItem:u.namaItem') || !bhpSnapshotFn.includes('s
   pass('Histori transaksi BHP menyimpan snapshot identitas item dan tetap konsisten setelah master diedit');
 }
 
+if (!printCss.includes('zoom:0.86 !important;') || !printCss.includes('width:232mm !important;') || !pdfExporter.includes("addEventListener('beforeprint'") || !pdfExporter.includes('availableHeightPx = 320 * 96 / 25.4') || !pdfExporter.includes('max-height:none !important; overflow:visible !important;')) fail('Skala dinamis F4 belum dihitung saat beforeprint atau perlindungan konten uraian LK belum lengkap');
+else pass('Skala LK dihitung saat beforeprint berdasarkan layout F4 dan uraian tidak dipotong');
+if (!printCss.includes('@page { size: 210mm 330mm; margin: 5mm; }')) fail('Ukuran cetak LK belum menggunakan F4 portrait');
+else pass('Ukuran cetak LK menggunakan F4 portrait 210 × 330 mm');
+
 if (failures.length) {
   console.error('\\nVALIDATION FAILED');
   for (const failure of failures) console.error('- ' + failure);
   process.exit(1);
 }
 console.log('\\nMEDIX static validation passed.');
+

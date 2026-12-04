@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'medix-cache-v47';
+const CACHE_VERSION = 'medix-cache-v62';
 const APP_SHELL = [
   './',
   './index.html',
@@ -7,7 +7,7 @@ const APP_SHELL = [
   './assets/css/medix-premium.css',
   './assets/js/app.js',
   './assets/js/table-filters.js',
-  './assets/js/medix-polish.js',
+  './assets/js/medix-polish.js', './assets/js/lk-pdf-export.js',
   './assets/images/logo.png'
 ];
 
