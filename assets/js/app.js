@@ -4557,6 +4557,7 @@ function renderMaintenanceHistory() {
                     url = window.__medixLkPdfObjectUrl;
                 }
                 if (!url) return false;
+                window.__medixActiveLkPdfUrl = url;
                 frame.src = url + (url.includes('#') ? '' : '#toolbar=1&navpanes=0&view=FitH');
                 if (title) title.textContent = `Dokumen LK • ${record.noLk || '-'}`;
                 modal.classList.remove('hidden');
@@ -4571,10 +4572,34 @@ function renderMaintenanceHistory() {
             }
         }
 
+        function medixPrintSavedLKPdf() {
+            if (!izinMenu('lk', 'print')) {
+                showToast('Anda tidak memiliki izin mencetak LK.', 'error');
+                return;
+            }
+            const frame = document.getElementById('medix-lk-pdf-frame');
+            const url = window.__medixActiveLkPdfUrl || frame?.src || '';
+            if (!url || url === 'about:blank') {
+                showToast('PDF LK belum siap dicetak. Buka ulang dokumen dari daftar LK.', 'warning');
+                return;
+            }
+            // Cetak dari viewer PDF. Jika browser membatasi print pada iframe,
+            // buka PDF di tab baru agar kontrol cetak bawaan browser tersedia.
+            try {
+                if (!frame || !frame.contentWindow) throw new Error('PDF viewer tidak tersedia');
+                frame.contentWindow.focus();
+                frame.contentWindow.print();
+            } catch (error) {
+                const opened = window.open(url, '_blank');
+                if (!opened) showToast('Browser memblokir tab PDF. Izinkan pop-up untuk MEDIX, lalu tekan Buka PDF.', 'warning');
+            }
+        }
+
         function medixCloseLKPdf() {
             const modal = document.getElementById('medix-lk-pdf-modal');
             const frame = document.getElementById('medix-lk-pdf-frame');
             if (frame) frame.src = 'about:blank';
+            window.__medixActiveLkPdfUrl = '';
             if (window.__medixLkPdfObjectUrl) {
                 URL.revokeObjectURL(window.__medixLkPdfObjectUrl);
                 window.__medixLkPdfObjectUrl = '';
