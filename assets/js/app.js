@@ -4244,14 +4244,17 @@ function renderMaintenanceHistory() {
             if (!window.jspdf?.jsPDF) throw new Error('Library PDF belum termuat. Muat ulang aplikasi lalu coba kembali.');
             const { jsPDF } = window.jspdf;
             const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: [210, 330], compress: true, putOnlyUsedFonts: true });
-            const pageW = 210, pageH = 330, left = 8, right = 202, width = right - left;
+            const pageW = 210, pageH = 330, margin = 10, left = margin, right = pageW - margin, width = right - left;
             const fitScale = Number(_fitScale) || 0;
             if (fitScale) {
                 const scaleFactor = pdf.internal.scaleFactor || (72 / 25.4);
+                // Skala dipusatkan pada tengah kertas agar margin kiri/kanan dan atas/bawah seimbang.
+                const shiftX = (1 - fitScale) * pageW * scaleFactor / 2;
+                const shiftY = (1 - fitScale) * pageH * scaleFactor / 2;
                 pdf.internal.write('q');
-                pdf.internal.write(`${fitScale} 0 0 ${fitScale} 0 ${(1 - fitScale) * pageH * scaleFactor} cm`);
+                pdf.internal.write(`${fitScale} 0 0 ${fitScale} ${shiftX} ${shiftY} cm`);
             }
-            let y = 8, pageNo = 1;
+            let y = margin, pageNo = 1;
             const lineColor = [75, 85, 99], light = [235, 239, 243], dark = [25, 38, 52];
             const alat = (dataAlat || []).find(a => String(a.id) === String(payload.alatId)) || {};
             const envSuhu = payload.envSuhu ?? document.getElementById('dlk-env-suhu')?.value ?? '-';
@@ -4313,10 +4316,10 @@ function renderMaintenanceHistory() {
             }
             function footer() {
                 pdf.setDrawColor(170, 178, 186); pdf.setLineWidth(.2);
-                pdf.line(left, pageH - 8, right, pageH - 8);
+                pdf.line(left, pageH - 14, right, pageH - 14);
                 pdf.setFont('helvetica', 'normal'); pdf.setFontSize(6); pdf.setTextColor(100, 110, 120);
-                pdf.text(`MEDIX • ${payload.noLk || documentId} • Dokumen elektronik`, left, pageH - 4);
-                pdf.text(`Halaman ${pageNo}`, right, pageH - 4, { align: 'right' });
+                pdf.text(`MEDIX • ${payload.noLk || documentId} • Dokumen elektronik`, left, pageH - 10);
+                pdf.text(`Halaman ${pageNo}`, right, pageH - 10, { align: 'right' });
             }
             function section(title) {
                 pageBreak(9);
@@ -4529,7 +4532,7 @@ function renderMaintenanceHistory() {
 
             if (!fitScale) {
                 const contentBottom = y + 8;
-                const requiredScale = Math.min(1, (pageH - 18) / (contentBottom - 8));
+                const requiredScale = Math.min(1, (pageH - (margin * 2)) / (contentBottom - margin));
                 if (requiredScale < 0.72) {
                     throw new Error('Isi LK terlalu panjang untuk satu halaman F4 dengan ukuran teks yang tetap terbaca. Ringkas uraian atau kurangi baris parameter sebelum menyimpan.');
                 }
@@ -4552,6 +4555,7 @@ function renderMaintenanceHistory() {
             printLink.setAttribute('aria-disabled', 'true');
             printLink.setAttribute('tabindex', '-1');
             window.__medixActivePdfLkId = record.id || '';
+            if (!modal.contains(document.activeElement)) window.__medixLkPdfReturnFocus = document.activeElement;
             if (record.id) {
                 const idField = document.getElementById('dlk-firebase-id');
                 if (idField) idField.value = record.id;
@@ -4649,6 +4653,8 @@ function renderMaintenanceHistory() {
 
         function medixCloseLKPdf() {
             const modal = document.getElementById('medix-lk-pdf-modal');
+            // Lepaskan fokus dari tombol/elemen di dalam dialog sebelum aria-hidden diterapkan.
+            if (modal && modal.contains(document.activeElement)) document.activeElement.blur();
             const frame = document.getElementById('medix-lk-pdf-frame');
             if (frame) frame.src = 'about:blank';
             const printLink = document.getElementById('medix-lk-pdf-print');
@@ -4662,6 +4668,11 @@ function renderMaintenanceHistory() {
                 window.__medixLkPdfObjectUrl = '';
             }
             if (modal) { modal.classList.add('hidden'); modal.setAttribute('aria-hidden', 'true'); }
+            const returnFocus = window.__medixLkPdfReturnFocus;
+            window.__medixLkPdfReturnFocus = null;
+            if (returnFocus && document.contains(returnFocus) && typeof returnFocus.focus === 'function') {
+                requestAnimationFrame(() => returnFocus.focus({ preventScroll: true }));
+            }
         }
 
         function medixRenderPdfViewerMeta(record = {}) {
