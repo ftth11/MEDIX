@@ -4,6 +4,7 @@
 
   var activeConfig = null;
   var busy = false;
+  var pendingPrintClone = null;
 
   function el(id) { return document.getElementById(id); }
   function toast(message, type) {
@@ -98,19 +99,28 @@
     }));
   }
 
+  function cleanupPrint() {
+    if (pendingPrintClone && pendingPrintClone.parentNode) {
+      pendingPrintClone.parentNode.removeChild(pendingPrintClone);
+    }
+    pendingPrintClone = null;
+    document.body.classList.remove('medix-lk-printing');
+    var pageStyle = el('medix-lk-f4-page-rule');
+    if (pageStyle) pageStyle.remove();
+    busy = false;
+  }
+
   async function exportLKPdf() {
     if (busy) return;
     var area = el('area-lembar-kerja-resmi');
     if (!area) { toast('Area Lembar Kerja tidak ditemukan.', 'error'); return; }
     if (typeof window.siapkanLKUntukCetak === 'function') window.siapkanLKUntukCetak();
     busy = true;
-    var printClone = null;
     try {
-      // Cetak salinan LK sebagai anak langsung BODY. Area LK asli berada di dalam
-      // panel aplikasi; menyembunyikan panel induk sebelumnya ikut menyembunyikan LK.
-      // Clone mempertahankan teks/tabel sebagai elemen asli, bukan raster.
+      // Clone sebagai anak langsung BODY agar lolos dari aturan yang menyembunyikan
+      // seluruh panel aplikasi. Konten tetap berupa teks/tabel HTML, bukan raster.
       setModal(false);
-      printClone = area.cloneNode(true);
+      var printClone = area.cloneNode(true);
       syncFormState(area, printClone);
       printClone.id = 'area-lembar-kerja-resmi';
       printClone.classList.remove('hidden');
@@ -118,42 +128,34 @@
       printClone.querySelectorAll('.no-print, button, input[type="file"]').forEach(function (node) {
         node.classList.add('medix-print-clone-hidden');
       });
+      pendingPrintClone = printClone;
       document.body.appendChild(printClone);
       document.body.classList.add('medix-lk-printing');
-      // Beberapa modul cetak MEDIX mendefinisikan @page A4 secara global.
-      // Sisipkan aturan F4 paling akhir hanya selama LK dicetak agar tidak
-      // mengubah ukuran label, laporan rekap, atau dokumen lainnya.
+
       var pageStyle = document.createElement('style');
       pageStyle.id = 'medix-lk-f4-page-rule';
       pageStyle.textContent = '@media print { @page { size: 210mm 330mm; margin: 5mm; } }';
       document.head.appendChild(pageStyle);
+
+      await waitForImages(printClone);
+      // Beri browser satu frame untuk menghitung ulang layout clone sebelum print.
+      await new Promise(function (resolve) { requestAnimationFrame(function () { requestAnimationFrame(resolve); }); });
       window.focus();
       window.print();
+      // Jangan hapus clone di finally: pada browser mobile print() dapat kembali
+      // sebelum dialog cetak ditampilkan. afterprint menangani Print maupun Cancel.
     } catch (error) {
       console.error('Cetak / Simpan PDF LK gagal:', error);
       toast('Cetak PDF belum dapat dibuka: ' + (error && error.message ? error.message : 'kesalahan tidak diketahui'), 'error');
-      document.body.classList.remove('medix-lk-printing');
-      if (printClone && printClone.parentNode) printClone.parentNode.removeChild(printClone);
-      area.classList.remove('medix-lk-print-ready');
-    } finally {
-      // Chrome print dialog blocks until Print/Save or Cancel. Remove only the
-      // temporary print clone and restore the original application in both cases.
-      if (printClone && printClone.parentNode) printClone.parentNode.removeChild(printClone);
-      area.classList.remove('medix-lk-print-ready');
-      document.body.classList.remove('medix-lk-printing');
-      var pageStyle = el('medix-lk-f4-page-rule');
-      if (pageStyle) pageStyle.remove();
-      busy = false;
+      cleanupPrint();
     }
   }
 
-  window.addEventListener('afterprint', function () {
-    var area = el('area-lembar-kerja-resmi');
-    if (area) area.classList.remove('medix-lk-print-ready');
-    document.body.classList.remove('medix-lk-printing');
-    var pageStyle = el('medix-lk-f4-page-rule');
-    if (pageStyle) pageStyle.remove();
-    busy = false;
+  window.addEventListener('afterprint', cleanupPrint);
+  window.addEventListener('focus', function () {
+    // Browser yang tidak mengirim afterprint tetap dipulihkan ketika fokus kembali
+    // setelah dialog cetak ditutup. Hanya bersihkan jika clone memang sedang aktif.
+    if (pendingPrintClone && !document.body.classList.contains('medix-lk-printing')) cleanupPrint();
   });
 
   // Delegasi fase capture memastikan tombol tetap bekerja meskipun modal dibuat ulang
