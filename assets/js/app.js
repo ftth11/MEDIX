@@ -4605,16 +4605,28 @@ function renderMaintenanceHistory() {
         }
 
         function medixPrintSavedLKPdf() {
+            const frame = document.getElementById('medix-lk-pdf-frame');
             const link = document.getElementById('medix-lk-pdf-print');
             const url = link?.getAttribute('href') || window.__medixActiveLkPdfUrl || '';
             if (!url) {
-                showToast('URL PDF belum tersedia. Periksa data PDF pada arsip LK.', 'error');
+                showToast('PDF belum tersedia. Tutup lalu buka kembali dokumen LK.', 'error');
                 return false;
             }
-            // Fungsi kompatibilitas untuk pemanggil lama. Aksi utama tetap tautan native.
-            const tab = window.open(url, '_blank', 'noopener,noreferrer');
-            if (!tab) showToast('Browser memblokir tab PDF. Izinkan pop-up untuk situs MEDIX.', 'warning');
-            return Boolean(tab);
+
+            // Cetak dokumen yang sedang tampil di pratinjau; tidak membuat popup baru.
+            try {
+                if (frame && frame.contentWindow && frame.src && frame.src !== 'about:blank') {
+                    frame.contentWindow.focus();
+                    frame.contentWindow.print();
+                    return true;
+                }
+            } catch (error) {
+                console.warn('[MEDIX] Cetak langsung dari pratinjau tidak didukung:', error);
+            }
+
+            // Fallback yang tetap memberi respons nyata: buka PDF pada tab aktif.
+            window.location.assign(url);
+            return true;
         }
 
         window.medixPrintSavedLKPdf = medixPrintSavedLKPdf;
@@ -4627,8 +4639,7 @@ function renderMaintenanceHistory() {
             if (printLink) {
                 printLink.removeAttribute('href');
                 printLink.removeAttribute('target');
-                printLink.setAttribute('aria-disabled', 'true');
-                printLink.setAttribute('tabindex', '-1');
+                printLink.disabled = true;
             }
             window.__medixActiveLkPdfUrl = '';
             if (window.__medixLkPdfObjectUrl) {
