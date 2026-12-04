@@ -4577,10 +4577,12 @@ function renderMaintenanceHistory() {
                 // Link native browser: tidak memakai listener/aksi popup JavaScript.
                 printLink.href = url;
                 printLink.target = '_blank';
-                printLink.rel = 'noopener noreferrer';
+                printLink.removeAttribute('href');
+                printLink.removeAttribute('target');
+                printLink.disabled = false;
                 printLink.removeAttribute('aria-disabled');
                 printLink.removeAttribute('tabindex');
-                printLink.setAttribute('aria-label', 'Buka PDF untuk dicetak atau disimpan');
+                printLink.setAttribute('aria-label', 'Cetak atau simpan PDF yang sedang ditampilkan');
 
                 if (title) title.textContent = 'Dokumen LK • ' + (record.noLk || '-');
                 modal.classList.remove('hidden');
