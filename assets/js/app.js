@@ -4557,7 +4557,16 @@ function renderMaintenanceHistory() {
                     url = window.__medixLkPdfObjectUrl;
                 }
                 if (!url) return false;
+                window.__medixActiveLkPdfUrl = url;
                 frame.src = url + (url.includes('#') ? '' : '#toolbar=1&navpanes=0&view=FitH');
+                const printLink = document.getElementById('medix-lk-pdf-print');
+                if (printLink) {
+                    printLink.href = url;
+                    printLink.target = '_blank';
+                    printLink.rel = 'noopener';
+                    printLink.removeAttribute('download');
+                    printLink.setAttribute('aria-disabled', 'false');
+                }
                 if (title) title.textContent = `Dokumen LK • ${record.noLk || '-'}`;
                 modal.classList.remove('hidden');
                 modal.setAttribute('aria-hidden', 'false');
@@ -4571,10 +4580,34 @@ function renderMaintenanceHistory() {
             }
         }
 
+        function medixPrintSavedLKPdf() {
+            const frame = document.getElementById('medix-lk-pdf-frame');
+            const url = window.__medixActiveLkPdfUrl || (frame?.src && frame.src !== 'about:blank' ? frame.src : '');
+            if (!url) {
+                showToast('PDF LK belum siap dicetak. Tutup preview lalu buka kembali dokumen dari daftar LK.', 'warning');
+                return;
+            }
+
+            // Jangan memanggil print() pada iframe PDF: Chrome dapat mengabaikannya
+            // tanpa error. Buka PDF langsung sebagai respons klik pengguna agar
+            // browser menampilkan toolbar PDF dengan aksi Cetak dan Download.
+            const opened = window.open(url, '_blank');
+            if (opened) {
+                try { opened.opener = null; } catch (_) {}
+                return;
+            }
+            showToast('Tab PDF diblokir browser. Izinkan pop-up untuk MEDIX, kemudian tekan Cetak / Simpan PDF kembali.', 'warning');
+        }
+
+        window.medixPrintSavedLKPdf = medixPrintSavedLKPdf;
+
         function medixCloseLKPdf() {
             const modal = document.getElementById('medix-lk-pdf-modal');
             const frame = document.getElementById('medix-lk-pdf-frame');
             if (frame) frame.src = 'about:blank';
+            const printLink = document.getElementById('medix-lk-pdf-print');
+            if (printLink) { printLink.href = '#'; printLink.setAttribute('aria-disabled', 'true'); }
+            window.__medixActiveLkPdfUrl = '';
             if (window.__medixLkPdfObjectUrl) {
                 URL.revokeObjectURL(window.__medixLkPdfObjectUrl);
                 window.__medixLkPdfObjectUrl = '';
