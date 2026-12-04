@@ -24,7 +24,7 @@
       if (action) action.textContent = 'Cetak / Simpan PDF';
       var paper = el('medix-print-paper');
       if (paper && !paper.options.length) {
-        [['A4','A4'],['Letter','Letter'],['Legal','Legal']].forEach(function (item) {
+        [['F4','F4 (210 × 330 mm)'],['Legal','Legal (216 × 356 mm)'],['A4','A4'],['Letter','Letter']].forEach(function (item) {
           var option = document.createElement('option');
           option.value = item[0]; option.textContent = item[1]; paper.appendChild(option);
         });
