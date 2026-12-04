@@ -4248,11 +4248,11 @@ function renderMaintenanceHistory() {
             const fitScale = Number(_fitScale) || 0;
             if (fitScale) {
                 const scaleFactor = pdf.internal.scaleFactor || (72 / 25.4);
-                // Skala dipusatkan pada tengah kertas agar margin kiri/kanan dan atas/bawah seimbang.
-                const shiftX = (1 - fitScale) * pageW * scaleFactor / 2;
-                const shiftY = (1 - fitScale) * pageH * scaleFactor / 2;
+                // Pertahankan lebar asli 190 mm agar margin kiri/kanan tetap tepat 10 mm.
+                // Penyesuaian hanya pada tinggi konten, dengan titik awal tetap di margin atas 10 mm.
+                const shiftY = margin * scaleFactor * (1 - fitScale);
                 pdf.internal.write('q');
-                pdf.internal.write(`${fitScale} 0 0 ${fitScale} ${shiftX} ${shiftY} cm`);
+                pdf.internal.write(`1 0 0 ${fitScale} 0 ${shiftY} cm`);
             }
             let y = margin, pageNo = 1;
             const lineColor = [75, 85, 99], light = [235, 239, 243], dark = [25, 38, 52];
@@ -5120,79 +5120,21 @@ function renderMaintenanceHistory() {
         }
 
         async function bukaLembarKerjaDinamisDarlLog(id) {
-            if (!izinMenu('lk','read')) { showToast('Anda tidak memiliki izin melihat LK.', 'error'); return; }
-            let record = dataPerbaikan.find(r => r.id == id) || dataPM.find(p => p.id == id) || dataInspeksi.find(i => i.id == id);
-            if(!record) { showToast("Dokumen lembar kerja tidak ditemukan.", "error"); return; }
-            // Riwayat LK selalu dibuka melalui layout formulir yang sama,
-            // lalu dicetak sebagai PDF dari clone HTML formulir tersebut.
-            document.getElementById('dlk-firebase-id').value = record.id;
-            renderStatusDanAuditLK({ ...record, id: record.id });
-            document.querySelectorAll('input[name="dlk-jenis"]').forEach(radio => { if(radio.value === record.jenisKerja) radio.checked = true; });
-            document.getElementById('dlk-no').value = record.noLk || ""; 
-            document.getElementById('dlk-tgl').value = record.textTgl || (record.tgl ? record.tgl.substring(0,16) : '');
-            
-            sinkronisasiDataAlatKeWorksheet(record.alatId); 
-            if(record.tglKalibrasi) document.getElementById('dlk-tglcal').value = record.tglKalibrasi;
-            if(record.tglExpKalibrasi) document.getElementById('dlk-nokal').value = record.tglExpKalibrasi;
-
-            medixLoadStructuredUraian(record);
-            medixLoadLkReferenceFields(record);
-            try {
-                const savedPfa = typeof record.pemeriksaanKinerja === 'string' ? JSON.parse(record.pemeriksaanKinerja || '[]') : record.pemeriksaanKinerja;
-                pemeriksaanKinerjaLK = Array.isArray(savedPfa) && savedPfa.length ? savedPfa.map(r=>({...r, nama:r.nama||'', satuan:r.satuan||MEDIX_PFA_UNITS[medixNormText(r.nama||'')]||''})) : (()=>{const t=medixGetPfaTemplateForAsset(document.getElementById('dlk-nama')?.value||''); return t.length?t.map(x=>({...x,setting:'',t1:'',t2:'',t3:'',acuan:'',status:''})): [{pfa:'',nama:'',satuan:'',setting:'',t1:'',t2:'',t3:'',acuan:'',status:''}];})();
-            } catch(e) {
-                {const t=medixGetPfaTemplateForAsset(document.getElementById('dlk-nama')?.value||''); pemeriksaanKinerjaLK=t.length?t.map(x=>({...x,setting:'',t1:'',t2:'',t3:'',acuan:'',status:''})): [{pfa:'',nama:'',satuan:'',setting:'',t1:'',t2:'',t3:'',acuan:'',status:''}];}
+            if (!izinMenu('lk','read')) {
+                showToast('Anda tidak memiliki izin melihat LK.', 'error');
+                return;
             }
-            renderPemeriksaanKinerjaLK();
-            
-            try { terpakaiAlatKerja = JSON.parse(record.paramAlatKerja || '[]').map(i => typeof i === 'string' ? {nama: i} : i); } catch(e){ terpakaiAlatKerja = []; }
-            try { terpakaiFisik = JSON.parse(record.paramFisik || '[]').map(i => typeof i === 'string' ? {nama: i, status: 'Baik'} : i); } catch(e){ terpakaiFisik = []; }
-            try { terpakaiFungsi = JSON.parse(record.paramFungsi || '[]').map(i => typeof i === 'string' ? {nama: i, status: 'Baik'} : i); } catch(e){ terpakaiFungsi = []; }
-            bhpUsageLK = Array.isArray(record.bhpUsage) ? record.bhpUsage.map(u => ({
-                ...u,
-                qty: angkaBHP(u.qty)
-            })) : [];
-            renderBHPUsageLK();
-            
-            aktualisasikanTampilanKotakTabel('alatkerja'); 
-            aktualisasikanTampilanKotakTabel('fisik'); 
-            aktualisasikanTampilanKotakTabel('fungsi');
-            
-            if(record.fotoAlat && record.fotoAlat !== '-') { 
-                stringFotoBase64 = record.fotoAlat;
-                document.getElementById('box-preview-foto').innerHTML = `<img src="${stringFotoBase64}" class="max-w-full max-h-full w-auto h-auto object-contain rounded" style="display:block;">`; 
-                document.getElementById('dlk-input-foto-container').style.display = 'none';
-                document.getElementById('btn-retake-after').style.display = 'none'; 
-            } else { resetFotoAfterDisplay(); }
-
-            stringFotoBeforeBase64 = record.fotoBefore || "-";
-            if(stringFotoBeforeBase64 !== '-') {
-                document.getElementById('box-preview-foto-before').innerHTML = `<img src="${stringFotoBeforeBase64}" class="max-w-full max-h-full w-auto h-auto object-contain rounded" style="display:block;">`;
-            } else { document.getElementById('box-preview-foto-before').innerHTML = `[ Tidak Ada Foto Before ]`; }
-
-            populasikanDropdownNamaTandaTangan();
-            document.getElementById('dlk-select-nama-teknisi').value = record.teknisiTtd || "";
-            document.getElementById('dlk-select-nama-saksi').value = record.saksiTtd || "";
-            const kepalaRuanganInput = document.getElementById('dlk-kepala-ruangan-nama');
-            if (kepalaRuanganInput) kepalaRuanganInput.value = record.saksiTtd || "";
-            setPenanggungJawabAlkesOtomatis();
-            
-            terapkanModeLockedPermanenLk();
-            renderBHPUsageLK();
-            const areaLK = document.getElementById('area-lembar-kerja-resmi'); 
-            areaLK.classList.remove('hidden'); areaLK.scrollTop = 0;
-
-            setTimeout(async () => {
-                initSignatures();
-                if(record.ttdTeknisi) muatTandaTanganKeCanvas('sig-teknisi', record.ttdTeknisi);
-                if(record.ttdUser) muatTandaTanganKeCanvas('sig-user', record.ttdUser);
-                if(record.ttdPJ) muatTandaTanganKeCanvas('sig-pj', record.ttdPJ);
-                if (typeof window.medixPrintLKFromForm === 'function') {
-                    await window.medixPrintLKFromForm();
-                } else {
-                    showToast('Mesin cetak PDF belum siap. Muat ulang MEDIX.', 'error');
-                }
-            }, 350);
+            const record = (dataLembarKerja || []).find(item => String(item.id) === String(id))
+                || (dataPerbaikan || []).find(item => String(item.id) === String(id))
+                || (dataPM || []).find(item => String(item.id) === String(id))
+                || (dataInspeksi || []).find(item => String(item.id) === String(id));
+            if (!record) {
+                showToast('Dokumen lembar kerja tidak ditemukan.', 'error');
+                return;
+            }
+            // Riwayat hanya membuka PDF viewer. Pencetakan dilakukan terpisah
+            // melalui ikon printer di toolbar viewer.
+            await medixOpenLKPdf({ ...record, id: record.id || id });
         }
 
         async function pemicuCetakDokumen() {
