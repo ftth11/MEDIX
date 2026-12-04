@@ -94,10 +94,10 @@ if (!bhpSyncFn.includes("String(oldData.sumber||'').toUpperCase()==='LK'") || !b
 } else {
   pass('Sinkronisasi BHP hanya mengganti transaksi sumber LK dan mendukung pemakaian kosong');
 }
-if (!appLogic.includes('if (Array.isArray(payload.bhpUsage)) {')) {
-  fail('Sinkronisasi transaksi BHP tidak dijalankan saat daftar pemakaian LK kosong');
+if (!appLogic.includes('if (Array.isArray(payload.bhpUsage) && payload.bhpUsage.length) {')) {
+  fail('Transaksi BHP baru hanya dibuat saat LK memiliki daftar pemakaian');
 } else {
-  pass('Sinkronisasi transaksi BHP tetap dijalankan untuk membersihkan pemakaian lama saat LK dikoreksi');
+  pass('Sinkronisasi transaksi BHP tidak membuat proses kosong saat LK baru tidak memakai BHP');
 }
 
 if (!appLogic.includes("String(t.tipe||'').toUpperCase()==='OUT'")) {
