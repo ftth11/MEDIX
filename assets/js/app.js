@@ -3430,7 +3430,7 @@ function renderMaintenanceHistory() {
         }
 
         function normalisasiNomorSeriWorksheet(value) {
-            return String(value || '').trim().toUpperCase().replace(/\\s+/g, '');
+            return String(value || '').trim().toUpperCase().replace(/\s+/g, '');
         }
 
         function handleSearchWorksheetAlat(kw) {
