@@ -4590,15 +4590,17 @@ function renderMaintenanceHistory() {
                 return false;
             }
 
-            // Dibuka sinkron dari klik tombol (bukan setelah await) agar tidak
-            // dianggap popup otomatis oleh Chrome/Edge.
-            const opened = window.open(url, '_blank');
-            if (opened) {
-                try { opened.opener = null; } catch (_) {}
+            // Navigasi tab yang sama: tidak bergantung pada izin popup browser.
+            // Browser akan menampilkan PDF asli sehingga pengguna dapat mencetak /
+            // menyimpan melalui kontrol PDF bawaan Chrome/Edge.
+            try {
+                window.location.assign(url);
                 return true;
+            } catch (error) {
+                console.error('[MEDIX] Gagal membuka PDF LK:', error);
+                showToast('PDF LK gagal dibuka. Periksa koneksi dan izin Firebase Storage.', 'error');
+                return false;
             }
-            showToast('Browser memblokir tab PDF. Izinkan pop-up untuk situs MEDIX lalu tekan tombol ini kembali.', 'warning');
-            return false;
         }
 
         window.medixPrintSavedLKPdf = medixPrintSavedLKPdf;
