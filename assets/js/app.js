@@ -4240,11 +4240,17 @@ function renderMaintenanceHistory() {
 
         function medixResetLkReferenceFields() { medixLoadLkReferenceFields({}); }
 
-        async function medixGenerateLkPdf(payload, documentId) {
+        async function medixGenerateLkPdf(payload, documentId, _fitScale) {
             if (!window.jspdf?.jsPDF) throw new Error('Library PDF belum termuat. Muat ulang aplikasi lalu coba kembali.');
             const { jsPDF } = window.jspdf;
             const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: [210, 330], compress: true, putOnlyUsedFonts: true });
             const pageW = 210, pageH = 330, left = 8, right = 202, width = right - left;
+            const fitScale = Number(_fitScale) || 0;
+            if (fitScale) {
+                const scaleFactor = pdf.internal.scaleFactor || (72 / 25.4);
+                pdf.internal.write('q');
+                pdf.internal.write(`${fitScale} 0 0 ${fitScale} 0 ${(1 - fitScale) * pageH * scaleFactor} cm`);
+            }
             let y = 8, pageNo = 1;
             const lineColor = [75, 85, 99], light = [235, 239, 243], dark = [25, 38, 52];
             const alat = (dataAlat || []).find(a => String(a.id) === String(payload.alatId)) || {};
@@ -4302,10 +4308,9 @@ function renderMaintenanceHistory() {
             }
 
             function pageBreak(required = 18) {
-                if (y + required > pageH - 12) {
-                    footer();
-                    pdf.addPage(); pageNo++; y = 8; header();
-                }
+                // Seluruh elemen ditata pada satu kanvas F4 virtual; skala akhir
+                // dihitung setelah tinggi konten diketahui agar tidak membuat halaman kedua.
+                return y + required <= pageH - 12;
             }
             function footer() {
                 pdf.setDrawColor(170, 178, 186); pdf.setLineWidth(.2);
@@ -4448,14 +4453,6 @@ function renderMaintenanceHistory() {
                 const vals = [row.nama || '-', row.satuan || '-', row.setting || '-', row.t1 || '-', row.t2 || '-', row.t3 || '-', row.acuan || '-', row.status || '-'];
                 const heights = vals.map((v, i) => pdf.splitTextToSize(String(v), cols[i][1] - 2).length);
                 const rh = Math.max(6, Math.min(12, Math.max(...heights) * 2.7 + 2));
-                if (y + rh > pageH - 12) {
-                    pageBreak(rh + 10);
-                    section('Pemeriksaan Kinerja Alat (Lanjutan)');
-                    let hx = left;
-                    pdf.setFillColor(242, 245, 248); pdf.setDrawColor(...lineColor);
-                    cols.forEach(([label, w]) => { pdf.rect(hx, y, w, 6, 'FD'); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(5.8); pdf.text(label, hx + w / 2, y + 4, { align: 'center' }); hx += w; });
-                    y += 6;
-                }
                 let xx = left;
                 vals.forEach((v, i) => {
                     pdf.setDrawColor(190, 198, 205); pdf.rect(xx, y, cols[i][1], rh);
@@ -4529,11 +4526,21 @@ function renderMaintenanceHistory() {
             });
             y += 42;
             pdf.setFont('helvetica','italic'); pdf.setFontSize(6); pdf.setTextColor(90,100,110);
-            pdf.text('Dokumen ini diterbitkan melalui MEDIX. Data dokumen tidak dapat diedit setelah disimpan.', left, Math.min(y + 2, pageH - 11));
+            pdf.text('Dokumen ini diterbitkan melalui MEDIX. Data dokumen tidak dapat diedit setelah disimpan.', left, y + 2);
 
-            for (let i = 1; i <= pdf.getNumberOfPages(); i++) {
-                pdf.setPage(i); footer();
+            // Hitung tinggi aktual dari seluruh bagian, termasuk tanda tangan dan footer.
+            // Pass pertama hanya mengukur; pass kedua menggambar seluruh dokumen dalam
+            // satu halaman F4 dengan skala proporsional dan posisi tetap terbaca.
+            if (!fitScale) {
+                const contentBottom = y + 8;
+                const requiredScale = Math.min(1, (pageH - 18) / (contentBottom - 8));
+                if (requiredScale < 0.72) {
+                    throw new Error('Isi LK terlalu panjang untuk satu halaman F4 dengan ukuran teks yang tetap terbaca. Ringkas uraian atau kurangi baris parameter sebelum menyimpan.');
+                }
+                return medixGenerateLkPdf(payload, documentId, requiredScale);
             }
+            footer();
+            pdf.internal.write('Q');
             return pdf.output('blob');
         }
 
@@ -5182,24 +5189,34 @@ function renderMaintenanceHistory() {
             if (kepalaRuanganInput) kepalaRuanganInput.value = record.saksiTtd || "";
             setPenanggungJawabAlkesOtomatis();
             
-            terapkanModeLockedPermanenLk();
-            renderBHPUsageLK();
-            const areaLK = document.getElementById('area-lembar-kerja-resmi'); 
-            areaLK.classList.remove('hidden'); areaLK.scrollTop = 0;
-
-            setTimeout(async () => {
-                initSignatures();
-                if(record.ttdTeknisi) muatTandaTanganKeCanvas('sig-teknisi', record.ttdTeknisi);
-                if(record.ttdUser) muatTandaTanganKeCanvas('sig-user', record.ttdUser);
-                if(record.ttdPJ) muatTandaTanganKeCanvas('sig-pj', record.ttdPJ);
-            }, 300);
+            terapkanModeLockedPer        async function pemicuCetakDokumen() {
+            if (!izinMenu('lk','print')) {
+                showToast('Anda tidak memiliki izin mencetak LK.', 'error');
+                return;
+            }
+            const savedId = document.getElementById('dlk-firebase-id')?.value || '';
+            if (!savedId) {
+                showToast('Simpan Lembar Kerja terlebih dahulu. Preview dan cetak menggunakan arsip final yang sama dengan Riwayat Dokumen.', 'warning');
+                return;
+            }
+            try {
+                let record = (dataLembarKerja || []).find(item => String(item.id) === String(savedId));
+                if (!record) {
+                    const snapshot = await medixAwaitStage(
+                        db.collection('lembarKerja').doc(savedId).get(),
+                        20000,
+                        'Memuat arsip LK'
+                    );
+                    if (!snapshot.exists) throw new Error('Arsip LK tidak ditemukan di Firestore.');
+                    record = { id: snapshot.id, ...snapshot.data() };
+                }
+                await medixOpenLKPdf(record);
+            } catch (error) {
+                console.error('[MEDIX] Preview LK dari formulir gagal:', error);
+                showToast('Preview LK gagal dibuka: ' + (error.message || error), 'error');
+            }
         }
-
-        function pemicuCetakDokumen() {
-            if (!izinMenu('lk','print')) { showToast('Anda tidak memiliki izin mencetak LK.', 'error'); return; }
-            const area = document.getElementById('area-lembar-kerja-resmi');
-            if (!area) {
-                console.error('Area LK tidak ditemukan.');
+       console.error('Area LK tidak ditemukan.');
                 return;
             }
             area.classList.remove('hidden');
