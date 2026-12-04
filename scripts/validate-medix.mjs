@@ -76,8 +76,10 @@ if (saveLockAt < 0 || payloadReadyAt < 0 || saveLockAt < payloadReadyAt) fail('T
 else pass('Tombol Simpan LK baru dikunci setelah seluruh payload selesai disiapkan');
 if (!appLogic.includes("format: [210, 330]") || !appLogic.includes("pageH = 330")) fail('PDF arsip LK belum menggunakan ukuran F4 portrait');
 else pass('PDF arsip LK menggunakan ukuran F4 portrait 210 × 330 mm');
-if (!appLogic.includes("printLink.dataset.pdfUrl = url;") || !appLogic.includes("window.open(url, '_blank')") || !appLogic.includes("window.location.assign(url);")) fail('Cetak PDF arsip belum memiliki URL aktif, pembukaan tab PDF, dan fallback navigasi');
-else pass('Cetak PDF arsip membuka viewer native dengan fallback jika tab baru diblokir');
+if (!appLogic.includes("printLink.dataset.pdfUrl = url;") || !appLogic.includes("frame.contentWindow.print()") || !appLogic.includes("window.open(url, '_blank')")) fail('Cetak PDF arsip belum mencetak viewer aktif dan menyediakan fallback tab PDF');
+else pass('Cetak PDF arsip mencetak viewer aktif dengan fallback tab PDF');
+if (!appLogic.includes("payload.pemeriksaanKinerjaLK ?? payload.pemeriksaanKinerja") || !appLogic.includes("parsePdfList(payload.paramAlatKerja") || !appLogic.includes("payload.envSuhu")) fail('Generator PDF arsip belum menggunakan snapshot data LK tersimpan');
+else pass('Generator PDF arsip menggunakan snapshot data LK tersimpan, bukan state form aktif');
 if (!appLogic.includes("medixOpenLKPdf({ id: lkRef.id, ...payload }).catch") || appLogic.includes("await medixOpenLKPdf({ id: lkRef.id, ...payload })")) fail('Penyimpanan LK masih menunggu preview PDF sehingga tombol dapat tertahan loading');
 else pass('Preview PDF berjalan nonblocking setelah penyimpanan LK selesai');
 
