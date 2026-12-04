@@ -132,12 +132,15 @@
       });
       pendingPrintClone = printClone;
       document.body.appendChild(printClone);
+      // Tutup workspace formulir setelah clone siap; yang dicetak tetap snapshot
+      // tampilan formulir yang sama, bukan layout PDF terpisah.
+      area.classList.add('hidden');
       document.body.classList.add('medix-lk-printing');
 
       var pageStyle = document.createElement('style');
       pageStyle.id = 'medix-lk-f4-page-rule';
       pageStyle.textContent = [
-        '@media print { @page { size: 210mm 330mm; margin: 5mm; } }',
+        '@media print { @page { size: 210mm 330mm; margin: 10mm; } }',
         '@media print { #area-lembar-kerja-resmi #dlk-txt-deskripsi-tunggal { height:auto !important; min-height:0 !important; max-height:none !important; overflow:visible !important; } }',
         '@media print { #area-lembar-kerja-resmi .uraian-pekerjaan-wrapper { height:auto !important; max-height:none !important; overflow:visible !important; } }'
       ].join('\n');
@@ -160,11 +163,14 @@
     }
   }
 
+  // Dipakai oleh tombol Cetak LK dan tombol PDF pada riwayat.
+  window.medixPrintLKFromForm = exportLKPdf;
+
   window.addEventListener('beforeprint', function () {
     if (!pendingPrintClone) return;
     // Area cetak F4 = 330 mm dikurangi margin atas/bawah 5 mm.
-    var availableHeightPx = 320 * 96 / 25.4;
-    var scale = 0.86;
+    var availableHeightPx = 310 * 96 / 25.4;
+    var scale = 1;
     pendingPrintClone.style.setProperty('zoom', String(scale), 'important');
     for (var pass = 0; pass < 4; pass += 1) {
       var renderedHeight = pendingPrintClone.getBoundingClientRect().height;
