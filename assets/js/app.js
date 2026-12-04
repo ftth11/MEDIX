@@ -4556,14 +4556,25 @@ function renderMaintenanceHistory() {
                 // Selalu minta URL unduhan terbaru dari Storage jika path tersedia.
                 // Ini menghindari token URL lama/kedaluwarsa yang tersimpan di Firestore.
                 if (record.pdfStoragePath) {
-                    url = await storage.ref(record.pdfStoragePath).getDownloadURL();
-                    const head = await fetch(url, { method: 'GET', headers: { Range: 'bytes=0-4' } });
-                    if (!head.ok) throw new Error('PDF tidak dapat diakses dari Firebase Storage (' + head.status + ').');
-                    const contentType = head.headers.get('content-type') || '';
-                    if (!contentType.toLowerCase().includes('pdf') && head.status !== 206) {
-                        const sample = await head.arrayBuffer();
-                        const signature = new TextDecoder().decode(sample.slice(0, 5));
-                        if (signature !== '%PDF-') throw new Error('Berkas di Firebase Storage bukan PDF yang valid.');
+                    try {
+                        url = await storage.ref(record.pdfStoragePath).getDownloadURL();
+                        const head = await fetch(url, { method: 'GET', headers: { Range: 'bytes=0-4' } });
+                        if (!head.ok) throw new Error('PDF tidak dapat diakses dari Firebase Storage (' + head.status + ').');
+                        const contentType = head.headers.get('content-type') || '';
+                        if (!contentType.toLowerCase().includes('pdf') && head.status !== 206) {
+                            const sample = await head.arrayBuffer();
+                            const signature = new TextDecoder().decode(sample.slice(0, 5));
+                            if (signature !== '%PDF-') throw new Error('Berkas di Firebase Storage bukan PDF yang valid.');
+                        }
+                    } catch (storageError) {
+                        // Arsip lama dapat memiliki pdfUrl langsung meskipun path Storage
+                        // sudah tidak tersedia. Gunakan URL arsip sebagai fallback.
+                        if (record.pdfUrl) {
+                            console.warn('[MEDIX] PDF Storage tidak tersedia; memakai URL arsip cadangan.', storageError);
+                            url = record.pdfUrl;
+                        } else {
+                            throw storageError;
+                        }
                     }
                 } else if (record.pdfUrl) {
                     url = record.pdfUrl;
@@ -4634,8 +4645,7 @@ function renderMaintenanceHistory() {
             if (frame) frame.src = 'about:blank';
             const printLink = document.getElementById('medix-lk-pdf-print');
             if (printLink) {
-                printLink.removeAttribute('href');
-                printLink.removeAttribute('target');
+                delete printLink.dataset.pdfUrl;
                 printLink.disabled = true;
             }
             window.__medixActiveLkPdfUrl = '';
