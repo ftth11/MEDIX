@@ -4003,7 +4003,7 @@ function renderMaintenanceHistory() {
                 let infoCal = `<br><span class="text-[9px] text-slate-400 italic">Belum Kalibrasi</span>`;
                 if(lastCal) { infoCal = `<br><span class="text-[9px] text-indigo-600 font-bold font-mono">Cal Exp: ${lastCal.exp}</span>`; }
                 
-                let dNama = a.nama || '-', dMerk = a.merk || '-', dTipe = a.tipe || '-', dSeri = a.seri || '-', dIzin = a.izinEdar || a.edar || '-', dLokasi = a.ruangan || a.lokasi || '-';
+                let dNama = a.nama || '-', dMerk = a.merk || '-', dTipe = a.tipe || '-', dSeri = a.seri || '-', dInventaris = a.noInventaris || a.nomorInventaris || a.noAset || a.kodeAlat || a.kodeAset || '-', dIzin = a.izinEdar || a.edar || '-', dLokasi = a.ruangan || a.lokasi || '-';
                 let aksiManajemenHTML = "";
                 const canMasterEdit = izinMenu('master', 'edit');
                 const canMasterDelete = izinMenu('master', 'hapus');
@@ -4019,6 +4019,7 @@ function renderMaintenanceHistory() {
                         <td class="p-3">${dMerk}</td>
                         <td class="p-3">${dTipe}</td>
                         <td class="p-3 font-mono font-bold">${dSeri}</td>
+                        <td class="p-3 font-mono text-slate-700">${dInventaris}</td>
                         <td class="p-3 font-mono text-cyan-700">${dIzin}</td>
                         <td class="p-3">${dLokasi}</td>
                         <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${a.status==='Siap Digunakan'?'bg-emerald-50 text-emerald-700 border border-emerald-200':'bg-rose-50 text-rose-700 border border-rose-200'}">${a.status || 'Siap Pakai'}</span>${infoCal}</td>
