@@ -8565,3 +8565,85 @@ function renderMaintenanceHistory() {
                 }
             }
         }
+
+
+/* Legacy LK PDF migration: extract searchable text locally for review.
+   This deliberately does not save or overwrite records automatically. */
+async function medixReadLegacyLkPdf(file) {
+    const status = document.getElementById('dlk-legacy-import-status');
+    const result = document.getElementById('dlk-legacy-import-result');
+    const output = document.getElementById('dlk-legacy-import-text');
+    const pagesLabel = document.getElementById('dlk-legacy-import-pages');
+    if (!file || !status || !result || !output) return;
+    result.classList.add('hidden');
+    output.value = '';
+    if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name || '')) {
+        status.textContent = 'File harus berformat PDF.';
+        return;
+    }
+    if (file.size > 20 * 1024 * 1024) {
+        status.textContent = 'Ukuran PDF maksimal 20 MB untuk proses pembacaan lokal.';
+        return;
+    }
+    if (!window.pdfjsLib?.getDocument) {
+        status.textContent = 'Mesin pembaca PDF belum tersedia. Muat ulang aplikasi dan coba kembali.';
+        return;
+    }
+    status.textContent = 'Sedang membaca teks PDF di perangkat...';
+    try {
+        if (window.pdfjsLib.GlobalWorkerOptions) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+        const buffer = await file.arrayBuffer();
+        const pdf = await window.pdfjsLib.getDocument({ data: buffer }).promise;
+        const pageTexts = [];
+        for (let pageNo = 1; pageNo <= pdf.numPages; pageNo++) {
+            const page = await pdf.getPage(pageNo);
+            const content = await page.getTextContent();
+            const lines = [];
+            let currentY = null;
+            let currentLine = [];
+            content.items.forEach(item => {
+                if (!item.str) return;
+                const y = Math.round(item.transform?.[5] || 0);
+                if (currentY !== null && Math.abs(y - currentY) > 3) {
+                    if (currentLine.length) lines.push(currentLine.join(' ').replace(/\s+/g, ' ').trim());
+                    currentLine = [];
+                }
+                currentY = y;
+                currentLine.push(item.str);
+            });
+            if (currentLine.length) lines.push(currentLine.join(' ').replace(/\s+/g, ' ').trim());
+            pageTexts.push('--- HALAMAN ' + pageNo + ' ---\n' + lines.filter(Boolean).join('\n'));
+        }
+        const extracted = pageTexts.join('\n\n').trim();
+        output.value = extracted;
+        if (pagesLabel) pagesLabel.textContent = file.name + ' • ' + pdf.numPages + ' halaman • ' + extracted.length.toLocaleString('id-ID') + ' karakter terbaca';
+        result.classList.remove('hidden');
+        status.textContent = extracted.length
+            ? 'Ekstraksi selesai. Cocokkan teks dengan dokumen asli sebelum digunakan.'
+            : 'PDF tidak memiliki lapisan teks yang dapat diekstrak. Kemungkinan berupa hasil scan/gambar.';
+        if (!extracted) output.value = 'Tidak ditemukan teks digital. Dokumen kemungkinan berupa hasil scan. Gunakan PDF asli sebagai acuan input manual.';
+    } catch (error) {
+        console.error('[MEDIX] Pembacaan PDF LK lama gagal:', error);
+        status.textContent = 'PDF gagal dibaca: ' + (error?.message || error);
+    }
+}
+function medixCopyLegacyLkText() {
+    const output = document.getElementById('dlk-legacy-import-text');
+    if (!output?.value) return;
+    output.select();
+    try {
+        if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(output.value).then(
+                () => showToast('Teks hasil ekstraksi berhasil disalin.', 'success'),
+                () => { document.execCommand('copy'); showToast('Teks hasil ekstraksi disalin.', 'success'); }
+            );
+        } else {
+            document.execCommand('copy');
+            showToast('Teks hasil ekstraksi disalin.', 'success');
+        }
+    } catch (error) {
+        showToast('Tidak dapat menyalin teks. Silakan salin manual.', 'warning');
+    }
+}
