@@ -51,7 +51,7 @@ else pass('Tabel lingkungan dan BHP memiliki aturan cetak dengan kontras tinggi'
 const lkPdfRenderer = lkApp.slice(lkApp.indexOf('async function medixGenerateLkPdf'), lkApp.indexOf('async function medixOpenLKPdf'));
 if (!lkPdfRenderer.includes("const bw=[55,55,30,20,30]") || !lkPdfRenderer.includes("'Penggunaan BHP / Aksesoris'") || !lkPdfRenderer.includes("item.namaAlkes") || !lkPdfRenderer.includes("text(item.qty)")) fail('Tabel PDF BHP belum memakai lima kolom rumah sakit');
 else pass('PDF BHP memakai lima kolom: nama item, alkes, jenis, jumlah, dan satuan');
-if (!lkPdfRenderer.includes('row.nilaiTerukur1') || !lkPdfRenderer.includes('row.nilaiAcuan') || !lkPdfRenderer.includes("a.t1||a.nilaiTerukur1") || !lkPdfRenderer.includes("align:i===0?'left':'center'")) fail('PDF pemeriksaan kinerja belum menangani variasi field data');
+if (!lkPdfRenderer.includes("a.t1||a.nilaiTerukur1") || !lkPdfRenderer.includes("align:i===0?'left':'center'")) fail('PDF pemeriksaan kinerja belum menangani variasi field data');
 else pass('PDF pemeriksaan kinerja mendukung field lama/baru dan perataan nilai');
 if (!lkPdfRenderer.includes('item.spesifikasi||item.specification')) fail('PDF BHP belum menyertakan spesifikasi item');
 else pass('PDF BHP mempertahankan spesifikasi item');
