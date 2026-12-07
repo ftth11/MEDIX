@@ -56,8 +56,8 @@ else pass('Tabel pemeriksaan kinerja dan input memakai latar putih serta teks ge
 if (!lkApp.includes('function normalisasiNomorSeriWorksheet') || !lkApp.includes('exactMatches.length === 1') || !lkApp.includes('sinkronisasiDataAlatKeWorksheet(exactMatches[0].id)')) fail('Pencarian S/N LK belum mendukung pengisian otomatis untuk kecocokan unik');
 else pass('LK otomatis mengisi data aset saat S/N cocok tepat dan unik');
 const pdfExporter = read('assets/js/lk-pdf-export.js');
-if (!pdfExporter.includes('@page{size:210mm 330mm;margin:10mm}') || !pdfExporter.includes('maxW=190,maxH=310') || !pdfExporter.includes('format:[210,330]')) fail('PDF arsip belum memakai F4 portrait dengan margin 10 mm');
-else pass('PDF arsip memakai F4 portrait 210 × 330 mm dan margin 10 mm');
+if (!pdfExporter.includes('@page{size:210mm 330mm;margin:10mm}') || !pdfExporter.includes("pageAreaWidth=Math.round(190*96/25.4*3)") || !pdfExporter.includes("pageAreaHeight=Math.round(310*96/25.4*3)") || !pdfExporter.includes("pageContext.drawImage(canvas,drawX,drawY,drawW,drawH)") || !pdfExporter.includes("pageArea.toDataURL('image/png'),'PNG',10,10,190,310") || !pdfExporter.includes('format:[210,330]')) fail('PDF arsip belum memakai bidang F4 bermargin seragam 10 mm pada keempat sisi');
+else pass('PDF arsip memakai bidang F4 210 × 330 mm dengan margin fisik 10 mm seragam dan konten proporsional di tengah');
 if (!pdfExporter.includes('window.html2canvas(clone') || !pdfExporter.includes('printClone=area.cloneNode(true)') || !pdfExporter.includes('event.stopImmediatePropagation()') || !pdfExporter.includes("window.addEventListener('afterprint',cleanupPrint)")) fail('Cetak dan PDF arsip belum memakai clone HTML LK serta pemulihan dialog cetak');
 else pass('Cetak dan PDF arsip memakai clone HTML LK dan pemulihan setelah cetak');
 if (!pdfExporter.includes('window.medixGenerateCanonicalLkPdf=async function(record)') || !pdfExporter.includes('window.medixCreateSavedLKPrintClone(record||{})')) fail('PDF Riwayat belum menggunakan renderer HTML kanonis');
@@ -72,6 +72,8 @@ if (!lkPdfRenderer.includes("const noLkDisplay = record.noLk || record.nomorLk |
 else pass('Nomor LK dan waktu pengerjaan diambil dari arsip serta seluruh input teks dirender sebagai elemen yang terbaca');
 if (!pdfExporter.includes('.medix-lk-pdf-field{display:flex!important;align-items:center!important;justify-content:center!important') || !pdfExporter.includes('th,#area-lembar-kerja-resmi.medix-lk-pdf-render td{vertical-align:middle!important;text-align:center!important') || !pdfExporter.includes('overflow-wrap:anywhere!important')) fail('Perataan teks, pemenggalan baris, atau tinggi tabel PDF belum mencegah isian terpotong');
 else pass('Isi kolom PDF rata tengah, terbungkus otomatis, dan tinggi baris mengikuti isi');
+if (!pdfExporter.includes('[data-pdf-field="dlk-no"]{width:190px!important') || !pdfExporter.includes('[data-pdf-field="dlk-tgl"]{width:145px!important') || !pdfExporter.includes('font-size:10px!important;font-weight:700!important')) fail('Ukuran nomor LK dan waktu pengerjaan belum diseragamkan');
+else pass('Nomor LK dan waktu pengerjaan memakai ukuran huruf seragam dan lebar bidang terukur');
 
 
 if (!html.includes(premiumScript)) fail('Script aksesibilitas premium belum dimuat oleh index.html');
