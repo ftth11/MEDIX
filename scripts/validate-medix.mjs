@@ -44,6 +44,12 @@ if (!lkHtml.includes('class="lk-data-table"') || !lkHtml.includes('lk-work-check
 else pass('Identitas alat, pemeriksaan, referensi, dan tanda tangan memakai struktur worksheet LK');
 if (!printCss.includes('.lk-work-check-card') || !printCss.includes('.lk-reference-grid > label') || !printCss.includes('.lk-signature-card') || !printCss.includes('.lk-pfa-table th')) fail('Styling tabel standar LK belum lengkap untuk input dan cetak');
 else pass('Styling tabel LK konsisten dan memiliki aturan cetak khusus');
+if (!lkHtml.includes('class="lk-environment-card') || !lkHtml.includes('class="lk-environment-grid') || !lkHtml.includes('id="dlk-env-suhu"') || !lkHtml.includes('id="dlk-env-lembab"')) fail('Tabel kondisi lingkungan LK belum memakai label dan nilai sejajar');
+else pass('Kondisi lingkungan LK menggunakan baris input sejajar');
+if (!printCss.includes('.lk-environment-grid label') || !printCss.includes('.lk-bhp-print-table th') || !printCss.includes('.lk-bhp-print-table td')) fail('Aturan cetak kondisi lingkungan atau tabel BHP belum tersedia');
+else pass('Tabel lingkungan dan BHP memiliki aturan cetak dengan kontras tinggi');
+if (!lkApp.includes("['BHP / Aksesoris', 52], ['Alkes', 53], ['Jenis', 34]") || !lkApp.includes("['Jumlah', 20], ['Satuan', 31]")) fail('Kolom PDF BHP belum mengikuti lima kolom pada tabel arsip');
+else pass('PDF BHP menampilkan nama item, alkes, jenis, jumlah, dan satuan');
 if (!lkApp.includes('function normalisasiNomorSeriWorksheet') || !lkApp.includes('exactMatches.length === 1') || !lkApp.includes('sinkronisasiDataAlatKeWorksheet(exactMatches[0].id)')) fail('Pencarian S/N LK belum mendukung pengisian otomatis untuk kecocokan unik');
 else pass('LK otomatis mengisi data aset saat S/N cocok tepat dan unik');
 const pdfExporter = read('assets/js/lk-pdf-export.js');
