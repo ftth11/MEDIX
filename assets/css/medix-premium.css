@@ -552,3 +552,151 @@ body.dark-mode .mx-ticket-filter-count{color:#afc4d4}
 /* LK uses a fixed F4 portrait one-page print preset; avoid misleading inactive controls. */
 .medix-print-controls.medix-print-lk-fixed > :not(#medix-print-summary){display:none!important}
 .medix-print-controls.medix-print-lk-fixed #medix-print-summary{display:block!important}
+
+
+/* MEDIX LK WORKSHEET — final unified hospital-form layout.
+   This stylesheet loads after main.css and intentionally neutralizes the
+   premium card treatment so new/edit worksheets share one ruled-grid system. */
+#area-lembar-kerja-resmi{
+  background:#eef2f5!important;
+  padding:14px!important;
+  align-items:flex-start!important;
+}
+#area-lembar-kerja-resmi>div{
+  width:min(100%,1180px)!important;
+  max-width:1180px!important;
+  margin:0 auto!important;
+  padding:16px 18px!important;
+  background:#fff!important;
+  border:1px solid #9aa6b2!important;
+  border-radius:2px!important;
+  box-shadow:0 8px 28px rgba(15,23,42,.12)!important;
+  color:#17212b!important;
+  gap:8px!important;
+}
+#area-lembar-kerja-resmi h3{
+  margin:0!important;padding:5px 0!important;
+  border:0!important;border-bottom:1.5px solid #334155!important;
+  border-radius:0!important;background:#fff!important;
+  color:#17212b!important;font-size:13px!important;
+  font-weight:900!important;letter-spacing:.035em!important;
+}
+#area-lembar-kerja-resmi h4{
+  color:#17212b!important;text-transform:none!important;
+  letter-spacing:0!important;font-size:10px!important;
+}
+#area-lembar-kerja-resmi .lk-info-top-card,
+#area-lembar-kerja-resmi .lk-work-check-card,
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper,
+#area-lembar-kerja-resmi .lk-pfa-card,
+#area-lembar-kerja-resmi .lk-reference-card,
+#area-lembar-kerja-resmi .lk-bhp-usage-card,
+#area-lembar-kerja-resmi .lk-signature-card{
+  min-width:0!important;margin:0!important;
+  padding:6px!important;border:1px solid #7f8b97!important;
+  border-radius:0!important;background:#fff!important;
+  box-shadow:none!important;
+}
+#area-lembar-kerja-resmi .lk-info-top-card{
+  background:#fff!important;grid-column:span 6!important;
+}
+#area-lembar-kerja-resmi .lk-info-top-card h4,
+#area-lembar-kerja-resmi .lk-work-check-card h4,
+#area-lembar-kerja-resmi .lk-pfa-head{
+  background:#e9eef2!important;color:#17212b!important;
+}
+#area-lembar-kerja-resmi .lk-work-check-grid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:0!important;border:1px solid #7f8b97!important;
+}
+#area-lembar-kerja-resmi .lk-work-check-card{
+  border:0!important;border-right:1px solid #aeb8c2!important;
+}
+#area-lembar-kerja-resmi .lk-work-check-card:last-child{border-right:0!important}
+#area-lembar-kerja-resmi .lk-data-table,
+#area-lembar-kerja-resmi .lk-pfa-table,
+#area-lembar-kerja-resmi .lk-bhp-print-table{
+  width:100%!important;border-collapse:collapse!important;table-layout:fixed!important;
+  border:1px solid #7f8b97!important;
+}
+#area-lembar-kerja-resmi .lk-data-table th,
+#area-lembar-kerja-resmi .lk-data-table td,
+#area-lembar-kerja-resmi .lk-pfa-table th,
+#area-lembar-kerja-resmi .lk-pfa-table td,
+#area-lembar-kerja-resmi .lk-bhp-print-table th,
+#area-lembar-kerja-resmi .lk-bhp-print-table td{
+  border:1px solid #aeb8c2!important;border-radius:0!important;
+  padding:3px 4px!important;vertical-align:middle!important;
+  color:#17212b!important;background:#fff!important;
+  font-size:9px!important;box-shadow:none!important;
+}
+#area-lembar-kerja-resmi .lk-data-table th,
+#area-lembar-kerja-resmi .lk-pfa-table thead th,
+#area-lembar-kerja-resmi .lk-bhp-print-table thead th{
+  background:#e9eef2!important;font-weight:800!important;text-align:center!important;
+}
+#area-lembar-kerja-resmi input:not([type=radio]):not([type=checkbox]),
+#area-lembar-kerja-resmi select,
+#area-lembar-kerja-resmi textarea{
+  min-width:0!important;max-width:100%!important;
+  border:1px solid #c5cdd5!important;border-radius:0!important;
+  background:#fff!important;color:#17212b!important;
+  box-shadow:none!important;font-size:10px!important;
+}
+#area-lembar-kerja-resmi .lk-data-input{
+  width:100%!important;padding:2px 3px!important;border:0!important;
+  background:transparent!important;font-size:9px!important;
+}
+#area-lembar-kerja-resmi .lk-uraian-structured{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:0!important;border:1px solid #aeb8c2!important;
+}
+#area-lembar-kerja-resmi .lk-uraian-field{
+  min-width:0!important;padding:5px!important;
+  border:0!important;border-right:1px solid #aeb8c2!important;
+  border-bottom:1px solid #aeb8c2!important;border-radius:0!important;
+}
+#area-lembar-kerja-resmi .lk-uraian-field:nth-child(2n){border-right:0!important}
+#area-lembar-kerja-resmi .lk-uraian-field label{
+  display:block!important;margin-bottom:3px!important;
+  color:#17212b!important;font-size:9px!important;font-weight:800!important;
+}
+#area-lembar-kerja-resmi .lk-uraian-field textarea{
+  width:100%!important;min-height:48px!important;padding:3px!important;
+  border:0!important;border-radius:0!important;resize:vertical!important;
+}
+#area-lembar-kerja-resmi .lk-reference-grid,
+#area-lembar-kerja-resmi .lk-reference-check-grid{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:0!important;border:1px solid #aeb8c2!important;
+}
+#area-lembar-kerja-resmi .lk-reference-grid label,
+#area-lembar-kerja-resmi .lk-reference-check-grid label{
+  min-width:0!important;padding:5px!important;
+  border:0!important;border-right:1px solid #c5cdd5!important;
+  border-bottom:1px solid #c5cdd5!important;border-radius:0!important;
+  color:#17212b!important;font-size:9px!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-head{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  padding:5px 6px!important;background:#e9eef2!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-wrap{width:100%!important;overflow-x:auto!important}
+#area-lembar-kerja-resmi .lk-pfa-table{min-width:850px!important}
+#area-lembar-kerja-resmi .lk-signature-card{background:#fff!important}
+#area-lembar-kerja-resmi .lk-bhp-row{border:0!important;border-bottom:1px solid #aeb8c2!important;border-radius:0!important}
+@media(max-width:767px){
+  #area-lembar-kerja-resmi{padding:0!important}
+  #area-lembar-kerja-resmi>div{width:100%!important;max-width:none!important;padding:10px!important}
+  #area-lembar-kerja-resmi .lk-info-top-card{grid-column:1/-1!important}
+  #area-lembar-kerja-resmi .lk-work-check-grid{grid-template-columns:1fr!important}
+  #area-lembar-kerja-resmi .lk-work-check-card{border-right:0!important;border-bottom:1px solid #aeb8c2!important}
+  #area-lembar-kerja-resmi .lk-uraian-structured{grid-template-columns:1fr!important}
+  #area-lembar-kerja-resmi .lk-uraian-field{border-right:0!important}
+  #area-lembar-kerja-resmi .lk-reference-grid,
+  #area-lembar-kerja-resmi .lk-reference-check-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media print{
+  #area-lembar-kerja-resmi{padding:0!important;background:#fff!important}
+  #area-lembar-kerja-resmi>div{width:100%!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important}
+}
