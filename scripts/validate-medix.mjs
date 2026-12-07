@@ -68,6 +68,11 @@ if (!pdfExporter.includes('scale:3') || !pdfExporter.includes("canvas.toDataURL(
 else pass('PDF Riwayat memakai raster resolusi tinggi dan dipaskan ke area cetak F4 satu halaman');
 if (!pdfExporter.includes('width:190mm!important;max-width:190mm!important;min-width:190mm!important') || !pdfExporter.includes('left:-100000px!important') || pdfExporter.includes('font-size:7.6px!important') || pdfExporter.includes('.lk-pfa-table{min-width:0!important;width:100%!important')) fail('PDF Riwayat belum mempertahankan tipografi dan lebar tabel dari template lembar kerja');
 else pass('PDF Riwayat memakai template lembar kerja tanpa pengecilan font/tabel khusus dan area F4 bermargin 10 mm');
+if (!lkPdfRenderer.includes("const noLkDisplay = record.noLk || record.nomorLk || record.nomorLK || record.noLK || ''") || !lkPdfRenderer.includes("node.id === 'dlk-no'") || !lkPdfRenderer.includes("node.id === 'dlk-tgl'") || !lkPdfRenderer.includes("medix-lk-pdf-multiline")) fail('Nomor LK, waktu pengerjaan, atau isian multiline belum dirender sebagai teks arsip yang terlihat');
+else pass('Nomor LK dan waktu pengerjaan diambil dari arsip serta seluruh input teks dirender sebagai elemen yang terbaca');
+if (!pdfExporter.includes('.medix-lk-pdf-field{display:flex!important;align-items:center!important;justify-content:center!important') || !pdfExporter.includes('th,#area-lembar-kerja-resmi.medix-lk-pdf-render td{vertical-align:middle!important;text-align:center!important') || !pdfExporter.includes('overflow-wrap:anywhere!important')) fail('Perataan teks, pemenggalan baris, atau tinggi tabel PDF belum mencegah isian terpotong');
+else pass('Isi kolom PDF rata tengah, terbungkus otomatis, dan tinggi baris mengikuti isi');
+
 
 if (!html.includes(premiumScript)) fail('Script aksesibilitas premium belum dimuat oleh index.html');
 else pass('Script aksesibilitas premium terhubung di index.html');
