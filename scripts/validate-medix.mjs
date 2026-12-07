@@ -62,8 +62,8 @@ if (!pdfExporter.includes('window.html2canvas(clone') || !pdfExporter.includes('
 else pass('Cetak dan PDF arsip memakai clone HTML LK dan pemulihan setelah cetak');
 if (!pdfExporter.includes('window.medixGenerateCanonicalLkPdf=async function(record)') || !pdfExporter.includes('window.medixCreateSavedLKPrintClone(record||{})')) fail('PDF Riwayat belum menggunakan renderer HTML kanonis');
 else pass('PDF Riwayat dirender dari template HTML LK kanonis');
-if (!pdfExporter.includes('captureHeight=Math.ceil(Math.max(clone.scrollHeight,clone.getBoundingClientRect().height))') || !pdfExporter.includes('windowHeight:captureHeight+200')) fail('PDF Riwayat belum menangkap seluruh tinggi LK secara dinamis');
-else pass('PDF Riwayat menangkap seluruh tinggi konten tanpa batas viewport tetap');
+if (!pdfExporter.includes('descendantBottom=Array.from(clone.querySelectorAll') || !pdfExporter.includes('Math.max(clone.scrollHeight,descendantBottom)+24') || !pdfExporter.includes("computed.overflowY==='hidden'") || !pdfExporter.includes('windowHeight:captureHeight+200')) fail('PDF Riwayat belum melepaskan pembatas overflow dan mengukur seluruh tinggi elemen LK');
+else pass('PDF Riwayat melepaskan pembatas tinggi/scroll dan mengukur batas bawah seluruh elemen sebelum dirasterisasi');
 if (!pdfExporter.includes('scale:3') || !pdfExporter.includes("canvas.toDataURL('image/png')") || !pdfExporter.includes('maxH=310')) fail('Resolusi atau batas halaman PDF F4 belum optimal');
 else pass('PDF Riwayat memakai raster resolusi tinggi dan dipaskan ke area cetak F4 satu halaman');
 if (!pdfExporter.includes('width:190mm!important;max-width:190mm!important;min-width:190mm!important') || !pdfExporter.includes('left:-100000px!important') || pdfExporter.includes('font-size:7.6px!important') || pdfExporter.includes('.lk-pfa-table{min-width:0!important;width:100%!important')) fail('PDF Riwayat belum mempertahankan tipografi dan lebar tabel dari template lembar kerja');
