@@ -4297,7 +4297,7 @@ function renderMaintenanceHistory() {
             y+=11;
             const toolNames=tools.slice(0,10).map(a=>typeof a==='string'?a:(a.nama||'-'));
             for(let r=0;r<2;r++){
-                cell(L,y,47,5,r===0?'Kondisi Lingkungan':'', {size:4.6});
+                cell(L,y,47,5,r===0?'Suhu / Kelembapan':'Listrik Cadangan: '+text(listrik.backupPower), {size:4.4});
                 for(let c=0;c<4;c++){const idx=r*4+c;cell(L+47+c*14.5,y,14.5,5,toolNames[idx]||'',{size:4.1});}
                 const labels=['Tegangan L-N','Tegangan L-G','Tegangan N-G','Grounding','Tahanan Isolasi','Tahanan Kabel Power','Arus Bocor Alat','Arus Bocor Elektroda'];
                 const vals=[listrik.voltageLN,listrik.voltageLG,listrik.voltageNG,listrik.grounding,listrik.insulationResistance,listrik.powerResistance,listrik.leakCurrent,listrik.leakElectrode];
@@ -4333,7 +4333,7 @@ function renderMaintenanceHistory() {
             cell(L,y,leftW,7,'Daya alat: '+text(listrik.powerVa)+' VA',{size:4.8});cell(L+leftW,y,midW,7,'Battery: '+text(listrik.batteryCondition),{size:4.8});cell(L+leftW+midW,y,rightW/2,7,'Terukur: '+text(listrik.batteryVdc),{size:4.6});cell(L+leftW+midW+rightW/2,y,rightW/2,7,'Acuan: '+text(listrik.batteryReference),{size:4.6});y+=7;
             band(y,5,'Pemeliharaan Preventif');y+=5;
             const pmLabels=[['Pembersihan Main Unit',pm.cleaning],['Pemeriksaan Aksesoris Alat',pm.accessories],['Pemantauan Fungsi Alat',pm.function],['Pemantauan Kinerja Alat',pm.performance],['Penggantian Consumable Part',pm.consumable],['Lubricating / Tightening',pm.lubrication]];
-            const pw=C/3;for(let r=0;r<2;r++)for(let c=0;c<3;c++){const a=pmLabels[r*3+c];cell(L+c*pw,y,pw,6,a[0]+'  '+(a[1]?'☒':'☐'),{size:4.6});}y+=12;
+            const pw=C/3;for(let r=0;r<2;r++)for(let c=0;c<3;c++){const a=pmLabels[r*3+c];cell(L+c*pw,y,pw,6,a[0]+'  '+(a[1]?'[ X ]':'[   ]'),{size:4.6});}y+=12;
             cell(L,y,C/3,6,'Stok Consumable: '+text(pm.stock),{size:4.6});cell(L+C/3,y,C/3,6,'Hasil Maintenance: '+text(pm.result),{size:4.6});cell(L+2*C/3,y,C/3,6,'Hasil: '+text(payload.hasilTunggal),{size:4.6});y+=6;
             cell(L,y,C,5,'Rekomendasi Hasil Pekerjaan : '+text(pm.recommendation),{size:4.8});y+=5;
             cell(L,y,C,5,'Catatan : '+text(pm.notes||payload.desc_kerja),{size:4.6});y+=5;
