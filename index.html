@@ -956,22 +956,28 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="space-y-0.5 text-[10px]">
-                            <div class="flex"><span class="w-14 text-slate-500 font-medium">Nama:</span><input type="text" id="dlk-nama" class="flex-1 border-b border-slate-200 p-0.5 bg-transparent font-bold text-slate-950 truncate" readonly placeholder="Silakan cari alat berdasarkan S/N..."></div>
-                            <div class="flex space-x-2">
-                                <div class="flex flex-1"><span class="w-10 text-slate-500 font-medium">Merk:</span><input type="text" id="dlk-merk" class="w-full border-b border-slate-200 p-0.5 bg-transparent text-slate-800 truncate" readonly></div>
-                                <div class="flex flex-1"><span class="w-10 text-slate-500 font-medium">Tipe:</span><input type="text" id="dlk-tipe" class="w-full border-b border-slate-200 p-0.5 bg-transparent text-slate-800 truncate" readonly></div>
-                            </div>
-                            <div class="flex space-x-2">
-                                <div class="flex flex-1"><span class="w-10 text-slate-500 font-medium">S/N:</span><input type="text" id="dlk-seri" class="w-full border-b border-slate-200 p-0.5 bg-transparent font-mono font-bold text-slate-800 truncate" readonly></div>
-                                <div class="flex flex-1"><span class="w-16 text-slate-500 font-medium">Inventaris:</span><input type="text" id="dlk-inventaris" class="w-full border-b border-slate-200 p-0.5 bg-transparent font-mono text-slate-800 truncate" readonly></div>
-                                <div class="flex flex-1"><span class="w-10 text-slate-500 font-medium">Ruang:</span><input type="text" id="dlk-lokasi" class="w-full border-b border-slate-200 p-0.5 bg-transparent text-slate-800 truncate" readonly></div>
-                            </div>
-                            <div class="lk-calibration-dates">
-                                <div class="lk-date-field"><span class="lk-date-label">Tgl Kalibrasi:</span><input type="date" id="dlk-tglcal" onchange="hitungOtomatisMasaBerlakuSatuTahun(this.value)" class="lk-date-input"></div>
-                                <div class="lk-date-field"><span class="lk-date-label">Tgl Berakhir Kalibrasi:</span><input type="date" id="dlk-nokal" class="lk-date-input"></div>
-                            </div>
-                        </div>
+                        <table class="lk-data-table" aria-label="Identitas alat kesehatan">
+                            <tbody>
+                                <tr>
+                                    <th>Nama Alat</th><td colspan="3"><input type="text" id="dlk-nama" readonly placeholder="Cari alat berdasarkan S/N..." class="lk-data-input font-bold"></td>
+                                </tr>
+                                <tr>
+                                    <th>Merk</th><td><input type="text" id="dlk-merk" readonly class="lk-data-input"></td>
+                                    <th>Tipe</th><td><input type="text" id="dlk-tipe" readonly class="lk-data-input"></td>
+                                </tr>
+                                <tr>
+                                    <th>No. Seri</th><td><input type="text" id="dlk-seri" readonly class="lk-data-input font-mono font-bold"></td>
+                                    <th>No. Inventaris</th><td><input type="text" id="dlk-inventaris" readonly class="lk-data-input font-mono"></td>
+                                </tr>
+                                <tr>
+                                    <th>Instalasi / Ruangan</th><td colspan="3"><input type="text" id="dlk-lokasi" readonly class="lk-data-input"></td>
+                                </tr>
+                                <tr>
+                                    <th>Tgl. Kalibrasi</th><td><input type="date" id="dlk-tglcal" onchange="hitungOtomatisMasaBerlakuSatuTahun(this.value)" class="lk-data-input"></td>
+                                    <th>Tgl. Berakhir Kalibrasi</th><td><input type="date" id="dlk-nokal" class="lk-data-input"></td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
