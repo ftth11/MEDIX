@@ -104,7 +104,7 @@
       document.body.appendChild(clone);
       await waitForImages(clone);
       await new Promise(function(resolve){requestAnimationFrame(function(){requestAnimationFrame(resolve);});});
-      var canvas=await window.html2canvas(clone,{scale:2,backgroundColor:'#ffffff',useCORS:true,allowTaint:false,logging:false,scrollX:0,scrollY:0});
+      var canvas=await window.html2canvas(clone,{scale:2,backgroundColor:'#ffffff',useCORS:true,allowTaint:false,logging:false,scrollX:0,scrollY:0,windowWidth:1024,windowHeight:1400});
       if(!canvas.width||!canvas.height)throw new Error('Tampilan LK arsip kosong.');
       var pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:[210,330],compress:true});
       var maxW=190,maxH=310,fit=Math.min(maxW/canvas.width,maxH/canvas.height);
