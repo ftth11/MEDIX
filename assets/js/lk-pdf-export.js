@@ -251,7 +251,15 @@
       '#area-lembar-kerja-resmi .lk-signature-card{min-height:88px!important;box-sizing:border-box!important}',
       '#area-lembar-kerja-resmi .lk-signature-role,#area-lembar-kerja-resmi .lk-signature-name{font-family:Arial,Helvetica,sans-serif!important;font-size:8.5px!important;line-height:1.2!important}',
       '#area-lembar-kerja-resmi .lk-environment-grid label{font-family:Arial,Helvetica,sans-serif!important;font-size:8.5px!important;line-height:1.2!important}',
-      '#area-lembar-kerja-resmi .lk-date-label,#area-lembar-kerja-resmi .lk-date-input{font-family:Arial,Helvetica,sans-serif!important;font-size:8.5px!important}'
+      '#area-lembar-kerja-resmi .lk-date-label,#area-lembar-kerja-resmi .lk-date-input{font-family:Arial,Helvetica,sans-serif!important;font-size:8.5px!important}',
+      '#area-lembar-kerja-resmi,#area-lembar-kerja-resmi *{text-align:center!important}',
+      '#area-lembar-kerja-resmi .lk-final-result-card{border:1px solid #334155!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:3px 4px!important;box-sizing:border-box!important}',
+      '#area-lembar-kerja-resmi .lk-final-result-title{display:block!important;margin:0 0 3px!important;line-height:1.2!important}',
+      '#area-lembar-kerja-resmi .lk-final-result-options{justify-content:center!important;align-items:center!important;gap:8px 14px!important}',
+      '#area-lembar-kerja-resmi .lk-final-result-options label{justify-content:center!important;align-items:center!important;text-align:center!important}',
+      '#area-lembar-kerja-resmi .lk-signature-card{min-height:0!important;padding-bottom:2px!important;justify-content:flex-start!important}',
+      '#area-lembar-kerja-resmi .lk-signature-pad{height:32px!important;margin:1px 0!important}',
+      '#area-lembar-kerja-resmi .lk-signature-name{margin-top:0!important;padding-top:0!important;line-height:1.15!important}'
     ].join('\n');
     document.head.appendChild(style);
   }
