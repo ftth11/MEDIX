@@ -4941,3 +4941,42 @@ body.dark-mode .placeholder-slate-500::placeholder {
   padding-top: 0 !important;
   line-height: 1.15 !important;
 }
+
+/* LK FORM: tata letak input lebih padat tanpa mengurangi keterbacaan. */
+#area-lembar-kerja-resmi > div {padding:10px!important;border-radius:8px!important}
+#area-lembar-kerja-resmi > div > * + * {margin-top:4px!important}
+#area-lembar-kerja-resmi .medix-letterhead {padding-top:4px!important;padding-bottom:4px!important}
+#area-lembar-kerja-resmi .grid {gap:4px!important}
+#area-lembar-kerja-resmi .space-y-3 > :not([hidden]) ~ :not([hidden]),
+#area-lembar-kerja-resmi .space-y-2\.5 > :not([hidden]) ~ :not([hidden]),
+#area-lembar-kerja-resmi .space-y-2 > :not([hidden]) ~ :not([hidden]) {margin-top:4px!important}
+#area-lembar-kerja-resmi .p-3 {padding:7px!important}
+#area-lembar-kerja-resmi .p-4 {padding:8px!important}
+#area-lembar-kerja-resmi .gap-2 {gap:4px!important}
+#area-lembar-kerja-resmi .gap-3 {gap:5px!important}
+#area-lembar-kerja-resmi .gap-4 {gap:7px!important}
+#area-lembar-kerja-resmi .lk-info-top-card,
+#area-lembar-kerja-resmi .lk-work-check-card,
+#area-lembar-kerja-resmi .lk-pfa-card,
+#area-lembar-kerja-resmi .lk-reference-card {padding:5px!important}
+#area-lembar-kerja-resmi .lk-data-table th,
+#area-lembar-kerja-resmi .lk-data-table td,
+#area-lembar-kerja-resmi .lk-pfa-table th,
+#area-lembar-kerja-resmi .lk-pfa-table td,
+#area-lembar-kerja-resmi .lk-bhp-print-table th,
+#area-lembar-kerja-resmi .lk-bhp-print-table td {padding:2px 3px!important;line-height:1.15!important}
+#area-lembar-kerja-resmi .lk-data-table input,
+#area-lembar-kerja-resmi .lk-data-table select,
+#area-lembar-kerja-resmi .lk-data-table textarea,
+#area-lembar-kerja-resmi .lk-pfa-table input,
+#area-lembar-kerja-resmi .lk-pfa-table select,
+#area-lembar-kerja-resmi .lk-bhp-usage-card input,
+#area-lembar-kerja-resmi .lk-bhp-usage-card select {min-height:20px!important;height:20px!important;padding:1px 3px!important}
+#area-lembar-kerja-resmi .lk-work-check-card h4 {margin-bottom:2px!important;padding-block:2px!important}
+#area-lembar-kerja-resmi .lk-signature-grid {margin-top:2px!important}
+#area-lembar-kerja-resmi .lk-signature-card {padding:3px!important}
+#area-lembar-kerja-resmi .lk-signature-pad {height:32px!important;margin:1px 0!important}
+@media(max-width:767px){
+ #area-lembar-kerja-resmi > div{padding:8px!important}
+ #area-lembar-kerja-resmi .lk-signature-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
