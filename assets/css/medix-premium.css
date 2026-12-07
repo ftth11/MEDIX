@@ -961,3 +961,63 @@ body.dark-mode .mx-ticket-filter-count{color:#afc4d4}
  #area-lembar-kerja-resmi .lk-data-table td{width:26%!important}
  #area-lembar-kerja-resmi .lk-pfa-table{min-width:760px!important}
 }
+
+
+/* LK form audit pass 2: compact vertical footprint and equal-width worksheet fields. */
+#area-lembar-kerja-resmi .lk-environment-card{
+ min-height:0!important;height:auto!important;justify-content:flex-start!important;padding:6px!important;
+}
+#area-lembar-kerja-resmi .lk-environment-card>div{min-width:0!important;width:100%!important}
+#area-lembar-kerja-resmi .lk-environment-card h4{margin:0 0 3px!important;padding-bottom:3px!important}
+#area-lembar-kerja-resmi .lk-environment-grid{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;
+}
+#area-lembar-kerja-resmi .lk-environment-grid label{
+ grid-template-columns:minmax(0,1fr) 38px 11px!important;min-height:27px!important;
+ padding:2px 3px!important;font-size:7.5px!important;line-height:1.1!important;
+}
+#area-lembar-kerja-resmi .lk-environment-grid label input{height:20px!important;padding:1px!important;font-size:8px!important}
+#area-lembar-kerja-resmi .lk-info-top-card:not(.lk-environment-card){
+ min-width:0!important;min-height:0!important;height:auto!important;padding:6px!important;
+}
+#area-lembar-kerja-resmi .lk-data-table th,
+#area-lembar-kerja-resmi .lk-data-table td{
+ height:25px!important;padding:2px 3px!important;line-height:1.1!important;
+}
+#area-lembar-kerja-resmi .lk-data-table th{font-size:7.5px!important}
+#area-lembar-kerja-resmi .lk-data-table .lk-data-input{height:19px!important;padding:1px 2px!important;font-size:8px!important;line-height:1.1!important}
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper{
+ grid-column:1/-1!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ height:132px!important;min-height:132px!important;max-height:132px!important;
+ padding:6px!important;margin:4px 0!important;box-sizing:border-box!important;overflow:hidden!important;
+}
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper>h4{margin:0 0 4px!important;padding-bottom:3px!important}
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper .lk-uraian-structured{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:0!important;
+ height:calc(100% - 20px)!important;min-height:0!important;max-height:none!important;
+ width:100%!important;flex:1 1 auto!important;overflow:hidden!important;
+}
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper .lk-uraian-field{
+ display:flex!important;flex-direction:column!important;min-width:0!important;min-height:0!important;
+ height:auto!important;padding:3px!important;overflow:hidden!important;box-sizing:border-box!important;
+ border:0!important;border-right:1px solid #aeb8c2!important;border-bottom:1px solid #aeb8c2!important;
+}
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper .lk-uraian-field:nth-child(2n){border-right:0!important}
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper .lk-uraian-field:nth-child(n+3){border-bottom:0!important}
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper .lk-uraian-field label{
+ flex:0 0 13px!important;height:13px!important;margin:0!important;font-size:7.5px!important;line-height:12px!important;
+}
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper .lk-uraian-field textarea{
+ flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+ padding:2px!important;font-size:8px!important;line-height:1.15!important;resize:vertical!important;
+ overflow:auto!important;box-sizing:border-box!important;
+}
+@media(max-width:767px){
+ #area-lembar-kerja-resmi .lk-environment-grid{grid-template-columns:1fr!important}
+ #area-lembar-kerja-resmi .uraian-pekerjaan-wrapper{height:auto!important;min-height:0!important;max-height:none!important}
+ #area-lembar-kerja-resmi .uraian-pekerjaan-wrapper .lk-uraian-structured{
+  height:auto!important;grid-template-columns:1fr!important;grid-template-rows:auto!important;
+ }
+ #area-lembar-kerja-resmi .uraian-pekerjaan-wrapper .lk-uraian-field{min-height:76px!important;border-right:0!important;border-bottom:1px solid #aeb8c2!important}
+}
