@@ -4252,10 +4252,22 @@ function renderMaintenanceHistory() {
             const cell=(x,y,w,h,value='',opts={})=>{
                 pdf.setDrawColor(...grid);pdf.setLineWidth(.18);
                 if(opts.fill){pdf.setFillColor(...opts.fill);pdf.rect(x,y,w,h,'FD');}else pdf.rect(x,y,w,h,'S');
-                const size=opts.size||5.4;pdf.setFont('helvetica',opts.bold?'bold':'normal');pdf.setFontSize(size);pdf.setTextColor(...ink);
-                const pad=opts.pad??1.1,align=opts.align||'left';
-                const lines=pdf.splitTextToSize(text(value),Math.max(2,w-pad*2)).slice(0,opts.maxLines||2);
-                const lh=size*.42, yy=y+Math.max(lh+0.4,(h-lines.length*lh)/2+lh*.72);
+                const pad=opts.pad??1.1,align=opts.align||'left',raw=text(value);
+                let size=opts.size||5.4,lines=[];
+                const minSize=opts.minSize||3.25;
+                const maxTextH=Math.max(1.2,h-1.1);
+                const maxWidth=Math.max(2,w-pad*2);
+                // Shrink-to-fit and wrap: never silently cut a line at the cell boundary.
+                for(let attempt=0;attempt<12;attempt++){
+                    pdf.setFont('helvetica',opts.bold?'bold':'normal');pdf.setFontSize(size);
+                    lines=pdf.splitTextToSize(raw,maxWidth);
+                    const lineH=size*.42;
+                    if(lines.length*lineH<=maxTextH || size<=minSize) break;
+                    size=Math.max(minSize,size-.2);
+                }
+                pdf.setFont('helvetica',opts.bold?'bold':'normal');pdf.setFontSize(size);pdf.setTextColor(...ink);
+                const lineH=size*.42,total=lines.length*lineH;
+                const yy=y+Math.max(lineH+.25,(h-total)/2+lineH*.72);
                 pdf.text(lines,align==='center'?x+w/2:align==='right'?x+w-pad:x+pad,yy,{align});
             };
             const band=(y,h,label)=>{cell(L,y,C,h,label,{fill:pale,bold:true,size:5.6,pad:1.4});};
