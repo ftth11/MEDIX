@@ -926,12 +926,12 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-12 print:grid-cols-12 gap-2 text-[11px]">
-                <div class="md:col-span-3 print:col-span-3 lk-info-top-card border border-slate-200 p-2 rounded-lg bg-white shadow-sm flex flex-col justify-between min-h-0 h-auto print:min-h-0 print:h-auto">
+                <div class="md:col-span-3 print:col-span-3 lk-info-top-card lk-environment-card border border-slate-200 p-2 rounded-lg bg-white shadow-sm flex flex-col justify-between min-h-0 h-auto print:min-h-0 print:h-auto">
                     <div>
                         <h4 class="font-bold border-b border-slate-100 pb-1 mb-1 text-slate-800 text-[10px] flex items-center"><i class="fa-solid fa-temperature-three-quarters mr-1 text-orange-500"></i>Kondisi Lingkungan</h4>
-                        <div class="space-y-1.5 pt-1 text-[10px]">
-                            <div class="flex items-center space-x-1"><span class="w-16 text-slate-600 font-medium">Suhu:</span><input type="number" id="dlk-env-suhu" class="w-12 border border-slate-300 p-0.5 rounded text-center font-bold bg-slate-50 text-xs text-slate-800" value="23"><span class="font-semibold text-slate-700">°C</span></div>
-                            <div class="flex items-center space-x-1"><span class="w-16 text-slate-600 font-medium">Lembab:</span><input type="number" id="dlk-env-lembab" class="w-12 border border-slate-300 p-0.5 rounded text-center font-bold bg-slate-50 text-xs text-slate-800" value="55"><span class="font-semibold text-slate-700">%</span></div>
+                        <div class="lk-environment-grid">
+                            <label for="dlk-env-suhu">Suhu Ruangan<input type="number" id="dlk-env-suhu" value="23"><span>°C</span></label>
+                            <label for="dlk-env-lembab">Kelembaban<input type="number" id="dlk-env-lembab" value="55"><span>%</span></label>
                         </div>
                     </div>
                     <div class="text-[8px] text-slate-400 italic font-mono pt-1 border-t border-slate-100">* Ruangan unit.</div>
