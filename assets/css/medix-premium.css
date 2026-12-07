@@ -906,3 +906,58 @@ body.dark-mode .mx-ticket-filter-count{color:#afc4d4}
  #area-lembar-kerja-resmi .lk-signature-card{border-right:0!important;border-bottom:1px solid #aeb8c2!important}
  #area-lembar-kerja-resmi .lk-signature-card:last-child{border-bottom:0!important}
 }
+
+
+/* MEDIX LK final geometry audit: compact top tables, strict printable width, readable worksheet fields. */
+#area-lembar-kerja-resmi .lk-info-top-card,
+#area-lembar-kerja-resmi .lk-environment-card,
+#area-lembar-kerja-resmi .lk-data-table,
+#area-lembar-kerja-resmi .lk-data-table tr,
+#area-lembar-kerja-resmi .lk-data-table th,
+#area-lembar-kerja-resmi .lk-data-table td { min-width:0!important;max-width:100%!important;box-sizing:border-box!important; }
+#area-lembar-kerja-resmi .lk-environment-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ width:100%!important;min-width:0!important;gap:0!important;border:1px solid #aeb8c2!important;
+}
+#area-lembar-kerja-resmi .lk-environment-grid label{
+ display:grid!important;grid-template-columns:minmax(0,1fr) 42px 13px!important;
+ gap:3px!important;align-items:center!important;min-width:0!important;min-height:34px!important;
+ padding:4px!important;border:0!important;border-right:1px solid #c5cdd5!important;
+ font-size:8px!important;white-space:normal!important;line-height:1.2!important;
+}
+#area-lembar-kerja-resmi .lk-environment-grid label:last-child{border-right:0!important}
+#area-lembar-kerja-resmi .lk-environment-grid label input{
+ width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+ text-align:center!important;padding:3px 1px!important;font-size:9px!important;
+}
+#area-lembar-kerja-resmi .lk-environment-card{justify-content:flex-start!important;gap:5px!important}
+#area-lembar-kerja-resmi .lk-info-top-card:not(.lk-environment-card){overflow:hidden!important}
+#area-lembar-kerja-resmi .lk-data-table{
+ width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;
+}
+#area-lembar-kerja-resmi .lk-data-table th{width:18%!important;padding:4px 3px!important;font-size:8px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#area-lembar-kerja-resmi .lk-data-table td{width:32%!important;padding:3px!important;overflow:hidden!important}
+#area-lembar-kerja-resmi .lk-data-table td[colspan="3"]{width:82%!important}
+#area-lembar-kerja-resmi .lk-data-table input{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;font-size:8px!important}
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper{grid-column:1/-1!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#area-lembar-kerja-resmi .lk-uraian-structured{
+ width:100%!important;max-width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:0!important;box-sizing:border-box!important;
+}
+#area-lembar-kerja-resmi .lk-uraian-field{min-width:0!important;max-width:100%!important;overflow:hidden!important;box-sizing:border-box!important}
+#area-lembar-kerja-resmi .lk-uraian-field textarea{
+ width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+ min-height:56px!important;resize:vertical!important;overflow-wrap:anywhere!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-wrap{width:100%!important;max-width:100%!important;overflow-x:auto!important}
+#area-lembar-kerja-resmi .lk-pfa-table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important}
+#area-lembar-kerja-resmi .lk-pfa-table th,
+#area-lembar-kerja-resmi .lk-pfa-table td{min-width:0!important;overflow-wrap:anywhere!important;box-sizing:border-box!important}
+@media(max-width:767px){
+ #area-lembar-kerja-resmi .lk-environment-grid{grid-template-columns:1fr!important}
+ #area-lembar-kerja-resmi .lk-environment-grid label{border-right:0!important;border-bottom:1px solid #c5cdd5!important}
+ #area-lembar-kerja-resmi .lk-environment-grid label:last-child{border-bottom:0!important}
+ #area-lembar-kerja-resmi .lk-data-table th{width:24%!important}
+ #area-lembar-kerja-resmi .lk-data-table td{width:26%!important}
+ #area-lembar-kerja-resmi .lk-pfa-table{min-width:760px!important}
+}
