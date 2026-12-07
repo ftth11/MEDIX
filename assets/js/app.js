@@ -4244,7 +4244,7 @@ function renderMaintenanceHistory() {
             if (!window.jspdf?.jsPDF) throw new Error('Library PDF belum termuat. Muat ulang aplikasi lalu coba kembali.');
             const { jsPDF } = window.jspdf;
             const pdf = new jsPDF({orientation:'portrait',unit:'mm',format:[210,330],compress:true,putOnlyUsedFonts:true});
-            const W=210,H=330,L=5,R=205,C=R-L;
+            const W=210,H=330,L=10,R=200,C=R-L;
             const ink=[35,40,45],grid=[85,90,95],pale=[245,246,247];
             const alat=(dataAlat||[]).find(a=>String(a.id)===String(payload.alatId))||{};
             const listrik=payload.pemeriksaanListrik||{},pm=payload.pemeliharaanPreventif||{};
@@ -4266,9 +4266,9 @@ function renderMaintenanceHistory() {
             const check=(x,y,label,on,w)=>{cell(x,y,w,5,label,{size:4.7,pad:1});pdf.setFont('helvetica','normal');pdf.setFontSize(6);pdf.rect(x+w-4,y+1.1,2.5,2.5);if(on){pdf.setFont('helvetica','bold');pdf.text('X',x+w-2.75,y+3.1,{align:'center'});}};
             const date=String(payload.textTgl||'').replace('T',' ');
             // Kop dan metadata mengikuti formulir cetak rumah sakit.
-            let y=5;
+            let y=10;
             const logo=await medixGetLabelLogoDataUrl().catch(()=> '');
-            if(logo){try{pdf.addImage(logo,'PNG',13,y+1,17,18,undefined,'FAST');}catch(_){}}
+            if(logo){try{pdf.addImage(logo,'PNG',18,y+1,17,18,undefined,'FAST');}catch(_){}}
             pdf.setFont('helvetica','bold');pdf.setFontSize(7);pdf.text('PEMERINTAH KOTA BEKASI',105,y+3,{align:'center'});
             pdf.setFontSize(7);pdf.text('DINAS KESEHATAN',105,y+7,{align:'center'});
             pdf.setFontSize(9);pdf.text('UPTD RUMAH SAKIT UMUM DAERAH PONDOKGEDE',105,y+12,{align:'center'});
@@ -4337,6 +4337,17 @@ function renderMaintenanceHistory() {
             cell(L,y,C/3,6,'Stok Consumable: '+text(pm.stock),{size:4.6});cell(L+C/3,y,C/3,6,'Hasil Maintenance: '+text(pm.result),{size:4.6});cell(L+2*C/3,y,C/3,6,'Hasil: '+text(payload.hasilTunggal),{size:4.6});y+=6;
             cell(L,y,C,5,'Rekomendasi Hasil Pekerjaan : '+text(pm.recommendation),{size:4.8});y+=5;
             cell(L,y,C,5,'Catatan : '+text(pm.notes||payload.desc_kerja),{size:4.6});y+=5;
+            // Lima kolom BHP / aksesoris mengikuti tabel arsip LK rumah sakit.
+            const bhpRows=arr(payload.bhpUsage);
+            if(bhpRows.length){
+                band(y,5,'Penggunaan BHP / Aksesoris');y+=5;
+                const bw=[55,55,30,20,30],bh=['BHP / Aksesoris','Nama Alkes','Jenis','Jumlah','Satuan'];
+                let bx=L;bh.forEach((v,i)=>{cell(bx,y,bw[i],5,v,{bold:true,size:4.6,align:'center',fill:pale});bx+=bw[i];});y+=5;
+                bhpRows.slice(0,4).forEach(item=>{
+                    const vals=[item.namaItem||item.nama||item.itemName||'-',item.namaAlkes||'-',item.jenisItem||'-',text(item.qty),item.satuan||'-'];
+                    bx=L;vals.forEach((v,i)=>{cell(bx,y,bw[i],5.5,v,{size:4.5,align:i===3||i===4?'center':'left'});bx+=bw[i];});y+=5.5;
+                });
+            }
             // Final result and three equal signature boxes.
             const result=payload.hasilTunggal||pm.result||'-';
             cell(L,y,C,6,'Hasil Pemeriksaan Akhir :  '+result,{bold:true,size:5.2});y+=6;
