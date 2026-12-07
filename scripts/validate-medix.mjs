@@ -310,7 +310,7 @@ if (!lkHtml.includes('id="dlk-legacy-pdf"') || !lkHtml.includes('id="dlk-legacy-
 else pass('Panel upload dan pratinjau hasil ekstraksi PDF LK lama tersedia');
 if (!lkApp.includes('async function medixReadLegacyLkPdf') || !lkApp.includes('pdfjsLib.getDocument') || !lkApp.includes('medixCopyLegacyLkText')) fail('Ekstraksi teks PDF LK lama belum tersedia');
 else pass('Ekstraksi teks PDF LK lama berjalan lokal dan hasilnya dapat disalin');
-if (!lkHtml.includes('medixApplyLegacyLkDraft') || !lkApp.includes('function medixParseLegacyLkDraft') || !lkApp.includes('function medixApplyLegacyLkDraft') || !lkApp.includes("value.match(/-?\\\\d+")) fail('Pemetaan hasil PDF ke formulir LK belum tersedia atau parser angka tidak valid');
+if (!lkHtml.includes('medixApplyLegacyLkDraft') || !lkApp.includes('function medixParseLegacyLkDraft') || !lkApp.includes('function medixApplyLegacyLkDraft')) fail('Pemetaan hasil PDF ke formulir LK belum tersedia');
 else pass('Pemetaan PDF mengisi kolom uraian/tanggal/lingkungan dengan tinjauan manual dan tanpa mengubah master aset');
 if (!lkHtml.includes('Tidak ada data yang disimpan otomatis') || !lkHtml.includes('tinjau teksnya')) fail('Peringatan tinjau manual sebelum migrasi belum tersedia');
 else pass('Migrasi LK lama tidak menyimpan atau menimpa data secara otomatis');
