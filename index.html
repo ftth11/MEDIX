@@ -917,28 +917,7 @@
             <input type="hidden" id="dlk-firebase-id" value="">
             <input type="hidden" id="dlk-selected-alat-id" value="">
 
-            <section class="lk-legacy-import no-print border border-blue-200 rounded-lg bg-blue-50/60 p-3 space-y-2" aria-label="Migrasi LK lama">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <h4 class="font-bold text-slate-800 text-xs"><i class="fa-solid fa-file-import mr-1 text-blue-600"></i>Migrasi LK Lama (PDF)</h4>
-                        <p class="text-[10px] text-slate-600">Baca PDF lama dan tinjau teksnya sebelum menyalin data ke formulir. Tidak ada data yang disimpan otomatis.</p>
-                    </div>
-                    <label for="dlk-legacy-pdf" class="cursor-pointer rounded-md bg-blue-700 px-3 py-2 text-[11px] font-bold text-white hover:bg-blue-800">Pilih PDF LK</label>
-                    <input type="file" id="dlk-legacy-pdf" accept="application/pdf,.pdf" class="hidden" onchange="medixReadLegacyLkPdf(this.files?.[0])">
-                </div>
-                <div id="dlk-legacy-import-status" class="text-[10px] text-slate-600" role="status">Belum ada PDF dipilih.</div>
-                <div id="dlk-legacy-import-result" class="hidden space-y-2">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span id="dlk-legacy-import-pages" class="text-[10px] font-bold text-slate-700"></span>
-                        <button type="button" onclick="medixCopyLegacyLkText()" class="rounded border border-slate-300 bg-white px-2 py-1 text-[10px] font-bold text-slate-700">Salin teks hasil baca</button>
-                    </div>
-                    <textarea id="dlk-legacy-import-text" rows="7" readonly class="w-full rounded border border-slate-300 bg-white p-2 text-[10px] leading-relaxed text-slate-800" aria-label="Hasil ekstraksi teks PDF LK lama"></textarea>
-                    <div id="dlk-legacy-import-preview" class="rounded border border-blue-200 bg-white p-2 text-[10px] text-slate-700">Belum ada data yang dipetakan.</div>
-                    <button type="button" onclick="medixApplyLegacyLkDraft()" class="rounded-md bg-teal-700 px-3 py-2 text-[10px] font-bold text-white hover:bg-teal-800">Terapkan data terdeteksi ke formulir</button>
-                    <p class="text-[10px] text-slate-500">Data identitas alat yang bersumber dari master aset tidak diubah. Pilih alat dari master aset secara manual, lalu periksa seluruh kolom sebelum menyimpan.</p>
-                    <p class="text-[10px] text-amber-800">Periksa hasil ekstraksi dengan PDF asli. Dokumen hasil scan/gambar mungkin tidak memiliki teks yang bisa dibaca; untuk kondisi itu, gunakan PDF asli sebagai acuan input manual.</p>
-                </div>
-            </section>
+            
 
             <div class="flex justify-center space-x-12 text-[10px] font-bold border-y border-slate-200 py-1 bg-slate-50 text-slate-800">
                 <label class="flex items-center space-x-1.5 cursor-pointer"><input type="radio" name="dlk-jenis" value="Inspection" checked> <span>Inspection</span></label>
@@ -1105,17 +1084,7 @@
                     <label><input type="checkbox" id="dlk-pm-consumable"> Penggantian consumable part</label>
                     <label><input type="checkbox" id="dlk-pm-lubrication"> Lubricating / tightening</label>
                 </div>
-                <div class="lk-reference-grid lk-reference-grid-3">
-                    <label>Stok consumable part
-                        <select id="dlk-consumable-stock"><option value="">Pilih</option><option>Ada</option><option>Tidak Ada</option><option>Habis</option></select>
-                    </label>
-                    <label>Hasil maintenance
-                        <select id="dlk-maintenance-result"><option value="">Pilih</option><option>Alat Berfungsi Dengan Baik</option><option>Alat Berfungsi Dengan Catatan</option><option>Alat Tidak Dapat Berfungsi</option></select>
-                    </label>
-                    <label>Rekomendasi
-                        <select id="dlk-maintenance-recommendation"><option value="">Pilih</option><option>Alat Dapat Digunakan</option><option>Alat Perlu Dikalibrasi</option><option>Alat Harus Diperbaiki</option></select>
-                    </label>
-                </div>
+                
                 <label class="lk-reference-notes">Catatan teknisi
                     <textarea id="dlk-maintenance-notes" rows="2" placeholder="Catatan tambahan / rekomendasi pekerjaan..."></textarea>
                 </label>
