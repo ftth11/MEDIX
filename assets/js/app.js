@@ -4353,7 +4353,7 @@ function renderMaintenanceHistory() {
             if(bhpRows.length){
                 band(y,5,'Penggunaan BHP / Aksesoris');y+=5;
                 const bw=[55,55,30,20,30],bh=['BHP / Aksesoris','Nama Alkes','Jenis','Jumlah','Satuan'];
-                let bx=L;bh.forEach((v,i)=>{cell(bx,y,bw[i],5,v,{bold:true,size:4.6,align:'center',fill:pale});bx+=bw[i];});y+=5;
+                let bx=L;bh.forEach((v,i)=>{cell(bx,y,bw[i],6,v,{bold:true,size:4.6,align:i<3?'left':'center',fill:pale});bx+=bw[i];});y+=6;
                 bhpRows.forEach(item=>{
                     const itemLabel=[item.namaItem||item.nama||item.itemName||'-',item.spesifikasi||item.specification||''].filter(Boolean).join(' - ');
                     const vals=[itemLabel,item.namaAlkes||'-',item.jenisItem||'-',text(item.qty),item.satuan||'-'];
