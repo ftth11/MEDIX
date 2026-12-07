@@ -4243,419 +4243,112 @@ function renderMaintenanceHistory() {
         async function medixGenerateLkPdf(payload, documentId, _fitScale) {
             if (!window.jspdf?.jsPDF) throw new Error('Library PDF belum termuat. Muat ulang aplikasi lalu coba kembali.');
             const { jsPDF } = window.jspdf;
-            const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: [210, 330], compress: true, putOnlyUsedFonts: true });
-            const pageW = 210, pageH = 330, margin = 10, left = margin, right = pageW - margin, width = right - left;
-            const fitScale = Number(_fitScale) || 0;
-            if (fitScale) {
-                const scaleFactor = pdf.internal.scaleFactor || (72 / 25.4);
-                // PDF memakai origin koordinat di kiri-bawah. Agar konten tetap
-                // berawal 10 mm dari tepi atas setelah skala vertikal diterapkan,
-                // translasi dihitung dari tinggi area cetak (330 - 10 mm),
-                // bukan dari margin atas. requiredScale menjaga margin bawah 10 mm.
-                const shiftY = (pageH - margin) * scaleFactor * (1 - fitScale);
-                pdf.internal.write('q');
-                pdf.internal.write(`1 0 0 ${fitScale} 0 ${shiftY} cm`);
-            }
-            let y = margin, pageNo = 1;
-            const lineColor = [75, 85, 99], light = [235, 239, 243], dark = [25, 38, 52];
-            const alat = (dataAlat || []).find(a => String(a.id) === String(payload.alatId)) || {};
-            const envSuhu = payload.envSuhu ?? document.getElementById('dlk-env-suhu')?.value ?? '-';
-            const envLembab = payload.envLembab ?? document.getElementById('dlk-env-lembab')?.value ?? '-';
-            const parsePdfList = (value, fallback) => {
-                if (Array.isArray(value)) return value;
-                if (typeof value === 'string') { try { const parsed = JSON.parse(value); if (Array.isArray(parsed)) return parsed; } catch (_) {} }
-                return Array.isArray(fallback) ? fallback : [];
+            const pdf = new jsPDF({orientation:'portrait',unit:'mm',format:[210,330],compress:true,putOnlyUsedFonts:true});
+            const W=210,H=330,L=5,R=205,C=R-L;
+            const ink=[35,40,45],grid=[85,90,95],pale=[245,246,247];
+            const alat=(dataAlat||[]).find(a=>String(a.id)===String(payload.alatId))||{};
+            const listrik=payload.pemeriksaanListrik||{},pm=payload.pemeliharaanPreventif||{};
+            const arr=(v)=>{if(Array.isArray(v))return v;if(typeof v==='string'){try{const x=JSON.parse(v);if(Array.isArray(x))return x;}catch(_){}}return[];};
+            const tools=arr(payload.paramAlatKerja),fisik=arr(payload.paramFisik),fungsi=arr(payload.paramFungsi);
+            const pfa=arr(payload.pemeriksaanKinerjaLK??payload.pemeriksaanKinerja);
+            const text=(v)=>String(v===undefined||v===null||v===''?'-':v);
+            const line=(x1,y1,x2,y2,w=.18)=>{pdf.setDrawColor(...grid);pdf.setLineWidth(w);pdf.line(x1,y1,x2,y2);};
+            const cell=(x,y,w,h,value='',opts={})=>{
+                pdf.setDrawColor(...grid);pdf.setLineWidth(.18);
+                if(opts.fill){pdf.setFillColor(...opts.fill);pdf.rect(x,y,w,h,'FD');}else pdf.rect(x,y,w,h,'S');
+                const size=opts.size||5.4;pdf.setFont('helvetica',opts.bold?'bold':'normal');pdf.setFontSize(size);pdf.setTextColor(...ink);
+                const pad=opts.pad??1.1,align=opts.align||'left';
+                const lines=pdf.splitTextToSize(text(value),Math.max(2,w-pad*2)).slice(0,opts.maxLines||2);
+                const lh=size*.42, yy=y+Math.max(lh+0.4,(h-lines.length*lh)/2+lh*.72);
+                pdf.text(lines,align==='center'?x+w/2:align==='right'?x+w-pad:x+pad,yy,{align});
             };
-            const tools = parsePdfList(payload.paramAlatKerja, terpakaiAlatKerja);
-            const fisik = parsePdfList(payload.paramFisik, terpakaiFisik);
-            const fungsi = parsePdfList(payload.paramFungsi, terpakaiFungsi);
-            const pfa = parsePdfList(payload.pemeriksaanKinerjaLK ?? payload.pemeriksaanKinerja, []);
-            const bhp = Array.isArray(payload.bhpUsage) ? payload.bhpUsage : [];
-            const fotoBefore = await medixGetPdfImageData(payload.fotoBefore);
-            const fotoAfter = await medixGetPdfImageData(payload.fotoAlat);
-            const logo = await medixGetLabelLogoDataUrl().catch(() => '');
-
-            function header() {
-                pdf.setDrawColor(...lineColor); pdf.setLineWidth(.35);
-                if (logo) { try { pdf.addImage(logo, 'PNG', left, y, 18, 18, undefined, 'FAST'); } catch (_) {} }
-                pdf.setTextColor(...dark); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(10);
-                pdf.text('PEMERINTAH KOTA BEKASI', 105, y + 4, { align: 'center' });
-                pdf.setFontSize(9); pdf.text('DINAS KESEHATAN', 105, y + 8, { align: 'center' });
-                pdf.setFontSize(11); pdf.text('UPTD RUMAH SAKIT UMUM DAERAH PONDOKGEDE', 105, y + 13, { align: 'center' });
-                pdf.setFont('helvetica', 'normal'); pdf.setFontSize(6.3);
-                pdf.text('Jl. Raya Jatiwaringin No. 1, Jatiwaringin, Kec. Pondok Gede, Kota Bekasi, Jawa Barat', 105, y + 17, { align: 'center' });
-                y += 22; pdf.line(left, y, right, y); y += 4;
-                pdf.setFont('helvetica', 'bold'); pdf.setFontSize(9.2);
-                pdf.text('LEMBAR KERJA PEMELIHARAAN ALAT KESEHATAN', 105, y + 3, { align: 'center' });
-                y += 6;
-                pdf.setFont('helvetica', 'normal'); pdf.setFontSize(6.5);
-                const dt = String(payload.textTgl || '').replace('T', ' ');
-                const metaY = y + 3;
-                pdf.text('No. LK', left + 1, metaY);
-                pdf.text(pdf.splitTextToSize(String(payload.noLk || '-'), 43).slice(0, 1), left + 16, metaY);
-                pdf.text('Jenis Pekerjaan', 79, metaY);
-                pdf.text(pdf.splitTextToSize(String(payload.jenisKerja || '-'), 39).slice(0, 1), 101, metaY);
-                pdf.text('Tanggal', right - 43, metaY);
-                pdf.text(pdf.splitTextToSize(dt || '-', 34).slice(0, 1), right - 1, metaY, { align: 'right' });
-                y += 7;
-                pdf.setDrawColor(...lineColor); pdf.setFillColor(255,255,255); pdf.rect(left, y, width, 27, 'FD');
-                pdf.setFillColor(238, 242, 245); pdf.rect(left, y, width, 4, 'F');
-                pdf.setFont('helvetica', 'bold'); pdf.setFontSize(6.5); pdf.setTextColor(...dark);
-                pdf.text('DATA ALAT KESEHATAN', left + 2, y + 2.8);
-                const assetRows = [
-                    [['Nama Alat', alat.nama, true]],
-                    [['Merk', alat.merk], ['Tipe', alat.tipe]],
-                    [['No. Seri', alat.seri], ['No. Inventaris', alat.kodeAlat || alat.kodeAset || alat.kode]],
-                    [['Instalasi / Ruangan', alat.ruangan || alat.lokasi, true]],
-                    [['Tgl. Kalibrasi', payload.tglKalibrasi], ['Tgl. Berakhir Kalibrasi', payload.tglExpKalibrasi]]
-                ];
-                const assetRowH = 4.6;
-                assetRows.forEach((row, ri) => {
-                    const yy = y + 4 + ri * assetRowH;
-                    const full = row.length === 1;
-                    const segments = full ? [{ item: row[0], x: left, w: width }] : [
-                        { item: row[0], x: left, w: width / 2 },
-                        { item: row[1], x: left + width / 2, w: width / 2 }
-                    ];
-                    segments.forEach(({ item, x, w }) => {
-                        const labelW = full ? 34 : 27;
-                        pdf.setDrawColor(197,205,213); pdf.line(x, yy + assetRowH, x + w, yy + assetRowH);
-                        pdf.setFont('helvetica','bold'); pdf.setFontSize(5.7); pdf.setTextColor(52,66,83);
-                        pdf.text(item[0] + ':', x + 1.5, yy + 3);
-                        pdf.setFont('helvetica','normal'); pdf.setFontSize(6.1); pdf.setTextColor(...dark);
-                        pdf.text(pdf.splitTextToSize(String(item[1] || '-'), w - labelW - 3).slice(0,1), x + labelW, yy + 3);
-                    });
-                });
-                y += 30;
-            }
-
-            function pageBreak(required = 18) {
-                // Seluruh elemen ditata pada satu kanvas F4 virtual; skala akhir dihitung setelah tinggi konten diketahui.
-                return y + required <= pageH - 12;
-            }
-            function footer() {
-                pdf.setDrawColor(170, 178, 186); pdf.setLineWidth(.2);
-                pdf.line(left, pageH - 14, right, pageH - 14);
-                pdf.setFont('helvetica', 'normal'); pdf.setFontSize(6); pdf.setTextColor(100, 110, 120);
-                pdf.text(`MEDIX • ${payload.noLk || documentId} • Dokumen elektronik`, left, pageH - 10);
-                pdf.text(`Halaman ${pageNo}`, right, pageH - 10, { align: 'right' });
-            }
-            function section(title) {
-                pageBreak(9);
-                pdf.setFillColor(231, 237, 242); pdf.setDrawColor(...lineColor);
-                pdf.rect(left, y, width, 5, 'FD');
-                pdf.setFont('helvetica', 'bold'); pdf.setFontSize(7); pdf.setTextColor(...dark);
-                pdf.text(String(title).toUpperCase(), left + 2, y + 3.5);
-                y += 5;
-            }
-            function drawListTable(title, items, showStatus = false) {
-                const colW = width / 3;
-                const maxRows = Math.max(1, Math.ceil(items.length / 3));
-                const rowHeights = Array.from({ length: maxRows }, (_, row) => {
-                    let maxLines = 1;
-                    for (let col = 0; col < 3; col++) {
-                        const item = items[row * 3 + col];
-                        if (!item) continue;
-                        const name = typeof item === 'string' ? item : item.nama || '-';
-                        const status = typeof item === 'object' ? (item.status || 'Baik') : '';
-                        pdf.setFont('helvetica', 'normal'); pdf.setFontSize(6.0);
-                        maxLines = Math.max(maxLines, Math.min(3, pdf.splitTextToSize(showStatus ? `${name} [${status || '-'}]` : String(name), colW - 3).length));
-                    }
-                    return Math.max(5, 2 + maxLines * 2.5);
-                });
-                pageBreak(rowHeights.reduce((a, b) => a + b, 0) + 12);
-                section(title);
-                rowHeights.forEach((rowH, r) => {
-                    for (let c = 0; c < 3; c++) {
-                        const item = items[r * 3 + c], x = left + c * colW;
-                        pdf.setDrawColor(190, 198, 205); pdf.rect(x, y, colW, rowH);
-                        if (item) {
-                            const name = typeof item === 'string' ? item : item.nama || '-';
-                            const status = typeof item === 'object' ? (item.status || 'Baik') : '';
-                            pdf.setFont('helvetica', 'normal'); pdf.setFontSize(6.0); pdf.setTextColor(...dark);
-                            const label = showStatus ? `${name} [${status || '-'}]` : String(name);
-                            pdf.text(pdf.splitTextToSize(label, colW - 3).slice(0, 3), x + 1.5, y + 2.5);
-                        }
-                    }
-                    y += rowH;
-                });
-                y += 2;
-            }
-            function drawKeyValueSection(title, items, columns = 3) {
-                const rows = Math.max(1, Math.ceil(items.length / columns));
-                const colW = width / columns;
-                const rowHeights = Array.from({ length: rows }, (_, row) => {
-                    let maxLines = 1;
-                    for (let col = 0; col < columns; col++) {
-                        const item = items[row * columns + col];
-                        if (!item) continue;
-                        pdf.setFont('helvetica', 'bold'); pdf.setFontSize(5.8);
-                        const labelLines = pdf.splitTextToSize(String(item[0]), colW - 3).length;
-                        pdf.setFont('helvetica', 'normal'); pdf.setFontSize(6.4);
-                        const valueLines = pdf.splitTextToSize(String(item[1] || '-'), colW - 3).length;
-                        maxLines = Math.max(maxLines, Math.min(3, labelLines) + Math.min(3, valueLines));
-                    }
-                    return Math.max(9, 2.5 + maxLines * 2.5);
-                });
-                pageBreak(rowHeights.reduce((a, b) => a + b, 0) + 12);
-                section(title);
-                let rowY = y;
-                rowHeights.forEach((rowH, row) => {
-                    for (let col = 0; col < columns; col++) {
-                        const item = items[row * columns + col];
-                        if (!item) continue;
-                        const x = left + col * colW;
-                        pdf.setDrawColor(190,198,205); pdf.rect(x, rowY, colW, rowH);
-                        pdf.setFont('helvetica','bold'); pdf.setFontSize(5.8); pdf.setTextColor(70,80,90);
-                        const labelLines = pdf.splitTextToSize(String(item[0]), colW - 3).slice(0, 3);
-                        pdf.text(labelLines, x + 1.5, rowY + 2.5);
-                        pdf.setFont('helvetica','normal'); pdf.setFontSize(6.4); pdf.setTextColor(...dark);
-                        const valueLines = pdf.splitTextToSize(String(item[1] || '-'), colW - 3).slice(0, 3);
-                        pdf.text(valueLines, x + 1.5, rowY + 2.5 + labelLines.length * 2.5);
-                    }
-                    rowY += rowH;
-                });
-                y = rowY + 2;
-            }
-
-            function drawWrappedField(label, value, x, fieldY, w) {
-                pdf.setFont('helvetica', 'bold'); pdf.setFontSize(6.3); pdf.setTextColor(60, 70, 80);
-                pdf.text(label, x + 2, fieldY + 3);
-                pdf.setFont('helvetica', 'normal'); pdf.setFontSize(7);
-                const lines = pdf.splitTextToSize(String(value || '-'), w - 4);
-                const lineH = 3.1;
-                pdf.text(lines, x + 2, fieldY + 6);
-                const h = Math.max(12, 8 + lines.length * lineH);
-                pdf.setDrawColor(190, 198, 205); pdf.rect(x, fieldY, w, h);
-                return h;
-            }
-            function addPhoto(data, x, yy, w, h) {
-                pdf.setDrawColor(190, 198, 205); pdf.rect(x, yy, w, h);
-                if (data) {
-                    try {
-                        const fmt = data.startsWith('data:image/png') ? 'PNG' : 'JPEG';
-                        pdf.addImage(data, fmt, x + 1, yy + 1, w - 2, h - 2, undefined, 'FAST');
-                    } catch (_) {
-                        pdf.setFont('helvetica', 'italic'); pdf.setFontSize(6); pdf.text('Foto tidak dapat dimuat', x + w / 2, yy + h / 2, { align: 'center' });
-                    }
-                } else {
-                    pdf.setFont('helvetica', 'italic'); pdf.setFontSize(6); pdf.setTextColor(130, 140, 150);
-                    pdf.text('Tidak ada foto', x + w / 2, yy + h / 2, { align: 'center' });
-                }
-            }
-
-            header();
-            section('Kondisi Lingkungan & Dokumentasi');
-            const envW = 54, photoW = (width - envW - 4) / 2, photoH = 23;
-            pdf.setDrawColor(190, 198, 205); pdf.rect(left, y, envW, photoH);
-            pdf.setFont('helvetica', 'bold'); pdf.setFontSize(6.5); pdf.setTextColor(...dark);
-            pdf.text('Kondisi Lingkungan', left + 2, y + 4);
-            pdf.setFont('helvetica', 'normal'); pdf.setFontSize(7);
-            pdf.text(`Suhu Ruangan : ${envSuhu} °C`, left + 2, y + 10);
-            pdf.text(`Kelembaban : ${envLembab} %`, left + 2, y + 16);
-            addPhoto(fotoBefore, left + envW + 2, y, photoW, photoH);
-            pdf.setFont('helvetica', 'bold'); pdf.setFontSize(6); pdf.text('FOTO BEFORE', left + envW + 4, y + 3);
-            addPhoto(fotoAfter, left + envW + 2 + photoW + 2, y, photoW, photoH);
-            pdf.setFont('helvetica', 'bold'); pdf.setFontSize(6); pdf.text('FOTO AFTER', left + envW + photoW + 6, y + 3);
-            y += photoH + 3;
-
-            const electric = payload.pemeriksaanListrik || {};
-            drawKeyValueSection('Penggunaan Listrik Cadangan & Pemeriksaan Keselamatan', [
-                ['Listrik Cadangan', electric.backupPower], ['Tegangan L-N (V)', electric.voltageLN],
-                ['Tegangan L-G (V)', electric.voltageLG], ['Tegangan N-G (V)', electric.voltageNG],
-                ['Grounding (Ohm)', electric.grounding], ['Tahanan Isolasi (MΩ)', electric.insulationResistance], ['Tahanan Kabel (MΩ)', electric.powerResistance],
-                ['Arus Bocor Alat (µA)', electric.leakCurrent], ['Arus Bocor Elektroda (µA)', electric.leakElectrode],
-                ['Kebersihan', electric.cleanliness]
-            ], 3);
-            drawKeyValueSection('Daya Alat & Battery Internal', [
-                ['Daya Alat (VA)', electric.powerVa], ['Kondisi Battery', electric.batteryCondition],
-                ['Tegangan Battery (VDC)', electric.batteryVdc], ['Acuan Battery', electric.batteryReference]
-            ], 2);
-
-            drawListTable('Alat Kerja Digunakan', tools, false);
-            drawListTable('Pemeriksaan Fisik', fisik, true);
-            drawListTable('Pemeriksaan Fungsi', fungsi, true);
-
-            section('Uraian Detail Pekerjaan');
-            const uraian = [
-                ['Keluhan', payload.keluhan], ['Penyebab', payload.penyebab],
-                ['Pengecekan', payload.pengecekan], ['Solusi', payload.solusi]
+            const band=(y,h,label)=>{cell(L,y,C,h,label,{fill:pale,bold:true,size:5.6,pad:1.4});};
+            const check=(x,y,label,on,w)=>{cell(x,y,w,5,label,{size:4.7,pad:1});pdf.setFont('helvetica','normal');pdf.setFontSize(6);pdf.rect(x+w-4,y+1.1,2.5,2.5);if(on){pdf.setFont('helvetica','bold');pdf.text('X',x+w-2.75,y+3.1,{align:'center'});}};
+            const date=String(payload.textTgl||'').replace('T',' ');
+            // Kop dan metadata mengikuti formulir cetak rumah sakit.
+            let y=5;
+            const logo=await medixGetLabelLogoDataUrl().catch(()=> '');
+            if(logo){try{pdf.addImage(logo,'PNG',13,y+1,17,18,undefined,'FAST');}catch(_){}}
+            pdf.setFont('helvetica','bold');pdf.setFontSize(7);pdf.text('PEMERINTAH KOTA BEKASI',105,y+3,{align:'center'});
+            pdf.setFontSize(7);pdf.text('DINAS KESEHATAN',105,y+7,{align:'center'});
+            pdf.setFontSize(9);pdf.text('UPTD RUMAH SAKIT UMUM DAERAH PONDOKGEDE',105,y+12,{align:'center'});
+            pdf.setFont('helvetica','normal');pdf.setFontSize(5.4);
+            pdf.text('Jl. Raya Jatiwaringin No. 1, RT.001/RW.009, Jatiwaringin, Kec. Pondok Gede, Kota Bekasi, Prov. Jawa Barat 17411',105,y+17,{align:'center'});
+            line(L,y+21,R,y+21,.35);line(L,y+22,R,y+22,.15);y+=23;
+            cell(L,y,C,5,'LEMBAR KERJA PEMELIHARAAN ALAT KESEHATAN',{bold:true,size:7,align:'center'});
+            y+=5;
+            const meta=[['No Lembar Kerja',payload.noLk||'-',48],['Jenis Pekerjaan',payload.jenisKerja||'-',104],['Tanggal',date||'-',48]];
+            let mx=L;meta.forEach(([a,b,w])=>{cell(mx,y,w,8,a+' : '+b,{size:5.1,bold:false});mx+=w;});y+=8;
+            // Data alat: grid identik dengan bagian identitas pada form RS.
+            const inv=payload.noInventaris||alat.noInventaris||alat.kodeAlat||alat.kodeAset||alat.kode||'-';
+            const assetRows=[
+                [['Nama Alat',alat.nama||'-',2],['No. Inventory',inv,1]],
+                [['Instalasi / Ruangan',alat.ruangan||alat.lokasi||'-',2],['No. Seri',alat.seri||'-',1]],
+                [['Merk',alat.merk||'-',1],['Model/Type',alat.tipe||'-',1],['Tgl Kalibrasi',payload.tglKalibrasi||'-',1]],
+                [['No. Kalibrasi',alat.nomorKalibrasi||'-',1],['Tanggal Kalibrasi',payload.tglKalibrasi||'-',1],['Tanggal Kalibrasi Berakhir',payload.tglExpKalibrasi||'-',1]]
             ];
-            uraian.forEach(([label, value]) => {
-                const lines = pdf.splitTextToSize(String(value || '-'), width - 5);
-                const fieldH = Math.max(11, 7 + lines.length * 3.1);
-                pageBreak(fieldH + 2);
-                const actualH = drawWrappedField(label, value, left, y, width);
-                y += actualH + 2;
-            });
-
-            section('Pemeriksaan Kinerja Alat');
-            const cols = [
-                ['Parameter', 46], ['Satuan', 16], ['Setting', 19], ['Ukur 1', 19],
-                ['Ukur 2', 19], ['Ukur 3', 19], ['Acuan', 27], ['Hasil', 25]
-            ];
-            let cx = left;
-            cols.forEach(([label, w]) => {
-                pdf.setFillColor(235, 239, 243); pdf.rect(cx, y, w, 6, 'F');
-                pdf.setDrawColor(...lineColor); pdf.rect(cx, y, w, 6, 'S');
-                pdf.setFont('helvetica', 'bold'); pdf.setFontSize(5.8);
-                pdf.setTextColor(25, 38, 52); pdf.text(label, cx + w / 2, y + 4, { align: 'center' }); cx += w;
-            });
-            y += 6;
-            const pfaRows = pfa.length ? pfa : [{ nama: 'Belum ada data pemeriksaan', satuan: '', setting: '', t1: '', t2: '', t3: '', acuan: '', status: '' }];
-            pfaRows.forEach(row => {
-                const vals = [
-                    row.nama || row.parameter || '-',
-                    row.satuan || row.unit || '-',
-                    row.setting || row.nilaiSetting || '-',
-                    row.t1 || row.nilaiTerukur1 || '-',
-                    row.t2 || row.nilaiTerukur2 || '-',
-                    row.t3 || row.nilaiTerukur3 || '-',
-                    row.acuan || row.nilaiAcuan || '-',
-                    row.status || row.hasil || '-'
-                ];
-                const cellLines = vals.map((v, i) => pdf.splitTextToSize(String(v), cols[i][1] - 4).slice(0, 4));
-                const maxLines = Math.max(1, ...cellLines.map(lines => lines.length));
-                const rh = Math.max(7, Math.min(16, maxLines * 2.7 + 3));
-                let xx = left;
-                vals.forEach((v, i) => {
-                    const colW = cols[i][1];
-                    // Set warna isi dan teks pada setiap sel untuk mencegah
-                    // pewarisan fill hitam dari elemen sebelumnya.
-                    pdf.setFillColor(255, 255, 255);
-                    pdf.rect(xx, y, colW, rh, 'F');
-                    pdf.setDrawColor(190, 198, 205);
-                    pdf.rect(xx, y, colW, rh, 'S');
-                    pdf.setFont('helvetica', 'normal');
-                    pdf.setFontSize(5.7);
-                    pdf.setTextColor(25, 38, 52);
-                    const lines = cellLines[i];
-                    const textY = y + Math.max(2.8, (rh - lines.length * 2.7) / 2 + 2.2);
-                    const centered = i > 0;
-                    pdf.text(lines, centered ? xx + colW / 2 : xx + 1.5, textY, centered ? { align: 'center' } : {});
-                    xx += colW;
-                });
-                y += rh;
-            });
-            y += 3;
-
-            const preventive = payload.pemeliharaanPreventif || {};
-            drawKeyValueSection('Pemeliharaan Preventif', [
-                ['Pembersihan Main Unit', preventive.cleaning ? 'Dilakukan' : 'Tidak'],
-                ['Pemeriksaan Aksesoris', preventive.accessories ? 'Dilakukan' : 'Tidak'],
-                ['Pemantauan Fungsi', preventive.function ? 'Dilakukan' : 'Tidak'],
-                ['Pemantauan Kinerja', preventive.performance ? 'Dilakukan' : 'Tidak'],
-                ['Penggantian Consumable', preventive.consumable ? 'Dilakukan' : 'Tidak'],
-                ['Lubricating / Tightening', preventive.lubrication ? 'Dilakukan' : 'Tidak'],
-                ['Stok Consumable Part', preventive.stock],
-                ['Hasil Maintenance', preventive.result]
-            ], 3);
-            drawKeyValueSection('Rekomendasi Hasil Pekerjaan', [
-                ['Rekomendasi', preventive.recommendation],
-                ['Catatan Teknisi', preventive.notes]
-            ], 2);
-
-            if (bhp.length) {
-                section('Penggunaan BHP / Aksesoris');
-                const bhpCols = [
-                    ['BHP / Aksesoris', 52], ['Alkes', 53], ['Jenis', 34],
-                    ['Jumlah', 20], ['Satuan', 31]
-                ];
-                let xx = left;
-                bhpCols.forEach(([label, w], i) => {
-                    pdf.setFillColor(233, 238, 242);
-                    pdf.rect(xx, y, w, 6, 'F');
-                    pdf.setDrawColor(...lineColor);
-                    pdf.rect(xx, y, w, 6, 'S');
-                    pdf.setFont('helvetica', 'bold');
-                    pdf.setFontSize(5.8);
-                    pdf.setTextColor(25, 38, 52);
-                    pdf.text(label, xx + w / 2, y + 4, { align: 'center' });
-                    xx += w;
-                });
-                y += 6;
-                bhp.forEach(item => {
-                    const itemName = item.namaItem || item.nama || item.itemName || '-';
-                    const specification = item.spesifikasi || item.specification || '';
-                    const vals = [
-                        itemName,
-                        item.namaAlkes || '-',
-                        item.jenisItem || '-',
-                        String(item.qty ?? '-'),
-                        item.satuan || '-'
-                    ];
-                    pdf.setFont('helvetica', 'normal');
-                    pdf.setFontSize(5.8);
-                    const lines = vals.map((v, i) => pdf.splitTextToSize(String(v), bhpCols[i][1] - 4));
-                    if (specification) lines[0].push(...pdf.splitTextToSize(String(specification), bhpCols[0][1] - 4).slice(0, 2));
-                    const rowH = Math.max(7, Math.min(20, Math.max(...lines.map(v => v.length)) * 2.7 + 3));
-                    pageBreak(rowH + 2);
-                    let x = left;
-                    vals.forEach((v, i) => {
-                        const colW = bhpCols[i][1];
-                        pdf.setFillColor(255, 255, 255);
-                        pdf.rect(x, y, colW, rowH, 'F');
-                        pdf.setDrawColor(190, 198, 205);
-                        pdf.rect(x, y, colW, rowH, 'S');
-                        pdf.setFont('helvetica', 'normal');
-                        pdf.setFontSize(5.8);
-                        pdf.setTextColor(25, 38, 52);
-                        const centered = i === 3 || i === 4;
-                        const textY = y + Math.max(2.8, (rowH - lines[i].length * 2.7) / 2 + 2.2);
-                        pdf.text(lines[i].slice(0, 6), centered ? x + colW / 2 : x + 1.5, textY, centered ? { align: 'center' } : {});
-                        x += colW;
-                    });
-                    y += rowH;
-                });
-                y += 3;
+            const widths=[C*.5,C*.25,C*.25];
+            assetRows.forEach((row,ri)=>{let x=L;row.forEach((it,ci)=>{const w=ri<2?(ci===0?C*.67:C*.33):widths[ci];cell(x,y,w,6,it[0]+': '+it[1],{size:4.9});x+=w;});y+=6;});
+            // Top half: environment, tool checklist, backup supply and electrical safety.
+            const top=y;band(y,5,'Kondisi Lingkungan');y+=5;
+            cell(L,y,47,11,'Suhu Ruangan : '+text(payload.envSuhu)+' °C\nKelembaban : '+text(payload.envLembab)+' %',{size:5.1}); 
+            cell(L+47,y,58,11,'Alat Kerja yang Digunakan',{bold:true,size:5.0});
+            cell(L+105,y,100,11,'Penggunaan Listrik Cadangan  |  Pemeriksaan Keselamatan',{bold:true,size:5.0});
+            y+=11;
+            const toolNames=tools.slice(0,10).map(a=>typeof a==='string'?a:(a.nama||'-'));
+            for(let r=0;r<2;r++){
+                cell(L,y,47,5,r===0?'Kondisi Lingkungan':'', {size:4.6});
+                for(let c=0;c<4;c++){const idx=r*4+c;cell(L+47+c*14.5,y,14.5,5,toolNames[idx]||'',{size:4.1});}
+                const labels=['Tegangan L-N','Tegangan L-G','Tegangan N-G','Grounding','Tahanan Isolasi','Tahanan Kabel Power','Arus Bocor Alat','Arus Bocor Elektroda'];
+                const vals=[listrik.voltageLN,listrik.voltageLG,listrik.voltageNG,listrik.grounding,listrik.insulationResistance,listrik.powerResistance,listrik.leakCurrent,listrik.leakElectrode];
+                const idx=r*4;for(let c=0;c<4;c++)cell(L+105+c*25,y,25,5,labels[idx+c]+': '+text(vals[idx+c]),{size:4.1});
+                y+=5;
             }
-
-            section('Hasil Pemeriksaan Akhir');
-            pdf.setFont('helvetica', 'normal'); pdf.setFontSize(7);
-            const outcomes = ['Alat Berfungsi Dengan Baik','Alat Berfungsi Dengan Catatan','Alat Rusak Perlu Perbaikan'];
-            const outText = outcomes.map(v => `${payload.hasilTunggal === v ? '[X]' : '[ ]'} ${v}`).join('     ');
-            const outLines = pdf.splitTextToSize(outText, width - 4);
-            pdf.text(outLines, left + 2, y + 4);
-            y += Math.max(8, outLines.length * 3.2 + 3);
-
-            pageBreak(45);
-            section('Tanda Tangan');
-            const sigs = [
-                { title: 'Teknisi Pelaksana', name: payload.teknisiTtd || '-', data: payload.ttdTeknisi },
-                { title: 'Kepala Ruangan / Petugas', name: payload.saksiTtd || '-', data: payload.ttdUser },
-                { title: 'Penanggung Jawab Alkes', name: payload.pjTtd || '-', data: payload.ttdPJ }
-            ];
-            const sigW = width / 3, sigTop = y;
-            sigs.forEach((sig, i) => {
-                const x = left + i * sigW;
-                pdf.setDrawColor(190,198,205); pdf.rect(x, sigTop, sigW, 39);
-                pdf.setFont('helvetica','bold'); pdf.setFontSize(6.4);
-                pdf.text(sig.title, x + sigW/2, sigTop + 4, {align:'center'});
-                if (sig.data && sig.data.startsWith('data:image/')) {
-                    try { pdf.addImage(sig.data, sig.data.startsWith('data:image/png')?'PNG':'JPEG', x+5, sigTop+6, sigW-10, 23, undefined, 'FAST'); } catch (_) {}
-                }
-                pdf.setDrawColor(60,70,80); pdf.line(x+4, sigTop+32, x+sigW-4, sigTop+32);
-                pdf.setFont('helvetica','normal'); pdf.setFontSize(6.2);
-                pdf.text(pdf.splitTextToSize(sig.name, sigW-6).slice(0,2), x+sigW/2, sigTop+36, {align:'center'});
-            });
-            y += 42;
-            pdf.setFont('helvetica','italic'); pdf.setFontSize(6); pdf.setTextColor(90,100,110);
-            pdf.text('Dokumen ini diterbitkan melalui MEDIX. Data dokumen tidak dapat diedit setelah disimpan.', left, y + 2);
-
-            if (!fitScale) {
-                const contentBottom = y + 8;
-                const requiredScale = Math.min(1, (pageH - (margin * 2)) / (contentBottom - margin));
-                // Jangan gagalkan pembukaan arsip hanya karena kontennya lebih padat.
-                // Skala vertikal adaptif mempertahankan lebar teks dan ukuran kertas F4;
-                // gunakan skala minimum agar dokumen tetap muat dalam satu halaman.
-                const archiveFitScale = Math.max(0.38, requiredScale);
-                return medixGenerateLkPdf(payload, documentId, archiveFitScale);
+            band(y,5,'Konfigurasi Alat                         Pemeriksaan Fisik                         Pemeriksaan Fungsi                         Deskripsi Pekerjaan');y+=5;
+            const col1=47,col2=47,col3=47,col4=C-col1-col2-col3;
+            const rows=Math.max(7,Math.min(9,Math.max(fisik.length,fungsi.length,tools.length,1)));
+            const u=payload.keluhan||'',p=payload.penyebab||'',cek=payload.pengecekan||'',sol=payload.solusi||'';
+            const uraian=[['Keluhan',u],['Pengecekan',cek],['Penyebab',p],['Solusi',sol]];
+            const urText=uraian.map(a=>a[0]+': '+text(a[1])).join('\n');
+            const blockH=rows*5.1;
+            for(let r=0;r<rows;r++){
+                const tool=tools[r],fi=fisik[r],fu=fungsi[r];
+                cell(L,y,col1,5.1,typeof tool==='string'?tool:(tool?.nama||''),{size:4.5});
+                cell(L+col1,y,col2,5.1,typeof fi==='string'?fi:(fi?.nama||''),{size:4.5});
+                cell(L+col1+col2,y,col3,5.1,typeof fu==='string'?fu:(fu?.nama||''),{size:4.5});
+                if(r===0)cell(L+col1+col2+col3,y,col4,blockH,urText,{size:5.0,maxLines:18,pad:2});
+                else { /* description block is one merged cell */ }
+                y+=5.1;
             }
-            // Footer dihilangkan agar tidak pernah menimpa tabel pemeriksaan kinerja.
-            pdf.internal.write('Q');
-            // Arsip LK adalah satu lembar F4. Buang halaman tambahan jika
-            // ada library/komponen eksternal yang tanpa sengaja menambah halaman.
-            while (pdf.getNumberOfPages() > 1) pdf.deletePage(pdf.getNumberOfPages());
+            // Performance matrix in the same wide horizontal position as the hospital sheet.
+            band(y,5,'Pemeriksaan Kinerja Alat');y+=5;
+            const pcols=[36,14,19,19,19,19,27,42],ph=['Parameter','Satuan','Nilai Setting','Nilai Terukur 1','Nilai Terukur 2','Nilai Terukur 3','Nilai Acuan','Baik / Tidak'];
+            let x=L;ph.forEach((v,i)=>{cell(x,y,pcols[i],5,v,{bold:true,size:4.5,align:'center',fill:pale});x+=pcols[i];});y+=5;
+            const pRows=Math.max(1,Math.min(7,pfa.length||6));
+            for(let r=0;r<pRows;r++){const a=pfa[r]||{};const vals=[a.nama||a.parameter||'',a.satuan||a.unit||'',a.setting||a.nilaiSetting||'',a.t1||a.nilaiTerukur1||'',a.t2||a.nilaiTerukur2||'',a.t3||a.nilaiTerukur3||'',a.acuan||a.nilaiAcuan||'',a.status||a.hasil||''];
+                x=L;vals.forEach((v,i)=>{cell(x,y,pcols[i],5.3,v,{size:4.4,align:i===0?'left':'center'});x+=pcols[i];});y+=5.3;}
+            // Daya, battery and preventive maintenance blocks.
+            const leftW=58,midW=48,rightW=C-leftW-midW;
+            cell(L,y,leftW,5,'Daya Alat',{bold:true,size:5});cell(L+leftW,y,midW,5,'Pemeriksaan kondisi Battery Internal',{bold:true,size:5});cell(L+leftW+midW,y,rightW,5,'Spesifikasi / Hasil ukur',{bold:true,size:5});y+=5;
+            cell(L,y,leftW,7,'Daya alat: '+text(listrik.powerVa)+' VA',{size:4.8});cell(L+leftW,y,midW,7,'Battery: '+text(listrik.batteryCondition),{size:4.8});cell(L+leftW+midW,y,rightW/2,7,'Terukur: '+text(listrik.batteryVdc),{size:4.6});cell(L+leftW+midW+rightW/2,y,rightW/2,7,'Acuan: '+text(listrik.batteryReference),{size:4.6});y+=7;
+            band(y,5,'Pemeliharaan Preventif');y+=5;
+            const pmLabels=[['Pembersihan Main Unit',pm.cleaning],['Pemeriksaan Aksesoris Alat',pm.accessories],['Pemantauan Fungsi Alat',pm.function],['Pemantauan Kinerja Alat',pm.performance],['Penggantian Consumable Part',pm.consumable],['Lubricating / Tightening',pm.lubrication]];
+            const pw=C/3;for(let r=0;r<2;r++)for(let c=0;c<3;c++){const a=pmLabels[r*3+c];cell(L+c*pw,y,pw,6,a[0]+'  '+(a[1]?'☒':'☐'),{size:4.6});}y+=12;
+            cell(L,y,C/3,6,'Stok Consumable: '+text(pm.stock),{size:4.6});cell(L+C/3,y,C/3,6,'Hasil Maintenance: '+text(pm.result),{size:4.6});cell(L+2*C/3,y,C/3,6,'Hasil: '+text(payload.hasilTunggal),{size:4.6});y+=6;
+            cell(L,y,C,5,'Rekomendasi Hasil Pekerjaan : '+text(pm.recommendation),{size:4.8});y+=5;
+            cell(L,y,C,5,'Catatan : '+text(pm.notes||payload.desc_kerja),{size:4.6});y+=5;
+            // Final result and three equal signature boxes.
+            const result=payload.hasilTunggal||pm.result||'-';
+            cell(L,y,C,6,'Hasil Pemeriksaan Akhir :  '+result,{bold:true,size:5.2});y+=6;
+            const sigTop=y,sigW=C/3,sigs=[
+                {title:'Teknisi Pelaksana',name:payload.teknisiTtd,data:payload.ttdTeknisi},
+                {title:'Kepala Ruangan / Petugas',name:payload.saksiTtd,data:payload.ttdUser},
+                {title:'Penanggung Jawab Alkes',name:payload.pjTtd,data:payload.ttdPJ}
+            ];
+            sigs.forEach((s,i)=>{const x=L+i*sigW;cell(x,sigTop,sigW,4,s.title,{bold:true,size:4.8,align:'center'});if(s.data&&s.data.startsWith('data:image/')){try{pdf.addImage(s.data,s.data.startsWith('data:image/png')?'PNG':'JPEG',x+7,sigTop+5,sigW-14,14,undefined,'FAST');}catch(_){}}cell(x,sigTop+19,sigW,7,s.name||'-',{size:4.8,align:'center'});});
+            const bottom=sigTop+26;
+            pdf.setFont('helvetica','italic');pdf.setFontSize(4.3);pdf.setTextColor(80,80,80);pdf.text('* Coret yang tidak perlu',L,bottom+3);
+            if(bottom>H-5) throw new Error('Layout LK melebihi batas halaman F4. Kurangi jumlah baris pemeriksaan kinerja.');
             return pdf.output('blob');
         }
 
