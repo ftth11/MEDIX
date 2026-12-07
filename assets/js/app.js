@@ -4252,7 +4252,7 @@ function renderMaintenanceHistory() {
             const cell=(x,y,w,h,value='',opts={})=>{
                 pdf.setDrawColor(...grid);pdf.setLineWidth(.18);
                 if(opts.fill){pdf.setFillColor(...opts.fill);pdf.rect(x,y,w,h,'FD');}else pdf.rect(x,y,w,h,'S');
-                const pad=opts.pad??1.1,align=opts.align||'left',raw=text(value);
+                const pad=opts.pad??1.1,align=opts.align||'left',raw=value===undefined||value===null?'':String(value);
                 let size=opts.size||5.4,lines=[];
                 const minSize=opts.minSize||3.25;
                 const maxTextH=Math.max(1.2,h-1.1);
@@ -4260,7 +4260,7 @@ function renderMaintenanceHistory() {
                 // Shrink-to-fit and wrap: never silently cut a line at the cell boundary.
                 for(let attempt=0;attempt<12;attempt++){
                     pdf.setFont('helvetica',opts.bold?'bold':'normal');pdf.setFontSize(size);
-                    lines=pdf.splitTextToSize(raw,maxWidth);
+                    lines=raw?pdf.splitTextToSize(raw,maxWidth):[];
                     const lineH=size*.42;
                     if(lines.length*lineH<=maxTextH || size<=minSize) break;
                     size=Math.max(minSize,size-.2);
@@ -4299,13 +4299,13 @@ function renderMaintenanceHistory() {
             assetRows.forEach((row,ri)=>{let x=L;row.forEach((it,ci)=>{const w=ri<2?(ci===0?C*.67:C*.33):widths[ci];cell(x,y,w,6,it[0]+': '+it[1],{size:4.9});x+=w;});y+=6;});
             // Form order: environment and tools first, matching the live worksheet.
             band(y,5,'Kondisi Lingkungan dan Alat Kerja Digunakan');y+=5;
-            const toolNames=tools.slice(0,16).map(a=>typeof a==='string'?a:(a.nama||a.name||'-')).filter(Boolean);
+            const toolNames=tools.map(a=>typeof a==='string'?a:(a.nama||a.name||'-')).filter(Boolean);
             cell(L,y,47,12,'Suhu Ruangan : '+text(payload.envSuhu)+' °C\nKelembaban : '+text(payload.envLembab)+' %',{size:5.0});
             cell(L+47,y,C-47,12,'Alat Kerja : '+(toolNames.length?toolNames.join('  |  '):'-'),{size:4.8,pad:2});
             y+=12;
             band(y,5,'Konfigurasi Alat                         Pemeriksaan Fisik                         Pemeriksaan Fungsi                         Deskripsi Pekerjaan');y+=5;
             const col1=47,col2=47,col3=47,col4=C-col1-col2-col3;
-            const rows=Math.max(7,Math.min(9,Math.max(fisik.length,fungsi.length,tools.length,1)));
+            const rows=Math.max(7,fisik.length,fungsi.length,tools.length,1);
             const u=payload.keluhan||'',p=payload.penyebab||'',cek=payload.pengecekan||'',sol=payload.solusi||'';
             const uraian=[['Keluhan',u],['Pengecekan',cek],['Penyebab',p],['Solusi',sol]];
             const urText=uraian.map(a=>a[0]+': '+text(a[1])).join('\n');
@@ -4323,7 +4323,7 @@ function renderMaintenanceHistory() {
             band(y,5,'Pemeriksaan Kinerja Alat');y+=5;
             const pcols=[32,12,18,18,18,18,28,46],ph=['Parameter','Satuan','Nilai Setting','Nilai Terukur 1','Nilai Terukur 2','Nilai Terukur 3','Nilai Acuan','Baik / Tidak'];
             let x=L;ph.forEach((v,i)=>{cell(x,y,pcols[i],5,v,{bold:true,size:4.5,align:'center',fill:pale});x+=pcols[i];});y+=5;
-            const pRows=Math.max(1,Math.min(7,pfa.length||6));
+            const pRows=Math.max(1,pfa.length||6);
             for(let r=0;r<pRows;r++){const a=pfa[r]||{};const vals=[a.nama||a.parameter||'',a.satuan||a.unit||'',a.setting||a.nilaiSetting||'',a.t1||a.nilaiTerukur1||'',a.t2||a.nilaiTerukur2||'',a.t3||a.nilaiTerukur3||'',a.acuan||a.nilaiAcuan||'',a.status||a.hasil||''];
                 x=L;vals.forEach((v,i)=>{cell(x,y,pcols[i],5.3,v,{size:4.4,align:i===0?'left':'center'});x+=pcols[i];});y+=5.3;}
             // Electrical inspection follows the performance table, in the same order as the input form.
@@ -4354,7 +4354,7 @@ function renderMaintenanceHistory() {
                 band(y,5,'Penggunaan BHP / Aksesoris');y+=5;
                 const bw=[55,55,30,20,30],bh=['BHP / Aksesoris','Nama Alkes','Jenis','Jumlah','Satuan'];
                 let bx=L;bh.forEach((v,i)=>{cell(bx,y,bw[i],5,v,{bold:true,size:4.6,align:'center',fill:pale});bx+=bw[i];});y+=5;
-                bhpRows.slice(0,4).forEach(item=>{
+                bhpRows.forEach(item=>{
                     const itemLabel=[item.namaItem||item.nama||item.itemName||'-',item.spesifikasi||item.specification||''].filter(Boolean).join(' - ');
                     const vals=[itemLabel,item.namaAlkes||'-',item.jenisItem||'-',text(item.qty),item.satuan||'-'];
                     bx=L;vals.forEach((v,i)=>{cell(bx,y,bw[i],5.5,v,{size:4.5,align:i===3||i===4?'center':'left'});bx+=bw[i];});y+=5.5;
