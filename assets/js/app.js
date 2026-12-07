@@ -7557,7 +7557,7 @@ function renderMaintenanceHistory() {
                 teknisiTtd:row?.teknisiTtd||'', saksiTtd:row?.saksiTtd||'', pjTtd:row?.pjTtd||'',
                 tglKalibrasi:row?.tglKalibrasi||'', tglExpKalibrasi:row?.tglExpKalibrasi||'',
                 bhpUsage:Array.isArray(row?.bhpUsage)?row.bhpUsage.map(u=>({
-                    namaItem:u?.namaItem||'',namaAlkes:u?.namaAlkes||'',jenisItem:u?.jenisItem||'',satuan:u?.satuan||'',qty:Number(u?.qty||0)
+                    namaItem:u?.namaItem||'',namaAlkes:u?.namaAlkes||'',jenisItem:u?.jenisItem||'',spesifikasi:u?.spesifikasi||'',satuan:u?.satuan||'',qty:Number(u?.qty||0)
                 })):[]
             };
         }
