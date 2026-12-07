@@ -4280,8 +4280,12 @@ function renderMaintenanceHistory() {
                 'dlk-env-lembab': record.envLembab || '-'
             };
             Object.entries(assetFields).forEach(([id, value]) => setValue(id, value));
-            const dateText = String(record.textTgl || '').replace(' ', 'T');
-            setValue('dlk-tgl', dateText.length === 10 ? dateText + 'T00:00' : dateText.slice(0,16));
+            const dateText = String(record.textTgl || '').trim();
+            const isoDate = dateText.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/);
+            const displayWorkTime = isoDate
+                ? isoDate[3] + '-' + isoDate[2] + '-' + isoDate[1] + (isoDate[4] ? ' ' + isoDate[4] + ':' + isoDate[5] : '')
+                : (dateText ? dateText.replace('T', ' ').slice(0, 16) : '-');
+            setValue('dlk-tgl', displayWorkTime);
             setChecked('input[name="dlk-jenis"]', record.jenisKerja || 'Inspection');
             setChecked('input[name="dlk-hasil-tunggal"]', record.hasilTunggal || 'Alat Berfungsi Dengan Baik');
             clone.querySelector('.lk-final-result-card')?.classList.add('text-center');
