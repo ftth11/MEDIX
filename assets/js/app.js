@@ -4334,24 +4334,34 @@ function renderMaintenanceHistory() {
             function drawListTable(title, items, showStatus = false) {
                 const colW = width / 3;
                 const maxRows = Math.max(1, Math.ceil(items.length / 3));
-                const rowH = 4.5;
-                pageBreak(maxRows * rowH + 12);
+                const rowHeights = Array.from({ length: maxRows }, (_, row) => {
+                    let maxLines = 1;
+                    for (let col = 0; col < 3; col++) {
+                        const item = items[row * 3 + col];
+                        if (!item) continue;
+                        const name = typeof item === 'string' ? item : item.nama || '-';
+                        const status = typeof item === 'object' ? (item.status || 'Baik') : '';
+                        pdf.setFont('helvetica', 'normal'); pdf.setFontSize(6.0);
+                        maxLines = Math.max(maxLines, Math.min(3, pdf.splitTextToSize(showStatus ? `${name} [${status || '-'}]` : String(name), colW - 3).length));
+                    }
+                    return Math.max(5, 2 + maxLines * 2.5);
+                });
+                pageBreak(rowHeights.reduce((a, b) => a + b, 0) + 12);
                 section(title);
-                for (let r = 0; r < maxRows; r++) {
+                rowHeights.forEach((rowH, r) => {
                     for (let c = 0; c < 3; c++) {
-                        const item = items[r * 3 + c];
-                        const x = left + c * colW;
+                        const item = items[r * 3 + c], x = left + c * colW;
                         pdf.setDrawColor(190, 198, 205); pdf.rect(x, y, colW, rowH);
                         if (item) {
                             const name = typeof item === 'string' ? item : item.nama || '-';
                             const status = typeof item === 'object' ? (item.status || 'Baik') : '';
-                            pdf.setFont('helvetica', 'normal'); pdf.setFontSize(6.2); pdf.setTextColor(...dark);
-                            const label = showStatus ? `${name}  [${status || '-'}]` : name;
-                            pdf.text(pdf.splitTextToSize(label, colW - 3).slice(0, 1), x + 1.5, y + 2.9);
+                            pdf.setFont('helvetica', 'normal'); pdf.setFontSize(6.0); pdf.setTextColor(...dark);
+                            const label = showStatus ? `${name} [${status || '-'}]` : String(name);
+                            pdf.text(pdf.splitTextToSize(label, colW - 3).slice(0, 3), x + 1.5, y + 2.5);
                         }
                     }
                     y += rowH;
-                }
+                });
                 y += 2;
             }
             function drawKeyValueSection(title, items, columns = 3) {
@@ -4505,16 +4515,19 @@ function renderMaintenanceHistory() {
 
             if (bhp.length) {
                 section('Penggunaan BHP / Aksesoris');
-                const bhpCols = [['Nama Item', 100], ['Jumlah', 25], ['Satuan', 25], ['Keterangan', 36]];
+                const bhpCols = [['Nama Item', 100], ['Jumlah', 25], ['Satuan', 25], ['Keterangan', 40]];
                 let xx = left;
                 pdf.setFillColor(242,245,248);
                 bhpCols.forEach(([label,w])=>{pdf.rect(xx,y,w,6,'FD');pdf.setFont('helvetica','bold');pdf.setFontSize(6);pdf.text(label,xx+2,y+4);xx+=w;});
                 y += 6;
                 bhp.forEach(item=>{
                     const vals=[item.namaItem||item.nama||item.itemName||'-',String(item.qty??'-'),item.satuan||'-',item.keterangan||'-'];
-                    pageBreak(7); let x=left;
-                    vals.forEach((v,i)=>{pdf.rect(x,y,bhpCols[i][1],6);pdf.setFont('helvetica','normal');pdf.setFontSize(6);pdf.text(pdf.splitTextToSize(String(v),bhpCols[i][1]-3).slice(0,1),x+1.5,y+4);x+=bhpCols[i][1];});
-                    y+=6;
+                    pdf.setFont('helvetica','normal'); pdf.setFontSize(6);
+                    const lines=vals.map((v,i)=>pdf.splitTextToSize(String(v),bhpCols[i][1]-3));
+                    const rowH=Math.max(6,Math.min(15,Math.max(...lines.map(v=>v.length))*2.7+2));
+                    pageBreak(rowH+2); let x=left;
+                    vals.forEach((v,i)=>{pdf.rect(x,y,bhpCols[i][1],rowH);pdf.setFont('helvetica','normal');pdf.setFontSize(6);pdf.text(lines[i].slice(0,4),x+1.5,y+2.8);x+=bhpCols[i][1];});
+                    y+=rowH;
                 });
                 y+=3;
             }
