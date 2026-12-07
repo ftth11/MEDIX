@@ -4248,9 +4248,11 @@ function renderMaintenanceHistory() {
             const fitScale = Number(_fitScale) || 0;
             if (fitScale) {
                 const scaleFactor = pdf.internal.scaleFactor || (72 / 25.4);
-                // Pertahankan lebar asli 190 mm agar margin kiri/kanan tetap tepat 10 mm.
-                // Penyesuaian hanya pada tinggi konten, dengan titik awal tetap di margin atas 10 mm.
-                const shiftY = margin * scaleFactor * (1 - fitScale);
+                // PDF memakai origin koordinat di kiri-bawah. Agar konten tetap
+                // berawal 10 mm dari tepi atas setelah skala vertikal diterapkan,
+                // translasi dihitung dari tinggi area cetak (330 - 10 mm),
+                // bukan dari margin atas. requiredScale menjaga margin bawah 10 mm.
+                const shiftY = (pageH - margin) * scaleFactor * (1 - fitScale);
                 pdf.internal.write('q');
                 pdf.internal.write(`1 0 0 ${fitScale} 0 ${shiftY} cm`);
             }
