@@ -4535,10 +4535,11 @@ function renderMaintenanceHistory() {
             if (!fitScale) {
                 const contentBottom = y + 8;
                 const requiredScale = Math.min(1, (pageH - (margin * 2)) / (contentBottom - margin));
-                if (requiredScale < 0.72) {
-                    throw new Error('Isi LK terlalu panjang untuk satu halaman F4 dengan ukuran teks yang tetap terbaca. Ringkas uraian atau kurangi baris parameter sebelum menyimpan.');
-                }
-                return medixGenerateLkPdf(payload, documentId, requiredScale);
+                // Jangan gagalkan pembukaan arsip hanya karena kontennya lebih padat.
+                // Skala vertikal adaptif mempertahankan lebar teks dan ukuran kertas F4;
+                // gunakan skala minimum agar dokumen tetap muat dalam satu halaman.
+                const archiveFitScale = Math.max(0.38, requiredScale);
+                return medixGenerateLkPdf(payload, documentId, archiveFitScale);
             }
             footer();
             pdf.internal.write('Q');
