@@ -311,10 +311,10 @@ else pass('Panel upload dan pratinjau hasil ekstraksi PDF LK lama tersedia');
 if (!lkApp.includes('async function medixReadLegacyLkPdf') || !lkApp.includes('pdfjsLib.getDocument') || !lkApp.includes('medixCopyLegacyLkText')) fail('Ekstraksi teks PDF LK lama belum tersedia');
 else pass('Ekstraksi teks PDF LK lama berjalan lokal dan hasilnya dapat disalin');
 if (!lkHtml.includes('medixApplyLegacyLkDraft') || !lkApp.includes('function medixParseLegacyLkDraft') || !lkApp.includes('function medixApplyLegacyLkDraft')) fail('Pemetaan hasil PDF ke formulir LK belum tersedia');
+else pass('Pemetaan PDF mengisi kolom uraian/tanggal/lingkungan dengan tinjauan manual dan tanpa mengubah master aset');
 const lkPdfLayout = lkApp.slice(lkApp.indexOf('async function medixGenerateLkPdf'), lkApp.indexOf('async function medixOpenLKPdf'));
 if (!lkPdfLayout.includes('Pemerintah Kota Bekasi') || !lkPdfLayout.includes('Pemeriksaan Kinerja Alat') || !lkPdfLayout.includes('Kepala Ruangan / Petugas') || !lkPdfLayout.includes('format:[210,330]')) fail('Template PDF LK belum mengikuti struktur formulir RS F4');
 else pass('Template PDF LK memakai grid satu halaman F4 dengan struktur formulir rumah sakit');
-else pass('Pemetaan PDF mengisi kolom uraian/tanggal/lingkungan dengan tinjauan manual dan tanpa mengubah master aset');
 if (!lkHtml.includes('Tidak ada data yang disimpan otomatis') || !lkHtml.includes('tinjau teksnya')) fail('Peringatan tinjau manual sebelum migrasi belum tersedia');
 else pass('Migrasi LK lama tidak menyimpan atau menimpa data secara otomatis');
 
