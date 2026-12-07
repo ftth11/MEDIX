@@ -5599,7 +5599,7 @@ function renderMaintenanceHistory() {
             combinedLk.forEach(lk => { 
                 const a = dataAlat.find(i => i.id == lk.alatId) || { nama: 'Alat Medis', tipe: '-' }; 
                 docs.push({
-                    id: lk.id, namaAlat: a.nama, seri: a.seri || a.tipe || '-', jenis: lk.jenisKerja, lkNo: lk.noLk,
+                    id: lk.id, namaAlat: a.nama, seri: a.seri || a.tipe || '-', jenis: lk.jenisKerja || 'Lembar Kerja', lkNo: lk.noLk, teknisiTtd: lk.teknisiTtd || '',
                     tgl: lk.textTgl || (lk.tgl ? lk.tgl.substring(0,16) : '-'),
                     desc: `No LK: ${lk.noLk} | Teknisi: ${lk.teknisiTtd || '-'}`,
                     file: lk.fileData || lk.id, fileType: lk.fileType || 'application/pdf',
@@ -5649,14 +5649,22 @@ function renderMaintenanceHistory() {
         
                 let formatTglDokumen = d.tgl ? String(d.tgl).replace('T', ' ') : '-';
         
+                const jenisText=String(d.jenis||'Dokumen');
+                const hasilText=String(d.hasil||'Tersedia');
+                const statusBaik=hasilText.includes('Baik')||hasilText==='Laik'||hasilText==='Tersedia';
+                const namaText=escBHP(d.namaAlat||'Alat Medis');
+                const seriText=escBHP(d.seri||'-');
+                const noLkText=escBHP(d.lkNo||'');
+                const descText=escBHP(d.desc||'-');
+                const jenisClass=jenisText.includes('Kalibrasi')?'doc-kind-calibration':jenisText.includes('SOP')?'doc-kind-sop':jenisText.includes('Laporan')?'doc-kind-ticket':'doc-kind-lk';
                 return `
-                    <tr class="border-b border-slate-100 hover:bg-slate-50 text-slate-700">
-                        <td class="p-4"><b>${d.namaAlat}</b><br><span class="text-[10px] text-slate-500 font-mono">SN: ${d.seri}</span></td>
-                        <td class="p-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${d.jenis.includes('Kalibrasi')?'bg-amber-50 text-amber-700 border border-amber-200':d.jenis.includes('SOP')?'bg-cyan-50 text-cyan-700 border border-cyan-200':d.jenis.includes('Laporan')?'bg-rose-50 text-rose-700 border border-rose-200':'bg-indigo-50 text-indigo-700 border border-indigo-200'}">${d.jenis}</span></td>
-                        <td class="p-4 font-mono text-[11px]">${formatTglDokumen}</td>
-                        <td class="p-4 text-slate-600 max-w-xs truncate">${d.desc}</td>
-                        <td class="p-4 text-center"><div class="inline-flex rounded-lg shadow-sm border border-slate-200">${tombolLihat}${tombolAksiHapus}</div></td>
-                        <td class="p-4"><span class="px-2 py-0.5 rounded font-bold text-[10px] ${d.hasil.includes('Baik')||d.hasil==='Laik'||d.hasil==='Tersedia'?'bg-emerald-50 text-emerald-700 border border-emerald-200':'bg-rose-50 text-rose-700 border border-rose-200'}">${d.hasil}</span></td>
+                    <tr class="mx-doc-history-row">
+                        <td><span class="doc-main-value">${namaText}</span><span class="doc-sub-value">No. Seri: ${seriText}</span></td>
+                        <td><span class="doc-kind ${jenisClass}">${escBHP(jenisText)}</span>${noLkText?'<span class="doc-sub-value">No. LK: '+noLkText+'</span>':''}</td>
+                        <td><span class="doc-main-value">${escBHP(formatTglDokumen)}</span></td>
+                        <td><span class="doc-main-value">${escBHP(d.teknisiTtd||'')}</span><span class="doc-sub-value">${descText}</span></td>
+                        <td class="text-center"><div class="doc-action-group">${tombolLihat}${tombolAksiHapus}</div></td>
+                        <td><span class="doc-status ${statusBaik?'doc-status-good':'doc-status-review'}">${escBHP(hasilText)}</span></td>
                     </tr>
                 `;
             }).join('');
