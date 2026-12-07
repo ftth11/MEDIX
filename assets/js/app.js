@@ -8657,7 +8657,7 @@ function medixParseLegacyLkDraft(raw) {
         const names = labels.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
         const re = new RegExp('(?:^|\\n)\\s*(?:' + names + ')\\s*[:：-]\\s*([\\s\\S]*?)(?=\\n\\s*(?:No\\.?\\s*LK|Tanggal|Tgl\\.?|Waktu|Jenis|Hasil|Keluhan|Penyebab|Pengecekan|Pemeriksaan|Solusi|Suhu|Kelembaban|Kelembapan|Teknisi|Nama Teknisi|$)|$)', 'i');
         const m = text.match(re);
-        return m ? m[1].trim().replace(/\\n{2,}/g, '\\n') : '';
+        return m ? m[1].trim().replace(/\n{2,}/g, '\n') : '';
     };
     const dateMatch = text.match(/(?:Tanggal|Tgl\.?|Waktu Pengerjaan)\s*[:：-]?\s*(\d{1,2}[/-]\d{1,2}[/-]\d{4}|\d{4}-\d{2}-\d{2})(?:\s+(\d{1,2}:\d{2}))?/i);
     let dateValue = '';
@@ -8673,7 +8673,7 @@ function medixParseLegacyLkDraft(raw) {
     }
     const numberAfter = (labels) => {
         const value = get(labels);
-        const m = value.match(/-?\\d+(?:[.,]\\d+)?/);
+        const m = value.match(/-?\d+(?:[.,]\d+)?/);
         return m ? m[0].replace(',', '.') : '';
     };
     return {
