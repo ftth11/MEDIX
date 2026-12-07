@@ -4744,3 +4744,59 @@ body.dark-mode .placeholder-slate-500::placeholder {
   #area-lembar-kerja-resmi .lk-uraian-structured { grid-template-columns:1fr; }
   #area-lembar-kerja-resmi .lk-work-check-grid { grid-template-columns:1fr; }
 }
+
+
+/* LK metadata: nomor dokumen dan waktu pengerjaan berada pada dua kolom rapi. */
+#area-lembar-kerja-resmi .lk-document-meta{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  align-items:center!important;
+  justify-items:center!important;
+  gap:14px!important;
+  width:100%!important;
+  margin:3px auto 5px!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:10px!important;
+  line-height:1.25!important;
+  font-weight:600!important;
+  color:#1f2937!important;
+}
+#area-lembar-kerja-resmi .lk-document-meta-item{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  min-width:0!important;
+  margin:0!important;
+  white-space:nowrap!important;
+  font-family:inherit!important;
+  font-size:inherit!important;
+  line-height:inherit!important;
+}
+#area-lembar-kerja-resmi .lk-document-meta-item input{
+  display:inline-block!important;
+  flex:0 1 auto!important;
+  width:150px!important;
+  min-width:0!important;
+  max-width:150px!important;
+  height:18px!important;
+  margin:0!important;
+  padding:1px 3px!important;
+  border:0!important;
+  border-bottom:1px solid #475569!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#111827!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:10px!important;
+  font-weight:700!important;
+  line-height:1.2!important;
+  text-align:center!important;
+  box-shadow:none!important;
+}
+#area-lembar-kerja-resmi .lk-document-meta-item #dlk-no{width:145px!important;max-width:145px!important}
+#area-lembar-kerja-resmi .lk-document-meta-item #dlk-tgl{width:155px!important;max-width:155px!important}
+@media(max-width:560px){
+  #area-lembar-kerja-resmi .lk-document-meta{grid-template-columns:minmax(0,1fr)!important;gap:5px!important}
+  #area-lembar-kerja-resmi .lk-document-meta-item{justify-content:flex-start!important}
+}
