@@ -4297,21 +4297,12 @@ function renderMaintenanceHistory() {
             ];
             const widths=[C*.5,C*.25,C*.25];
             assetRows.forEach((row,ri)=>{let x=L;row.forEach((it,ci)=>{const w=ri<2?(ci===0?C*.67:C*.33):widths[ci];cell(x,y,w,6,it[0]+': '+it[1],{size:4.9});x+=w;});y+=6;});
-            // Top half: environment, tool checklist, backup supply and electrical safety.
-            const top=y;band(y,5,'Kondisi Lingkungan');y+=5;
-            cell(L,y,47,11,'Suhu Ruangan : '+text(payload.envSuhu)+' °C\nKelembaban : '+text(payload.envLembab)+' %',{size:5.1}); 
-            cell(L+47,y,58,11,'Alat Kerja yang Digunakan',{bold:true,size:5.0});
-            cell(L+105,y,100,11,'Penggunaan Listrik Cadangan  |  Pemeriksaan Keselamatan',{bold:true,size:5.0});
-            y+=11;
-            const toolNames=tools.slice(0,10).map(a=>typeof a==='string'?a:(a.nama||'-'));
-            for(let r=0;r<4;r++){
-                cell(L,y,47,5,r===0?'Suhu / Kelembapan':r===1?'Listrik Cadangan: '+text(listrik.backupPower):'', {size:4.4});
-                for(let c=0;c<4;c++){const idx=r*4+c;cell(L+47+c*14.5,y,14.5,5,toolNames[idx]||'',{size:4.1});}
-                const labels=['Tegangan L-N','Tegangan L-G','Tegangan N-G','Grounding','Tahanan Isolasi','Tahanan Kabel Power','Arus Bocor Alat','Arus Bocor Elektroda','Daya Alat (VA)','Kebersihan','Kondisi Battery','Tegangan Battery (VDC)','Acuan Battery',''];
-                const vals=[listrik.voltageLN,listrik.voltageLG,listrik.voltageNG,listrik.grounding,listrik.insulationResistance,listrik.powerResistance,listrik.leakCurrent,listrik.leakElectrode,listrik.powerVa,listrik.cleanliness,listrik.batteryCondition,listrik.batteryVdc,listrik.batteryReference,''];
-                const idx=r*4;for(let c=0;c<4;c++)cell(L+105+c*25,y,25,5,labels[idx+c]?labels[idx+c]+': '+text(vals[idx+c]):'',{size:4.0});
-                y+=5;
-            }
+            // Form order: environment and tools first, matching the live worksheet.
+            band(y,5,'Kondisi Lingkungan dan Alat Kerja Digunakan');y+=5;
+            const toolNames=tools.slice(0,16).map(a=>typeof a==='string'?a:(a.nama||a.name||'-')).filter(Boolean);
+            cell(L,y,47,12,'Suhu Ruangan : '+text(payload.envSuhu)+' °C\nKelembaban : '+text(payload.envLembab)+' %',{size:5.0});
+            cell(L+47,y,C-47,12,'Alat Kerja : '+(toolNames.length?toolNames.join('  |  '):'-'),{size:4.8,pad:2});
+            y+=12;
             band(y,5,'Konfigurasi Alat                         Pemeriksaan Fisik                         Pemeriksaan Fungsi                         Deskripsi Pekerjaan');y+=5;
             const col1=47,col2=47,col3=47,col4=C-col1-col2-col3;
             const rows=Math.max(7,Math.min(9,Math.max(fisik.length,fungsi.length,tools.length,1)));
@@ -4335,6 +4326,18 @@ function renderMaintenanceHistory() {
             const pRows=Math.max(1,Math.min(7,pfa.length||6));
             for(let r=0;r<pRows;r++){const a=pfa[r]||{};const vals=[a.nama||a.parameter||'',a.satuan||a.unit||'',a.setting||a.nilaiSetting||'',a.t1||a.nilaiTerukur1||'',a.t2||a.nilaiTerukur2||'',a.t3||a.nilaiTerukur3||'',a.acuan||a.nilaiAcuan||'',a.status||a.hasil||''];
                 x=L;vals.forEach((v,i)=>{cell(x,y,pcols[i],5.3,v,{size:4.4,align:i===0?'left':'center'});x+=pcols[i];});y+=5.3;}
+            // Electrical inspection follows the performance table, in the same order as the input form.
+            band(y,5,'Pemeriksaan Listrik dan Keselamatan');y+=5;
+            const safety=[
+                ['Sumber listrik cadangan',listrik.backupPower],['Tegangan L-N (V)',listrik.voltageLN],
+                ['Tegangan L-G (V)',listrik.voltageLG],['Tegangan N-G (V)',listrik.voltageNG],
+                ['Grounding (Ohm)',listrik.grounding],['Tahanan isolasi (MΩ)',listrik.insulationResistance],
+                ['Tahanan kabel power (MΩ)',listrik.powerResistance],['Arus bocor peralatan (µA)',listrik.leakCurrent],
+                ['Arus bocor elektroda (µA)',listrik.leakElectrode],['Kondisi kebersihan',listrik.cleanliness]
+            ];
+            const sw=C/4;
+            safety.forEach((item,i)=>{const xx=L+(i%4)*sw,yy=y+Math.floor(i/4)*6;cell(xx,yy,sw,6,item[0]+' : '+text(item[1]),{size:4.35,pad:.9});});
+            y+=3*6;
             // Daya, battery and preventive maintenance blocks.
             const leftW=58,midW=48,rightW=C-leftW-midW;
             cell(L,y,leftW,5,'Daya Alat',{bold:true,size:5});cell(L+leftW,y,midW,5,'Pemeriksaan kondisi Battery Internal',{bold:true,size:5});cell(L+leftW+midW,y,rightW,5,'Spesifikasi / Hasil ukur',{bold:true,size:5});y+=5;
