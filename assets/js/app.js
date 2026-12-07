@@ -4344,7 +4344,8 @@ function renderMaintenanceHistory() {
                 const bw=[55,55,30,20,30],bh=['BHP / Aksesoris','Nama Alkes','Jenis','Jumlah','Satuan'];
                 let bx=L;bh.forEach((v,i)=>{cell(bx,y,bw[i],5,v,{bold:true,size:4.6,align:'center',fill:pale});bx+=bw[i];});y+=5;
                 bhpRows.slice(0,4).forEach(item=>{
-                    const itemLabel=[item.namaItem||item.nama||item.itemName||'-',item.spesifikasi||item.specification||''].filter(Boolean).join(' - ');\n                    const vals=[itemLabel,item.namaAlkes||'-',item.jenisItem||'-',text(item.qty),item.satuan||'-'];
+                    const itemLabel=[item.namaItem||item.nama||item.itemName||'-',item.spesifikasi||item.specification||''].filter(Boolean).join(' - ');
+                    const vals=[itemLabel,item.namaAlkes||'-',item.jenisItem||'-',text(item.qty),item.satuan||'-'];
                     bx=L;vals.forEach((v,i)=>{cell(bx,y,bw[i],5.5,v,{size:4.5,align:i===3||i===4?'center':'left'});bx+=bw[i];});y+=5.5;
                 });
             }
