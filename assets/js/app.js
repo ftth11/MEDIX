@@ -4356,20 +4356,39 @@ function renderMaintenanceHistory() {
             }
             function drawKeyValueSection(title, items, columns = 3) {
                 const rows = Math.max(1, Math.ceil(items.length / columns));
-                const rowH = 8;
-                pageBreak(rows * rowH + 12);
-                section(title);
                 const colW = width / columns;
-                items.forEach((item, index) => {
-                    const row = Math.floor(index / columns), col = index % columns;
-                    const x = left + col * colW, yy = y + row * rowH;
-                    pdf.setDrawColor(190,198,205); pdf.rect(x, yy, colW, rowH);
-                    pdf.setFont('helvetica','bold'); pdf.setFontSize(5.8); pdf.setTextColor(70,80,90);
-                    pdf.text(String(item[0]), x + 1.5, yy + 2.8);
-                    pdf.setFont('helvetica','normal'); pdf.setFontSize(6.7); pdf.setTextColor(...dark);
-                    pdf.text(pdf.splitTextToSize(String(item[1] || '-'), colW - 3).slice(0,1), x + 1.5, yy + 6.1);
+                const rowHeights = Array.from({ length: rows }, (_, row) => {
+                    let maxLines = 1;
+                    for (let col = 0; col < columns; col++) {
+                        const item = items[row * columns + col];
+                        if (!item) continue;
+                        pdf.setFont('helvetica', 'bold'); pdf.setFontSize(5.8);
+                        const labelLines = pdf.splitTextToSize(String(item[0]), colW - 3).length;
+                        pdf.setFont('helvetica', 'normal'); pdf.setFontSize(6.4);
+                        const valueLines = pdf.splitTextToSize(String(item[1] || '-'), colW - 3).length;
+                        maxLines = Math.max(maxLines, Math.min(3, labelLines) + Math.min(3, valueLines));
+                    }
+                    return Math.max(9, 2.5 + maxLines * 2.5);
                 });
-                y += rows * rowH + 2;
+                pageBreak(rowHeights.reduce((a, b) => a + b, 0) + 12);
+                section(title);
+                let rowY = y;
+                rowHeights.forEach((rowH, row) => {
+                    for (let col = 0; col < columns; col++) {
+                        const item = items[row * columns + col];
+                        if (!item) continue;
+                        const x = left + col * colW;
+                        pdf.setDrawColor(190,198,205); pdf.rect(x, rowY, colW, rowH);
+                        pdf.setFont('helvetica','bold'); pdf.setFontSize(5.8); pdf.setTextColor(70,80,90);
+                        const labelLines = pdf.splitTextToSize(String(item[0]), colW - 3).slice(0, 3);
+                        pdf.text(labelLines, x + 1.5, rowY + 2.5);
+                        pdf.setFont('helvetica','normal'); pdf.setFontSize(6.4); pdf.setTextColor(...dark);
+                        const valueLines = pdf.splitTextToSize(String(item[1] || '-'), colW - 3).slice(0, 3);
+                        pdf.text(valueLines, x + 1.5, rowY + 2.5 + labelLines.length * 2.5);
+                    }
+                    rowY += rowH;
+                });
+                y = rowY + 2;
             }
 
             function drawWrappedField(label, value, x, fieldY, w) {
@@ -4445,8 +4464,8 @@ function renderMaintenanceHistory() {
 
             section('Pemeriksaan Kinerja Alat');
             const cols = [
-                ['Parameter', 48], ['Satuan', 17], ['Setting', 20], ['Ukur 1', 20],
-                ['Ukur 2', 20], ['Ukur 3', 20], ['Acuan', 28], ['Hasil', 21]
+                ['Parameter', 46], ['Satuan', 16], ['Setting', 19], ['Ukur 1', 19],
+                ['Ukur 2', 19], ['Ukur 3', 19], ['Acuan', 27], ['Hasil', 25]
             ];
             let cx = left;
             pdf.setFillColor(242, 245, 248); pdf.setDrawColor(...lineColor);
@@ -4486,7 +4505,7 @@ function renderMaintenanceHistory() {
 
             if (bhp.length) {
                 section('Penggunaan BHP / Aksesoris');
-                const bhpCols = [['Nama Item', 105], ['Jumlah', 25], ['Satuan', 25], ['Keterangan', 39]];
+                const bhpCols = [['Nama Item', 100], ['Jumlah', 25], ['Satuan', 25], ['Keterangan', 36]];
                 let xx = left;
                 pdf.setFillColor(242,245,248);
                 bhpCols.forEach(([label,w])=>{pdf.rect(xx,y,w,6,'FD');pdf.setFont('helvetica','bold');pdf.setFontSize(6);pdf.text(label,xx+2,y+4);xx+=w;});
