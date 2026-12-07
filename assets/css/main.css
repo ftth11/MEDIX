@@ -4700,3 +4700,47 @@ body.dark-mode .placeholder-slate-500::placeholder {
     color: #17212b !important;
   }
 }
+
+
+/* LK worksheet alignment: input controls follow the same compact ruled-table geometry as the F4 output. */
+#area-lembar-kerja-resmi .lk-info-top-card,
+#area-lembar-kerja-resmi .lk-work-check-card,
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper,
+#area-lembar-kerja-resmi .lk-pfa-card,
+#area-lembar-kerja-resmi .lk-reference-card,
+#area-lembar-kerja-resmi .lk-bhp-usage-card,
+#area-lembar-kerja-resmi .lk-signature-card {
+  border: 1px solid #9aa6b2 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#area-lembar-kerja-resmi .lk-info-top-card { padding: 6px !important; }
+#area-lembar-kerja-resmi .lk-work-check-grid { gap: 0 !important; border: 1px solid #9aa6b2; }
+#area-lembar-kerja-resmi .lk-work-check-card { border-right: 1px solid #c5cdd5 !important; }
+#area-lembar-kerja-resmi .lk-uraian-structured {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 6px 10px;
+}
+#area-lembar-kerja-resmi .lk-uraian-field { min-width:0; border-bottom:1px solid #c5cdd5; padding:4px 2px; }
+#area-lembar-kerja-resmi .lk-uraian-field label {
+  display:block; color:#334155; font-size:9px; font-weight:800; margin-bottom:2px;
+}
+#area-lembar-kerja-resmi .lk-uraian-field textarea {
+  display:block; width:100%; min-height:42px; resize:vertical; border:0;
+  border-bottom:1px solid #d5dce3; border-radius:0; padding:3px;
+  color:#17212b; background:#fff; font-size:10px; line-height:1.35;
+}
+#area-lembar-kerja-resmi .lk-reference-grid label,
+#area-lembar-kerja-resmi .lk-reference-check-grid label {
+  border-bottom:1px solid #d5dce3; padding:4px 5px; min-width:0;
+}
+#area-lembar-kerja-resmi .lk-pfa-head { border-bottom:1px solid #9aa6b2; }
+#area-lembar-kerja-resmi .lk-bhp-usage-card > div:first-child {
+  border-bottom:1px solid #9aa6b2 !important; background:#e9eef2 !important;
+}
+#area-lembar-kerja-resmi .lk-bhp-row { border-bottom:1px solid #d5dce3; border-radius:0 !important; }
+@media(max-width:767px) {
+  #area-lembar-kerja-resmi .lk-uraian-structured { grid-template-columns:1fr; }
+  #area-lembar-kerja-resmi .lk-work-check-grid { grid-template-columns:1fr; }
+}
