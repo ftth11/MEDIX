@@ -4292,12 +4292,12 @@ function renderMaintenanceHistory() {
             cell(L+105,y,100,11,'Penggunaan Listrik Cadangan  |  Pemeriksaan Keselamatan',{bold:true,size:5.0});
             y+=11;
             const toolNames=tools.slice(0,10).map(a=>typeof a==='string'?a:(a.nama||'-'));
-            for(let r=0;r<2;r++){
-                cell(L,y,47,5,r===0?'Suhu / Kelembapan':'Listrik Cadangan: '+text(listrik.backupPower), {size:4.4});
+            for(let r=0;r<4;r++){
+                cell(L,y,47,5,r===0?'Suhu / Kelembapan':r===1?'Listrik Cadangan: '+text(listrik.backupPower):'', {size:4.4});
                 for(let c=0;c<4;c++){const idx=r*4+c;cell(L+47+c*14.5,y,14.5,5,toolNames[idx]||'',{size:4.1});}
-                const labels=['Tegangan L-N','Tegangan L-G','Tegangan N-G','Grounding','Tahanan Isolasi','Tahanan Kabel Power','Arus Bocor Alat','Arus Bocor Elektroda'];
-                const vals=[listrik.voltageLN,listrik.voltageLG,listrik.voltageNG,listrik.grounding,listrik.insulationResistance,listrik.powerResistance,listrik.leakCurrent,listrik.leakElectrode];
-                const idx=r*4;for(let c=0;c<4;c++)cell(L+105+c*25,y,25,5,labels[idx+c]+': '+text(vals[idx+c]),{size:4.1});
+                const labels=['Tegangan L-N','Tegangan L-G','Tegangan N-G','Grounding','Tahanan Isolasi','Tahanan Kabel Power','Arus Bocor Alat','Arus Bocor Elektroda','Daya Alat (VA)','Kebersihan','Kondisi Battery','Tegangan Battery (VDC)','Acuan Battery',''];
+                const vals=[listrik.voltageLN,listrik.voltageLG,listrik.voltageNG,listrik.grounding,listrik.insulationResistance,listrik.powerResistance,listrik.leakCurrent,listrik.leakElectrode,listrik.powerVa,listrik.cleanliness,listrik.batteryCondition,listrik.batteryVdc,listrik.batteryReference,''];
+                const idx=r*4;for(let c=0;c<4;c++)cell(L+105+c*25,y,25,5,labels[idx+c]?labels[idx+c]+': '+text(vals[idx+c]):'',{size:4.0});
                 y+=5;
             }
             band(y,5,'Konfigurasi Alat                         Pemeriksaan Fisik                         Pemeriksaan Fungsi                         Deskripsi Pekerjaan');y+=5;
