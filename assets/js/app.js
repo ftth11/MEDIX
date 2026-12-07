@@ -4504,20 +4504,35 @@ function renderMaintenanceHistory() {
             y += 6;
             const pfaRows = pfa.length ? pfa : [{ nama: 'Belum ada data pemeriksaan', satuan: '', setting: '', t1: '', t2: '', t3: '', acuan: '', status: '' }];
             pfaRows.forEach(row => {
-                const vals = [row.nama || '-', row.satuan || '-', row.setting || '-', row.t1 || '-', row.t2 || '-', row.t3 || '-', row.acuan || '-', row.status || '-'];
-                const heights = vals.map((v, i) => pdf.splitTextToSize(String(v), cols[i][1] - 3).length);
-                const rh = Math.max(6, Math.min(15, Math.max(...heights) * 2.7 + 2));
+                const vals = [
+                    row.nama || row.parameter || '-',
+                    row.satuan || row.unit || '-',
+                    row.setting || row.nilaiSetting || '-',
+                    row.t1 || row.nilaiTerukur1 || '-',
+                    row.t2 || row.nilaiTerukur2 || '-',
+                    row.t3 || row.nilaiTerukur3 || '-',
+                    row.acuan || row.nilaiAcuan || '-',
+                    row.status || row.hasil || '-'
+                ];
+                const cellLines = vals.map((v, i) => pdf.splitTextToSize(String(v), cols[i][1] - 4).slice(0, 4));
+                const maxLines = Math.max(1, ...cellLines.map(lines => lines.length));
+                const rh = Math.max(7, Math.min(16, maxLines * 2.7 + 3));
                 let xx = left;
                 vals.forEach((v, i) => {
                     const colW = cols[i][1];
-                    // Isi sel digambar terpisah dari garis agar tidak mewarisi
-                    // warna fill gelap dari elemen PDF sebelumnya.
-                    pdf.setFillColor(255, 255, 255); pdf.rect(xx, y, colW, rh, 'F');
-                    pdf.setDrawColor(190, 198, 205); pdf.rect(xx, y, colW, rh, 'S');
-                    pdf.setFont('helvetica', 'normal'); pdf.setFontSize(5.7); pdf.setTextColor(25, 38, 52);
-                    const lines = pdf.splitTextToSize(String(v), colW - 3).slice(0, 4);
+                    // Set warna isi dan teks pada setiap sel untuk mencegah
+                    // pewarisan fill hitam dari elemen sebelumnya.
+                    pdf.setFillColor(255, 255, 255);
+                    pdf.rect(xx, y, colW, rh, 'F');
+                    pdf.setDrawColor(190, 198, 205);
+                    pdf.rect(xx, y, colW, rh, 'S');
+                    pdf.setFont('helvetica', 'normal');
+                    pdf.setFontSize(5.7);
+                    pdf.setTextColor(25, 38, 52);
+                    const lines = cellLines[i];
+                    const textY = y + Math.max(2.8, (rh - lines.length * 2.7) / 2 + 2.2);
                     const centered = i > 0;
-                    pdf.text(lines, centered ? xx + colW/2 : xx + 1.5, y + 2.8, centered ? { align: 'center' } : {});
+                    pdf.text(lines, centered ? xx + colW / 2 : xx + 1.5, textY, centered ? { align: 'center' } : {});
                     xx += colW;
                 });
                 y += rh;
@@ -4560,8 +4575,10 @@ function renderMaintenanceHistory() {
                 });
                 y += 6;
                 bhp.forEach(item => {
+                    const itemName = item.namaItem || item.nama || item.itemName || '-';
+                    const specification = item.spesifikasi || item.specification || '';
                     const vals = [
-                        item.namaItem || item.nama || item.itemName || '-',
+                        itemName,
                         item.namaAlkes || '-',
                         item.jenisItem || '-',
                         String(item.qty ?? '-'),
@@ -4570,7 +4587,8 @@ function renderMaintenanceHistory() {
                     pdf.setFont('helvetica', 'normal');
                     pdf.setFontSize(5.8);
                     const lines = vals.map((v, i) => pdf.splitTextToSize(String(v), bhpCols[i][1] - 4));
-                    const rowH = Math.max(7, Math.min(18, Math.max(...lines.map(v => v.length)) * 2.7 + 3));
+                    if (specification) lines[0].push(...pdf.splitTextToSize(String(specification), bhpCols[0][1] - 4).slice(0, 2));
+                    const rowH = Math.max(7, Math.min(20, Math.max(...lines.map(v => v.length)) * 2.7 + 3));
                     pageBreak(rowH + 2);
                     let x = left;
                     vals.forEach((v, i) => {
@@ -4583,7 +4601,8 @@ function renderMaintenanceHistory() {
                         pdf.setFontSize(5.8);
                         pdf.setTextColor(25, 38, 52);
                         const centered = i === 3 || i === 4;
-                        pdf.text(lines[i].slice(0, 5), centered ? x + colW / 2 : x + 1.5, y + 2.8, centered ? { align: 'center' } : {});
+                        const textY = y + Math.max(2.8, (rowH - lines[i].length * 2.7) / 2 + 2.2);
+                        pdf.text(lines[i].slice(0, 6), centered ? x + colW / 2 : x + 1.5, textY, centered ? { align: 'center' } : {});
                         x += colW;
                     });
                     y += rowH;
