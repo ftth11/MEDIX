@@ -4592,3 +4592,111 @@ body.dark-mode .placeholder-slate-500::placeholder {
     print-color-adjust: exact;
   }
 }
+
+
+/* Final LK table contrast guard: override legacy/dark-mode table rules. */
+#area-lembar-kerja-resmi .lk-pfa-card,
+#area-lembar-kerja-resmi .lk-pfa-wrap {
+  background: #fff !important;
+  color: #17212b !important;
+}
+#area-lembar-kerja-resmi table.lk-pfa-table {
+  width: 100% !important;
+  min-width: 0 !important;
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
+  background: #fff !important;
+  color: #17212b !important;
+}
+#area-lembar-kerja-resmi table.lk-pfa-table thead,
+#area-lembar-kerja-resmi table.lk-pfa-table thead tr,
+#area-lembar-kerja-resmi table.lk-pfa-table thead th {
+  background: #e9eef2 !important;
+  background-color: #e9eef2 !important;
+  color: #17212b !important;
+  border: 1px solid #9aa6b2 !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  font-weight: 800 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+#area-lembar-kerja-resmi table.lk-pfa-table tbody tr,
+#area-lembar-kerja-resmi table.lk-pfa-table tbody td {
+  background: #fff !important;
+  background-color: #fff !important;
+  color: #17212b !important;
+  border: 1px solid #c5cdd5 !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  text-shadow: none !important;
+}
+#area-lembar-kerja-resmi table.lk-pfa-table tbody td:first-child {
+  text-align: left !important;
+}
+#area-lembar-kerja-resmi table.lk-pfa-table tbody td input:not([type="radio"]):not([type="checkbox"]) {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 3px 2px !important;
+  background: #fff !important;
+  background-color: #fff !important;
+  color: #17212b !important;
+  text-align: center !important;
+  font-size: 8px !important;
+  line-height: 1.25 !important;
+  box-shadow: none !important;
+}
+#area-lembar-kerja-resmi table.lk-pfa-table tbody td:first-child input {
+  text-align: left !important;
+}
+#area-lembar-kerja-resmi table.lk-pfa-table .pfa-center,
+#area-lembar-kerja-resmi table.lk-pfa-table .pfa-center label {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 5px !important;
+  background: #fff !important;
+  color: #17212b !important;
+}
+#area-lembar-kerja-resmi table.lk-pfa-table .lk-pfa-empty {
+  background: #fff !important;
+  color: #64748b !important;
+  text-align: center !important;
+}
+#area-lembar-kerja-resmi .lk-bhp-print-table th,
+#area-lembar-kerja-resmi .lk-bhp-print-table td {
+  background: #fff !important;
+  background-color: #fff !important;
+  color: #17212b !important;
+  text-shadow: none !important;
+}
+#area-lembar-kerja-resmi .lk-bhp-print-table thead th {
+  background: #e9eef2 !important;
+  background-color: #e9eef2 !important;
+  text-align: center !important;
+}
+@media print {
+  #area-lembar-kerja-resmi table.lk-pfa-table,
+  #area-lembar-kerja-resmi table.lk-pfa-table thead th,
+  #area-lembar-kerja-resmi table.lk-pfa-table tbody td,
+  #area-lembar-kerja-resmi table.lk-pfa-table tbody td input,
+  #area-lembar-kerja-resmi .lk-bhp-print-table th,
+  #area-lembar-kerja-resmi .lk-bhp-print-table td {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  #area-lembar-kerja-resmi table.lk-pfa-table thead th {
+    background: #e9eef2 !important;
+    color: #17212b !important;
+  }
+  #area-lembar-kerja-resmi table.lk-pfa-table tbody td,
+  #area-lembar-kerja-resmi table.lk-pfa-table tbody td input {
+    background: #fff !important;
+    color: #17212b !important;
+  }
+}
