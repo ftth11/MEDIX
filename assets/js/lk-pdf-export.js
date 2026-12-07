@@ -66,7 +66,44 @@
     var style=document.createElement('style');style.id='medix-lk-f4-page-rule';
     style.textContent=[
       '@media print{@page{size:210mm 330mm;margin:10mm}}',
-      '#area-lembar-kerja-resmi.medix-lk-pdf-render{display:block!important;position:fixed!important;left:-100000px!important;top:0!important;width:190mm!important;max-width:190mm!important;background:#fff!important;color:#0f172a!important;overflow:visible!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render{display:block!important;position:absolute!important;inset:auto auto auto -100000px!important;top:0!important;width:190mm!important;max-width:190mm!important;min-width:0!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;align-items:flex-start!important;background:#fff!important;color:#0f172a!important;overflow:visible!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render>div{padding:2mm!important;gap:2px!important;font-size:8.5px!important;line-height:1.15!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render>div>*{margin-top:0!important;margin-bottom:2px!important;min-width:0!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .medix-letterhead{gap:6px!important;padding-top:0!important;padding-bottom:3px!important;min-height:44px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .medix-letterhead-logo{width:42px!important;height:42px!important;flex-basis:42px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .medix-letterhead-content{line-height:1.12!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .letterhead-city,#area-lembar-kerja-resmi.medix-lk-pdf-render .letterhead-dinas,#area-lembar-kerja-resmi.medix-lk-pdf-render .letterhead-rsud{font-size:9px!important;line-height:1.1!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .letterhead-address{font-size:7px!important;line-height:1.1!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render h3{font-size:10px!important;line-height:1.15!important;margin:2px 0!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .grid.grid-cols-1.md\\:grid-cols-12{gap:3px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-info-top-card{padding:3px!important;grid-column:span 6!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-work-check-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-work-check-card{padding:3px!important;min-width:0!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .uraian-pekerjaan-wrapper{grid-column:1/-1!important;padding:4px!important;min-height:0!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-uraian-structured{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-uraian-field textarea{font-size:8px!important;line-height:1.15!important;min-height:28px!important;padding:2px 3px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-card,#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-reference-card{margin:0!important;padding:3px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-wrap{width:100%!important;max-width:100%!important;overflow:visible!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table{min-width:0!important;width:100%!important;table-layout:fixed!important;font-size:7.6px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table th,#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td{padding:2px!important;font-size:7.6px!important;line-height:1.12!important;overflow-wrap:anywhere!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-reference-heading{padding:3px 4px!important;margin:0 0 2px!important;font-size:8.5px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-reference-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-reference-grid>label{padding:2px 3px!important;font-size:7.8px!important;line-height:1.12!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-reference-grid input,#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-reference-grid select{font-size:8px!important;min-height:15px!important;padding:1px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-reference-check-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-reference-check-grid label{font-size:7.8px!important;padding:2px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-reference-notes{margin-top:2px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-reference-notes textarea{min-height:24px!important;font-size:8px!important;padding:2px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-signature-grid{gap:0!important;padding-top:2px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-signature-card{padding:2px!important;grid-template-rows:15px 34px 0 18px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-signature-role{font-size:7.8px!important;min-height:15px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-signature-pad{height:34px!important;min-height:34px!important;max-height:34px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-signature-name{font-size:8px!important;min-height:16px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-final-result-card{padding:3px!important;font-size:8.5px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-final-result-options{gap:8px!important;font-size:8px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render #dlk-bhp-print-summary{padding:3px!important;margin:0!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-table{font-size:8px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-table th,#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-table td{padding:2px!important;font-size:8px!important;line-height:1.12!important}',
       '#area-lembar-kerja-resmi.medix-lk-pdf-render>div{width:100%!important;max-width:none!important;max-height:none!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;background:#fff!important}',
       '#area-lembar-kerja-resmi.medix-lk-pdf-render *{box-sizing:border-box!important}',
       '#area-lembar-kerja-resmi.medix-lk-pdf-render .no-print,#area-lembar-kerja-resmi.medix-lk-pdf-render button{display:none!important}',
@@ -104,12 +141,16 @@
       document.body.appendChild(clone);
       await waitForImages(clone);
       await new Promise(function(resolve){requestAnimationFrame(function(){requestAnimationFrame(resolve);});});
-      var canvas=await window.html2canvas(clone,{scale:2,backgroundColor:'#ffffff',useCORS:true,allowTaint:false,logging:false,scrollX:0,scrollY:0,windowWidth:1024,windowHeight:1400});
+      var captureWidth=Math.ceil(Math.max(clone.scrollWidth,clone.getBoundingClientRect().width));
+      var captureHeight=Math.ceil(Math.max(clone.scrollHeight,clone.getBoundingClientRect().height));
+      if(captureWidth<100||captureHeight<100)throw new Error('Ukuran area LK arsip tidak valid.');
+      var canvas=await window.html2canvas(clone,{scale:3,backgroundColor:'#ffffff',useCORS:true,allowTaint:false,logging:false,scrollX:0,scrollY:0,width:captureWidth,height:captureHeight,windowWidth:Math.max(1024,captureWidth+100),windowHeight:captureHeight+200});
       if(!canvas.width||!canvas.height)throw new Error('Tampilan LK arsip kosong.');
       var pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:[210,330],compress:true});
       var maxW=190,maxH=310,fit=Math.min(maxW/canvas.width,maxH/canvas.height);
       var w=canvas.width*fit,h=canvas.height*fit,x=(210-w)/2,y=10+(maxH-h)/2;
-      pdf.addImage(canvas.toDataURL('image/jpeg',0.96),'JPEG',x,y,w,h,undefined,'FAST');
+      if(fit<0.72)console.warn('LK arsip sangat padat; seluruh isi tetap dipertahankan dalam satu halaman F4.',{fit:fit,captureHeight:captureHeight});
+      pdf.addImage(canvas.toDataURL('image/png'),'PNG',x,y,w,h,undefined,'FAST');
       return pdf.output('blob');
     }finally{
       if(clone.parentNode)clone.parentNode.removeChild(clone);
