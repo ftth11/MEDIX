@@ -3231,6 +3231,11 @@ function renderMaintenanceHistory() {
                 <head>
                     <meta charset="UTF-8">
                     <title>Laporan Rekapitulasi Pemeliharaan Alkes - UPTD RSUD Pondokgede</title>
+                    <style>
+                      table{width:100%;border-collapse:collapse;table-layout:fixed}
+                      th,td{border:1px solid #555;padding:5px;vertical-align:middle}
+                      th:nth-child(2),td:nth-child(2),th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){text-align:center}
+                    </style>
                     
 
                 </head>
