@@ -4237,143 +4237,154 @@ function renderMaintenanceHistory() {
 
         function medixResetLkReferenceFields() { medixLoadLkReferenceFields({}); }
 
-        async function medixGenerateLkPdf(payload, documentId, _fitScale) {
-            if (!window.jspdf?.jsPDF) throw new Error('Library PDF belum termuat. Muat ulang aplikasi lalu coba kembali.');
-            const { jsPDF } = window.jspdf;
-            const pdf = new jsPDF({orientation:'portrait',unit:'mm',format:[210,330],compress:true,putOnlyUsedFonts:true});
-            const W=210,H=330,L=10,R=200,C=R-L;
-            const ink=[35,40,45],grid=[85,90,95],pale=[245,246,247];
-            const alat=(dataAlat||[]).find(a=>String(a.id)===String(payload.alatId))||{};
-            const listrik=payload.pemeriksaanListrik||{},pm=payload.pemeliharaanPreventif||{};
-            const arr=(v)=>{if(Array.isArray(v))return v;if(typeof v==='string'){try{const x=JSON.parse(v);if(Array.isArray(x))return x;}catch(_){}}return[];};
-            const tools=arr(payload.paramAlatKerja),fisik=arr(payload.paramFisik),fungsi=arr(payload.paramFungsi);
-            const pfa=arr(payload.pemeriksaanKinerjaLK??payload.pemeriksaanKinerja);
-            const text=(v)=>String(v===undefined||v===null||v===''?'-':v);
-            const line=(x1,y1,x2,y2,w=.18)=>{pdf.setDrawColor(...grid);pdf.setLineWidth(w);pdf.line(x1,y1,x2,y2);};
-            const cell=(x,y,w,h,value='',opts={})=>{
-                pdf.setDrawColor(...grid);pdf.setLineWidth(.18);
-                if(opts.fill){pdf.setFillColor(...opts.fill);pdf.rect(x,y,w,h,'FD');}else pdf.rect(x,y,w,h,'S');
-                const pad=opts.pad??1.1,align=opts.align||'left',raw=value===undefined||value===null?'':String(value);
-                let size=opts.size||5.4,lines=[];
-                const minSize=opts.minSize||3.25;
-                const maxTextH=Math.max(1.2,h-1.1);
-                const maxWidth=Math.max(2,w-pad*2);
-                // Shrink-to-fit and wrap: never silently cut a line at the cell boundary.
-                for(let attempt=0;attempt<12;attempt++){
-                    pdf.setFont('helvetica',opts.bold?'bold':'normal');pdf.setFontSize(size);
-                    lines=raw?pdf.splitTextToSize(raw,maxWidth):[];
-                    const lineH=size*.42;
-                    if(lines.length*lineH<=maxTextH || size<=minSize) break;
-                    size=Math.max(minSize,size-.2);
-                }
-                pdf.setFont('helvetica',opts.bold?'bold':'normal');pdf.setFontSize(size);pdf.setTextColor(...ink);
-                const lineH=size*.42,total=lines.length*lineH;
-                const yy=y+Math.max(lineH+.25,(h-total)/2+lineH*.72);
-                pdf.text(lines,align==='center'?x+w/2:align==='right'?x+w-pad:x+pad,yy,{align});
+        function medixCreateSavedLKPrintClone(record) {
+            const source = document.getElementById('area-lembar-kerja-resmi');
+            if (!source) throw new Error('Template Lembar Kerja tidak ditemukan.');
+            const clone = source.cloneNode(true);
+            clone.classList.remove('hidden', 'medix-lk-locked', 'medix-lk-print-ready');
+            clone.classList.add('medix-lk-pdf-render');
+            clone.setAttribute('aria-hidden', 'true');
+            const esc = value => String(value === undefined || value === null ? '' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+            const arr = value => {
+                if (Array.isArray(value)) return value;
+                if (typeof value === 'string') { try { const parsed = JSON.parse(value); if (Array.isArray(parsed)) return parsed; } catch (_) {} }
+                return [];
             };
-            const band=(y,h,label)=>{cell(L,y,C,h,label,{fill:pale,bold:true,size:5.6,pad:1.4});};
-            const check=(x,y,label,on,w)=>{cell(x,y,w,5,label,{size:4.7,pad:1});pdf.setFont('helvetica','normal');pdf.setFontSize(6);pdf.rect(x+w-4,y+1.1,2.5,2.5);if(on){pdf.setFont('helvetica','bold');pdf.text('X',x+w-2.75,y+3.1,{align:'center'});}};
-            const date=String(payload.textTgl||'').replace('T',' ');
-            // Kop dan metadata mengikuti formulir cetak rumah sakit.
-            let y=10;
-            const logo=await medixGetLabelLogoDataUrl().catch(()=> '');
-            if(logo){try{pdf.addImage(logo,'PNG',18,y+1,17,18,undefined,'FAST');}catch(_){}}
-            pdf.setFont('helvetica','bold');pdf.setFontSize(7);pdf.text('PEMERINTAH KOTA BEKASI',105,y+3,{align:'center'});
-            pdf.setFontSize(7);pdf.text('DINAS KESEHATAN',105,y+7,{align:'center'});
-            pdf.setFontSize(9);pdf.text('UPTD RUMAH SAKIT UMUM DAERAH PONDOKGEDE',105,y+12,{align:'center'});
-            pdf.setFont('helvetica','normal');pdf.setFontSize(5.4);
-            pdf.text('Jl. Raya Jatiwaringin No. 1, RT.001/RW.009, Jatiwaringin, Kec. Pondok Gede, Kota Bekasi, Prov. Jawa Barat 17411',105,y+17,{align:'center'});
-            line(L,y+21,R,y+21,.35);line(L,y+22,R,y+22,.15);y+=23;
-            cell(L,y,C,5,'LEMBAR KERJA PEMELIHARAAN ALAT KESEHATAN',{bold:true,size:7,align:'center'});
-            y+=5;
-            const meta=[['No Lembar Kerja',payload.noLk||'-',46],['Jenis Pekerjaan',payload.jenisKerja||'-',92],['Tanggal',date||'-',52]];
-            let mx=L;meta.forEach(([a,b,w])=>{cell(mx,y,w,8,a+' : '+b,{size:5.1,bold:false});mx+=w;});y+=8;
-            // Data alat: grid identik dengan bagian identitas pada form RS.
-            const inv=payload.noInventaris||alat.noInventaris||alat.kodeAlat||alat.kodeAset||alat.kode||'-';
-            const assetRows=[
-                [['Nama Alat',alat.nama||'-',2],['No. Inventory',inv,1]],
-                [['Instalasi / Ruangan',alat.ruangan||alat.lokasi||'-',2],['No. Seri',alat.seri||'-',1]],
-                [['Merk',alat.merk||'-',1],['Model/Type',alat.tipe||'-',1],['Tgl Kalibrasi',payload.tglKalibrasi||'-',1]],
-                [['No. Kalibrasi',alat.nomorKalibrasi||'-',1],['Tanggal Kalibrasi',payload.tglKalibrasi||'-',1],['Tanggal Kalibrasi Berakhir',payload.tglExpKalibrasi||'-',1]]
-            ];
-            const widths=[C*.5,C*.25,C*.25];
-            assetRows.forEach((row,ri)=>{let x=L;row.forEach((it,ci)=>{const w=ri<2?(ci===0?C*.67:C*.33):widths[ci];cell(x,y,w,6,it[0]+': '+it[1],{size:4.9});x+=w;});y+=6;});
-            // Form order: environment and tools first, matching the live worksheet.
-            band(y,5,'Kondisi Lingkungan dan Alat Kerja Digunakan');y+=5;
-            const toolNames=tools.map(a=>typeof a==='string'?a:(a.nama||a.name||'-')).filter(Boolean);
-            cell(L,y,47,12,'Suhu Ruangan : '+text(payload.envSuhu)+' °C\nKelembaban : '+text(payload.envLembab)+' %',{size:5.0});
-            cell(L+47,y,C-47,12,'Alat Kerja : '+(toolNames.length?toolNames.join('  |  '):'-'),{size:4.8,pad:2});
-            y+=12;
-            band(y,5,'Konfigurasi Alat                         Pemeriksaan Fisik                         Pemeriksaan Fungsi                         Deskripsi Pekerjaan');y+=5;
-            const col1=47,col2=47,col3=47,col4=C-col1-col2-col3;
-            const rows=Math.max(1,fisik.length,fungsi.length,tools.length); const checklistRowH=rows>14?3.6:rows>10?4.1:rows>7?4.6:5.1;
-            const u=payload.keluhan||'',p=payload.penyebab||'',cek=payload.pengecekan||'',sol=payload.solusi||'';
-            const uraian=[['Keluhan',u],['Pengecekan',cek],['Penyebab',p],['Solusi',sol]];
-            const urText=uraian.map(a=>a[0]+': '+text(a[1])).join('\n');
-            const blockH=rows*checklistRowH;
-            for(let r=0;r<rows;r++){
-                const tool=tools[r],fi=fisik[r],fu=fungsi[r];
-                cell(L,y,col1,checklistRowH,typeof tool==='string'?tool:(tool?.nama||''),{size:4.5});
-                cell(L+col1,y,col2,checklistRowH,typeof fi==='string'?fi:(fi?.nama||''),{size:4.5});
-                cell(L+col1+col2,y,col3,checklistRowH,typeof fu==='string'?fu:(fu?.nama||''),{size:4.5});
-                if(r===0)cell(L+col1+col2+col3,y,col4,blockH,urText,{size:5.0,maxLines:18,pad:2});
-                else { /* description block is one merged cell */ }
-                y+=checklistRowH;
-            }
-            // Performance matrix in the same wide horizontal position as the hospital sheet.
-            band(y,5,'Pemeriksaan Kinerja Alat');y+=5;
-            const pcols=[38,12,20,20,20,20,30,30],ph=['Parameter','Satuan','Nilai Setting','Nilai Terukur 1','Nilai Terukur 2','Nilai Terukur 3','Nilai Acuan','Baik / Tidak'];
-            let x=L;ph.forEach((v,i)=>{cell(x,y,pcols[i],8,v,{bold:true,size:4.35,align:i===0?'left':'center',fill:pale});x+=pcols[i];});y+=8;
-            const pRows=Math.max(1,pfa.length); const pRowH=pRows>12?3.8:pRows>8?4.4:pRows>6?5:6;
-            for(let r=0;r<pRows;r++){const a=pfa[r]||{};const vals=[a.nama||a.parameter||'',a.satuan||a.unit||'',a.setting||a.nilaiSetting||'',a.t1||a.nilaiTerukur1||'',a.t2||a.nilaiTerukur2||'',a.t3||a.nilaiTerukur3||'',a.acuan||a.nilaiAcuan||'',a.status||a.hasil||''];
-                x=L;vals.forEach((v,i)=>{cell(x,y,pcols[i],pRowH,v,{size:4.35,align:i===0?'left':'center'});x+=pcols[i];});y+=pRowH;}
-            // Electrical inspection follows the performance table, in the same order as the input form.
-            band(y,5,'Pemeriksaan Listrik dan Keselamatan');y+=5;
-            const safety=[
-                ['Sumber listrik cadangan',listrik.backupPower],['Tegangan L-N (V)',listrik.voltageLN],
-                ['Tegangan L-G (V)',listrik.voltageLG],['Tegangan N-G (V)',listrik.voltageNG],
-                ['Grounding (Ohm)',listrik.grounding],['Tahanan isolasi (MΩ)',listrik.insulationResistance],
-                ['Tahanan kabel power (MΩ)',listrik.powerResistance],['Arus bocor peralatan (µA)',listrik.leakCurrent],
-                ['Arus bocor elektroda (µA)',listrik.leakElectrode],['Kondisi kebersihan',listrik.cleanliness]
-            ];
-            const sw=C/4;
-            safety.forEach((item,i)=>{const xx=L+(i%4)*sw,yy=y+Math.floor(i/4)*6;cell(xx,yy,sw,6,item[0]+' : '+text(item[1]),{size:4.35,pad:.9});});
-            y+=3*6;
-            // Daya, battery and preventive maintenance blocks.
-            const leftW=58,midW=48,rightW=C-leftW-midW;
-            cell(L,y,leftW,5,'Daya Alat',{bold:true,size:5});cell(L+leftW,y,midW,5,'Pemeriksaan kondisi Battery Internal',{bold:true,size:5});cell(L+leftW+midW,y,rightW,5,'Spesifikasi / Hasil ukur',{bold:true,size:5});y+=5;
-            cell(L,y,leftW,7,'Daya alat: '+text(listrik.powerVa)+' VA',{size:4.8});cell(L+leftW,y,midW,7,'Battery: '+text(listrik.batteryCondition)+' | Kebersihan: '+text(listrik.cleanliness),{size:4.5});cell(L+leftW+midW,y,rightW/2,7,'Terukur: '+text(listrik.batteryVdc),{size:4.6});cell(L+leftW+midW+rightW/2,y,rightW/2,7,'Acuan: '+text(listrik.batteryReference),{size:4.6});y+=7;
-            band(y,5,'Pemeliharaan Preventif');y+=5;
-            const pmLabels=[['Pembersihan Main Unit',pm.cleaning],['Pemeriksaan Aksesoris Alat',pm.accessories],['Pemantauan Fungsi Alat',pm.function],['Pemantauan Kinerja Alat',pm.performance],['Penggantian Consumable Part',pm.consumable],['Lubricating / Tightening',pm.lubrication]];
-            const pw=C/3;for(let r=0;r<2;r++)for(let c=0;c<3;c++){const a=pmLabels[r*3+c];cell(L+c*pw,y,pw,6,a[0]+'  '+(a[1]?'[ X ]':'[   ]'),{size:4.6});}y+=12;
-            cell(L,y,C,5,'Catatan Teknisi : '+text(pm.notes||payload.desc_kerja),{size:4.6});y+=5;
-            // Lima kolom BHP / aksesoris mengikuti tabel arsip LK rumah sakit.
-            const bhpRows=arr(payload.bhpUsage);
-            if(bhpRows.length){
-                band(y,5,'Penggunaan BHP / Aksesoris');y+=5;
-                const bw=[55,55,30,20,30],bh=['BHP / Aksesoris','Nama Alkes','Jenis','Jumlah','Satuan'];
-                let bx=L;bh.forEach((v,i)=>{cell(bx,y,bw[i],6,v,{bold:true,size:4.6,align:i<3?'left':'center',fill:pale});bx+=bw[i];});y+=6;
-                const bhpRowH=bhpRows.length>12?3.8:bhpRows.length>8?4.3:bhpRows.length>5?4.8:5.5;
-                bhpRows.forEach(item=>{
-                    const itemLabel=[item.namaItem||item.nama||item.itemName||'-',item.spesifikasi||item.specification||''].filter(Boolean).join(' - ');
-                    const vals=[itemLabel,item.namaAlkes||'-',item.jenisItem||'-',text(item.qty),item.satuan||'-'];
-                    bx=L;vals.forEach((v,i)=>{cell(bx,y,bw[i],bhpRowH,v,{size:4.5,align:i===3||i===4?'center':'left'});bx+=bw[i];});y+=bhpRowH;
+            const setValue = (id, value) => {
+                const node = clone.querySelector('#' + id);
+                if (!node) return;
+                const text = value === undefined || value === null ? '' : String(value);
+                node.value = text;
+                if (node.tagName === 'INPUT') node.setAttribute('value', text);
+                if (node.tagName === 'TEXTAREA') node.textContent = text;
+            };
+            const setChecked = (selector, value) => {
+                clone.querySelectorAll(selector).forEach(node => {
+                    node.checked = node.value === String(value || '');
+                    if (node.checked) node.setAttribute('checked', 'checked'); else node.removeAttribute('checked');
                 });
-            }
-            // Final result and three equal signature boxes.
-            const result=payload.hasilTunggal||pm.result||'-';
-            cell(L,y,C,6,'Hasil Pemeriksaan Akhir :  '+result,{bold:true,size:5.2});y+=6;
-            band(y,5,'Tanda Tangan');y+=5;
-            const sigTop=y,sigW=C/3,sigs=[
-                {title:'Teknisi Pelaksana',name:payload.teknisiTtd,data:payload.ttdTeknisi},
-                {title:'Kepala Ruangan / Petugas',name:payload.saksiTtd,data:payload.ttdUser},
-                {title:'Penanggung Jawab Alkes',name:payload.pjTtd,data:payload.ttdPJ}
+            };
+            const asset = (dataAlat || []).find(item => String(item.id) === String(record.alatId)) || {};
+            const inv = record.noInventaris || asset.noInventaris || asset.nomorInventaris || asset.noAset || asset.kodeAlat || asset.kodeAset || '-';
+            const assetFields = {
+                'dlk-no': record.noLk || '-',
+                'dlk-nama': asset.nama || record.namaAlat || record.nama || '-',
+                'dlk-merk': asset.merk || record.merk || '-',
+                'dlk-tipe': asset.tipe || record.tipe || '-',
+                'dlk-seri': asset.seri || record.noSeri || '-',
+                'dlk-inventaris': inv,
+                'dlk-lokasi': asset.ruangan || asset.lokasi || record.lokasi || '-',
+                'dlk-tglcal': record.tglKalibrasi || '',
+                'dlk-nokal': record.tglExpKalibrasi || '',
+                'dlk-env-suhu': record.envSuhu || '-',
+                'dlk-env-lembab': record.envLembab || '-'
+            };
+            Object.entries(assetFields).forEach(([id, value]) => setValue(id, value));
+            const dateText = String(record.textTgl || '').replace(' ', 'T');
+            setValue('dlk-tgl', dateText.length === 10 ? dateText + 'T00:00' : dateText.slice(0,16));
+            setChecked('input[name="dlk-jenis"]', record.jenisKerja || 'Inspection');
+            setChecked('input[name="dlk-hasil-tunggal"]', record.hasilTunggal || 'Alat Berfungsi Dengan Baik');
+
+            const uraian = (record.keluhan !== undefined || record.penyebab !== undefined || record.pengecekan !== undefined || record.solusi !== undefined)
+                ? record : (typeof parseUraianLamaKeStruktur === 'function' ? parseUraianLamaKeStruktur(record.desc_kerja || '') : {});
+            ['keluhan','penyebab','pengecekan','solusi'].forEach(key => setValue('dlk-uraian-' + key, uraian[key] || ''));
+
+            const listrik = record.pemeriksaanListrik || {};
+            const pm = record.pemeliharaanPreventif || {};
+            const refValues = {
+                'dlk-backup-power':listrik.backupPower,'dlk-power-va':listrik.powerVa,'dlk-voltage-ln':listrik.voltageLN,
+                'dlk-voltage-lg':listrik.voltageLG,'dlk-voltage-ng':listrik.voltageNG,'dlk-grounding':listrik.grounding,
+                'dlk-insulation-resistance':listrik.insulationResistance,'dlk-power-resistance':listrik.powerResistance,
+                'dlk-leak-current':listrik.leakCurrent,'dlk-leak-electrode':listrik.leakElectrode,'dlk-cleanliness':listrik.cleanliness,
+                'dlk-battery-condition':listrik.batteryCondition,'dlk-battery-vdc':listrik.batteryVdc,
+                'dlk-battery-reference':listrik.batteryReference,'dlk-maintenance-notes':pm.notes
+            };
+            Object.entries(refValues).forEach(([id,value]) => setValue(id,value || ''));
+            const pmChecks = {'cleaning':'dlk-pm-cleaning','accessories':'dlk-pm-accessories','function':'dlk-pm-function','performance':'dlk-pm-performance','consumable':'dlk-pm-consumable','lubrication':'dlk-pm-lubrication'};
+            Object.entries(pmChecks).forEach(([key,id]) => {
+                const node=clone.querySelector('#'+id);
+                if(node){node.checked=!!pm[key];if(node.checked)node.setAttribute('checked','checked');else node.removeAttribute('checked');}
+            });
+
+            const groups = [
+                ['alatkerja',arr(record.paramAlatKerja)],
+                ['fisik',arr(record.paramFisik)],
+                ['fungsi',arr(record.paramFungsi)]
             ];
-            sigs.forEach((s,i)=>{const x=L+i*sigW;cell(x,sigTop,sigW,30,'',{size:4.8});cell(x,sigTop,sigW,5,s.title,{bold:true,size:4.7,align:'center',fill:pale});if(s.data&&s.data.startsWith('data:image/')){try{pdf.addImage(s.data,s.data.startsWith('data:image/png')?'PNG':'JPEG',x+7,sigTop+6,sigW-14,14,undefined,'FAST');}catch(_){}}line(x,sigTop+22,x+sigW,sigTop+22,.18);cell(x,sigTop+22,sigW,8,s.name||'-',{size:4.7,align:'center'});});
-            const bottom=sigTop+30;
-            pdf.setFont('helvetica','italic');pdf.setFontSize(4.3);pdf.setTextColor(80,80,80);pdf.text('* Coret yang tidak perlu',L,bottom+3);
-            if(bottom>H-5) throw new Error('Layout LK melebihi batas halaman F4. Kurangi jumlah baris pemeriksaan kinerja.');
-            return pdf.output('blob');
+            groups.forEach(([kind,items]) => {
+                const box=clone.querySelector('#box-list-'+kind);
+                if(!box)return;
+                box.innerHTML=items.map(item=>{
+                    const name=typeof item==='string'?item:(item.nama||item.name||'-');
+                    const status=typeof item==='string'?'Baik':(item.status||'Baik');
+                    return '<div class="lk-check-row medix-lk-pdf-check"><span>• '+esc(name)+'</span>'+(kind==='alatkerja'?'':'<strong>['+esc(status)+']</strong>')+'</div>';
+                }).join('') || '<div class="text-slate-400">-</div>';
+            });
+
+            const pfa=arr(record.pemeriksaanKinerjaLK ?? record.pemeriksaanKinerja);
+            const pfaBody=clone.querySelector('#dlk-pfa-body');
+            if(pfaBody) pfaBody.innerHTML=pfa.length?pfa.map(row=>'<tr>'+
+                '<td>'+esc(row.nama||row.parameter||'-')+'</td><td>'+esc(row.satuan||row.unit||'-')+'</td>'+
+                '<td>'+esc(row.setting||row.nilaiSetting||'-')+'</td><td>'+esc(row.t1||row.nilaiTerukur1||'-')+'</td>'+
+                '<td>'+esc(row.t2||row.nilaiTerukur2||'-')+'</td><td>'+esc(row.t3||row.nilaiTerukur3||'-')+'</td>'+
+                '<td>'+esc(row.acuan||row.nilaiAcuan||'-')+'</td><td class="pfa-center">'+esc(row.status||row.hasil||'-')+'</td></tr>').join('')
+                : '<tr><td colspan="8" class="lk-pfa-empty">Tidak ada data pemeriksaan kinerja.</td></tr>';
+
+            const bhp=arr(record.bhpUsage);
+            const bhpBody=clone.querySelector('#dlk-bhp-print-body');
+            const bhpCount=clone.querySelector('#dlk-bhp-print-count');
+            if(bhpCount) bhpCount.textContent=bhp.length+' item';
+            if(bhpBody) bhpBody.innerHTML=bhp.length
+                ? '<table class="lk-bhp-print-table"><thead><tr><th style="width:34%">BHP / Aksesoris</th><th style="width:28%">Alkes</th><th style="width:16%">Jenis</th><th style="width:10%">Qty</th><th style="width:12%">Satuan</th></tr></thead><tbody>'+
+                    bhp.map(item=>'<tr><td><b>'+esc(item.namaItem||item.nama||'-')+'</b>'+(item.spesifikasi?'<br><span>'+esc(item.spesifikasi)+'</span>':'')+'</td><td>'+esc(item.namaAlkes||'-')+'</td><td>'+esc(item.jenisItem||'-')+'</td><td style="text-align:center">'+esc(item.qty)+'</td><td>'+esc(item.satuan||'-')+'</td></tr>').join('')+
+                  '</tbody></table>'
+                : '<div class="lk-bhp-print-empty">Tidak ada BHP / aksesoris yang digunakan pada LK ini.</div>';
+            const bhpSummary=clone.querySelector('#dlk-bhp-print-summary');
+            if(bhpSummary) bhpSummary.style.display='block';
+            const bhpEditor=clone.querySelector('.lk-bhp-usage-card');
+            if(bhpEditor) bhpEditor.style.display='none';
+
+            const names=[
+                ['#dlk-select-nama-teknisi',record.teknisiTtd],
+                ['#dlk-kepala-ruangan-nama',record.saksiTtd]
+            ];
+            names.forEach(([selector,name])=>{
+                const node=clone.querySelector(selector);
+                if(node){const span=document.createElement('div');span.className='lk-signature-name medix-lk-pdf-name';span.textContent=name||'-';node.replaceWith(span);}
+            });
+            const pj=clone.querySelector('#dlk-nama-pj');
+            if(pj) pj.textContent=record.pjTtd||'Arrief Nurcahyo, S.Tr.Em.';
+            [['sig-teknisi',record.ttdTeknisi],['sig-user',record.ttdUser],['sig-pj',record.ttdPJ]].forEach(([id,data])=>{
+                const canvas=clone.querySelector('#'+id),pad=canvas&&canvas.closest('.lk-signature-pad');
+                if(!pad)return;
+                pad.innerHTML='';
+                if(data && String(data).startsWith('data:image/')){
+                    const img=document.createElement('img');img.src=data;img.alt='Tanda tangan';img.className='medix-lk-pdf-signature';pad.appendChild(img);
+                }
+            });
+            clone.querySelector('#dlk-verification-panel')?.remove();
+            clone.querySelector('#dlk-audit-details')?.remove();
+            clone.querySelectorAll('.no-print,button,input[type="file"]').forEach(node=>node.remove());
+            clone.querySelectorAll('select').forEach(node=>{
+                const span=document.createElement('span');
+                span.className='medix-lk-pdf-value';
+                span.textContent=node.options[node.selectedIndex]?.textContent||node.value||'-';
+                node.replaceWith(span);
+            });
+            clone.querySelectorAll('input:not([type="radio"]):not([type="checkbox"])').forEach(node=>{
+                node.setAttribute('value',node.value||'');
+                node.readOnly=true;
+            });
+            clone.querySelectorAll('textarea').forEach(node=>{node.textContent=node.value||'';node.readOnly=true;});
+            return clone;
+        }
+        window.medixCreateSavedLKPrintClone = medixCreateSavedLKPrintClone;
+
+        async function medixGenerateLkPdf(payload, documentId, _fitScale) {
+            if (typeof window.medixGenerateCanonicalLkPdf !== 'function') {
+                throw new Error('Renderer PDF LK seragam belum siap. Muat ulang aplikasi.');
+            }
+            return window.medixGenerateCanonicalLkPdf(payload);
         }
 
         async function medixOpenLKPdf(record) {
