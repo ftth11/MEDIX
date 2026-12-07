@@ -48,12 +48,13 @@ if (!lkHtml.includes('lk-environment-card') || !lkHtml.includes('lk-environment-
 else pass('Kondisi lingkungan LK menggunakan baris input sejajar');
 if (!printCss.includes('.lk-environment-grid label') || !printCss.includes('.lk-bhp-print-table th') || !printCss.includes('.lk-bhp-print-table td')) fail('Aturan cetak kondisi lingkungan atau tabel BHP belum tersedia');
 else pass('Tabel lingkungan dan BHP memiliki aturan cetak dengan kontras tinggi');
-if (!lkApp.includes("['BHP / Aksesoris', 52], ['Alkes', 53], ['Jenis', 34]") || !lkApp.includes("['Jumlah', 20], ['Satuan', 31]")) fail('Kolom PDF BHP belum mengikuti lima kolom pada tabel arsip');
-else pass('PDF BHP menampilkan nama item, alkes, jenis, jumlah, dan satuan');
-if (!lkApp.includes('row.nilaiSetting') || !lkApp.includes('row.nilaiTerukur1') || !lkApp.includes('row.nilaiAcuan') || !lkApp.includes('const textY = y + Math.max(2.8')) fail('PDF pemeriksaan kinerja belum menangani variasi field dan perataan vertikal nilai');
-else pass('PDF pemeriksaan kinerja mendukung field lama/baru dan meratakan nilai di tengah sel');
-if (!lkApp.includes('item.spesifikasi || item.specification') || !lkApp.includes('lines[0].push(...pdf.splitTextToSize')) fail('PDF BHP belum menyertakan spesifikasi item');
-else pass('PDF BHP mempertahankan spesifikasi item pada kolom nama BHP');
+const lkPdfRenderer = lkApp.slice(lkApp.indexOf('async function medixGenerateLkPdf'), lkApp.indexOf('async function medixOpenLKPdf'));
+if (!lkPdfRenderer.includes("const bw=[55,55,30,20,30]") || !lkPdfRenderer.includes("'Penggunaan BHP / Aksesoris'") || !lkPdfRenderer.includes("item.namaAlkes") || !lkPdfRenderer.includes("text(item.qty)")) fail('Tabel PDF BHP belum memakai lima kolom rumah sakit');
+else pass('PDF BHP memakai lima kolom: nama item, alkes, jenis, jumlah, dan satuan');
+if (!lkPdfRenderer.includes('row.nilaiTerukur1') || !lkPdfRenderer.includes('row.nilaiAcuan') || !lkPdfRenderer.includes("a.t1||a.nilaiTerukur1") || !lkPdfRenderer.includes("align:i===0?'left':'center'")) fail('PDF pemeriksaan kinerja belum menangani variasi field data');
+else pass('PDF pemeriksaan kinerja mendukung field lama/baru dan perataan nilai');
+if (!lkPdfRenderer.includes('item.spesifikasi||item.specification')) fail('PDF BHP belum menyertakan spesifikasi item');
+else pass('PDF BHP mempertahankan spesifikasi item');
 if (!printCss.includes('table.lk-pfa-table thead th') || !printCss.includes('table.lk-pfa-table tbody td input') || !printCss.includes('background-color: #fff !important;')) fail('Kontras tabel pemeriksaan kinerja belum dipaksa putih dengan teks gelap');
 else pass('Tabel pemeriksaan kinerja dan input memakai latar putih serta teks gelap');
 if (!lkApp.includes('function normalisasiNomorSeriWorksheet') || !lkApp.includes('exactMatches.length === 1') || !lkApp.includes('sinkronisasiDataAlatKeWorksheet(exactMatches[0].id)')) fail('Pencarian S/N LK belum mendukung pengisian otomatis untuk kecocokan unik');
@@ -97,8 +98,8 @@ else pass('Preview cetak berjalan nonblocking setelah penyimpanan LK selesai');
 if (!appLogic.includes('await medixOpenLKPdf({ ...record, id: record.id || id })')) fail('Riwayat LK belum membuka PDF viewer dari snapshot arsip');
 else pass('Riwayat LK membuka PDF viewer dari snapshot arsip');
 const lkPdfGenerator = appLogic.slice(appLogic.indexOf('async function medixGenerateLkPdf'), appLogic.indexOf('async function medixOpenLKPdf'));
-if (!lkPdfGenerator.includes('const shiftY = (pageH - margin) * scaleFactor * (1 - fitScale)')) fail('Transform skala vertikal PDF LK belum mengunci margin atas 10 mm; konten berisiko bergeser ke bawah');
-else pass('Transform PDF LK mengunci posisi konten dari margin atas 10 mm setelah skala vertikal');
+if (!lkPdfGenerator.includes('L=10,R=200') || !lkPdfGenerator.includes('let y=10;') || !lkPdfGenerator.includes('format:[210,330]')) fail('PDF LK belum mengunci margin 10 mm dan kertas F4 portrait');
+else pass('PDF LK mengunci margin 10 mm dan ukuran F4 portrait 210 × 330 mm');
 
 for (const marker of ["'asset-stat-total': dataAlat.length", "'ticket-stat-total': dataTiket.length", "'doc-stat-total': docCountAll"]) {
   if (!appLogic.includes(marker)) fail('Penghitung KPI berbasis data tidak ditemukan: ' + marker);
