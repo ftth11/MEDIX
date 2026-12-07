@@ -68,7 +68,9 @@
       /* PDF memakai ukuran dan tipografi template lembar kerja; hanya area kertas yang ditetapkan. */
       '#area-lembar-kerja-resmi.medix-lk-pdf-render{display:block!important;position:absolute!important;left:-100000px!important;top:0!important;right:auto!important;bottom:auto!important;width:190mm!important;max-width:190mm!important;min-width:190mm!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important;color:#0f172a!important}',
       '#area-lembar-kerja-resmi.medix-lk-pdf-render>div{width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important}',
-      '#area-lembar-kerja-resmi.medix-lk-pdf-render *{box-sizing:border-box!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render *{box-sizing:border-box!important;max-height:none!important;overflow:visible!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render [style*="max-height"],#area-lembar-kerja-resmi.medix-lk-pdf-render [style*="overflow"]{max-height:none!important;overflow:visible!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-section,#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-card,#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-panel,#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-content,#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-form-section{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}',
       '#area-lembar-kerja-resmi.medix-lk-pdf-render .no-print,#area-lembar-kerja-resmi.medix-lk-pdf-render button,#area-lembar-kerja-resmi.medix-lk-pdf-render input[type=file]{display:none!important}',
       '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-usage-card{display:none!important}',
       '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-only{display:block!important}',
@@ -95,8 +97,29 @@
       document.body.appendChild(clone);
       await waitForImages(clone);
       await new Promise(function(resolve){requestAnimationFrame(function(){requestAnimationFrame(resolve);});});
-      var captureWidth=Math.ceil(Math.max(clone.scrollWidth,clone.getBoundingClientRect().width));
-      var captureHeight=Math.ceil(Math.max(clone.scrollHeight,clone.getBoundingClientRect().height));
+      // Lepaskan pembatas tinggi/scroll pada setiap pembungkus template agar
+      // bagian paling bawah ikut masuk ke area tangkapan, bukan terpotong.
+      Array.from(clone.querySelectorAll('*')).forEach(function(node){
+        var computed=window.getComputedStyle(node);
+        if(computed.maxHeight!=='none')node.style.setProperty('max-height','none','important');
+        if(computed.overflowY==='hidden'||computed.overflowY==='auto'||computed.overflowY==='scroll'){
+          node.style.setProperty('overflow-y','visible','important');
+          node.style.setProperty('height','auto','important');
+        }
+        if((node.tagName==='DIV'||node.tagName==='SECTION'||node.tagName==='ARTICLE') &&
+          computed.height!=='auto' && (computed.maxHeight!=='none'||computed.overflowY!=='visible')){
+          node.style.setProperty('height','auto','important');
+        }
+      });
+      await new Promise(function(resolve){requestAnimationFrame(function(){requestAnimationFrame(resolve);});});
+      var rootRect=clone.getBoundingClientRect();
+      var captureWidth=Math.ceil(Math.max(clone.scrollWidth,rootRect.width));
+      var descendantBottom=Array.from(clone.querySelectorAll('*')).reduce(function(bottom,node){
+        var rect=node.getBoundingClientRect();return Math.max(bottom,rect.bottom-rootRect.top);
+      },rootRect.height);
+      // Tambahan 24 px mencegah pembulatan rasterisasi memotong garis/border terakhir.
+      var captureHeight=Math.ceil(Math.max(clone.scrollHeight,descendantBottom)+24);
+      clone.style.setProperty('height',captureHeight+'px','important');
       if(captureWidth<100||captureHeight<100)throw new Error('Ukuran area LK arsip tidak valid.');
       var canvas=await window.html2canvas(clone,{scale:3,backgroundColor:'#ffffff',useCORS:true,allowTaint:false,logging:false,scrollX:0,scrollY:0,width:captureWidth,height:captureHeight,windowWidth:Math.max(1024,captureWidth+100),windowHeight:captureHeight+200});
       if(!canvas.width||!canvas.height)throw new Error('Tampilan LK arsip kosong.');
