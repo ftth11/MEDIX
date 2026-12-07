@@ -4898,3 +4898,46 @@ body.dark-mode .placeholder-slate-500::placeholder {
  #area-lembar-kerja-resmi .lk-signature-pad{height:44px!important}
  #area-lembar-kerja-resmi .lk-data-table th,#area-lembar-kerja-resmi .lk-data-table td,#area-lembar-kerja-resmi .lk-data-table input,#area-lembar-kerja-resmi .lk-pfa-table td,#area-lembar-kerja-resmi .lk-pfa-table input,#area-lembar-kerja-resmi .lk-bhp-print-table td{text-align:center!important;vertical-align:middle!important}
 }
+
+/* LK: hasil akhir memakai bingkai tabel seragam; teks rata tengah. */
+#area-lembar-kerja-resmi,
+#area-lembar-kerja-resmi * {
+  text-align: center !important;
+}
+#area-lembar-kerja-resmi .lk-final-result-card {
+  border: 1px solid #334155 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 3px 4px !important;
+  box-sizing: border-box !important;
+}
+#area-lembar-kerja-resmi .lk-final-result-title {
+  display: block !important;
+  margin: 0 0 3px !important;
+  line-height: 1.2 !important;
+}
+#area-lembar-kerja-resmi .lk-final-result-options {
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 8px 14px !important;
+}
+#area-lembar-kerja-resmi .lk-final-result-options label {
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+#area-lembar-kerja-resmi .lk-signature-card {
+  min-height: 0 !important;
+  padding-bottom: 2px !important;
+  justify-content: flex-start !important;
+}
+#area-lembar-kerja-resmi .lk-signature-pad {
+  height: 32px !important;
+  margin: 1px 0 !important;
+}
+#area-lembar-kerja-resmi .lk-signature-name {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  line-height: 1.15 !important;
+}
