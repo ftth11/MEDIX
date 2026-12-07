@@ -4298,35 +4298,35 @@ function renderMaintenanceHistory() {
                 pdf.text('Tanggal', right - 43, metaY);
                 pdf.text(pdf.splitTextToSize(dt || '-', 34).slice(0, 1), right - 1, metaY, { align: 'right' });
                 y += 7;
-                pdf.setDrawColor(...lineColor); pdf.setFillColor(255,255,255); pdf.rect(left, y, width, 22, 'FD');
-                pdf.setFillColor(242, 245, 248); pdf.rect(left, y, width, 4, 'F');
+                pdf.setDrawColor(...lineColor); pdf.setFillColor(255,255,255); pdf.rect(left, y, width, 27, 'FD');
+                pdf.setFillColor(238, 242, 245); pdf.rect(left, y, width, 4, 'F');
                 pdf.setFont('helvetica', 'bold'); pdf.setFontSize(6.5); pdf.setTextColor(...dark);
                 pdf.text('DATA ALAT KESEHATAN', left + 2, y + 2.8);
-                const rows = [
-                    [['Nama Alat', alat.nama], ['No. Inventaris', alat.kodeAlat || alat.kodeAset || alat.kode],
-                     ['Merk / Tipe', [alat.merk, alat.tipe].filter(Boolean).join(' / ')], ['No. Seri', alat.seri]],
-                    [['Instalasi / Ruangan', alat.ruangan || alat.lokasi], ['Tgl Kalibrasi', payload.tglKalibrasi],
-                     ['Tgl Berakhir Kalibrasi', payload.tglExpKalibrasi], ['Hasil', payload.hasilTunggal]]
+                const assetRows = [
+                    [['Nama Alat', alat.nama, true]],
+                    [['Merk', alat.merk], ['Tipe', alat.tipe]],
+                    [['No. Seri', alat.seri], ['No. Inventaris', alat.kodeAlat || alat.kodeAset || alat.kode]],
+                    [['Instalasi / Ruangan', alat.ruangan || alat.lokasi, true]],
+                    [['Tgl. Kalibrasi', payload.tglKalibrasi], ['Tgl. Berakhir Kalibrasi', payload.tglExpKalibrasi]]
                 ];
-                const pairW = width / 2;
-                rows.forEach((row, ri) => {
-                    const yy = y + 7 + ri * 7.2;
-                    for (let p = 0; p < 2; p++) {
-                        const baseX = left + p * pairW;
-                        const [labelA, valueA, labelB, valueB] = p === 0
-                            ? [row[0][0], row[0][1], row[2][0], row[2][1]]
-                            : [row[1][0], row[1][1], row[3][0], row[3][1]];
-                        pdf.setFont('helvetica','bold'); pdf.setFontSize(5.7); pdf.setTextColor(70,80,90);
-                        pdf.text(labelA + ':', baseX + 2, yy);
-                        pdf.setFont('helvetica','normal'); pdf.setFontSize(6.2); pdf.setTextColor(...dark);
-                        pdf.text(pdf.splitTextToSize(String(valueA || '-'), pairW - 35).slice(0,1), baseX + 27, yy);
-                        pdf.setFont('helvetica','bold'); pdf.setFontSize(5.7); pdf.setTextColor(70,80,90);
-                        pdf.text(labelB + ':', baseX + 2, yy + 3.2);
-                        pdf.setFont('helvetica','normal'); pdf.setFontSize(6.2); pdf.setTextColor(...dark);
-                        pdf.text(pdf.splitTextToSize(String(valueB || '-'), pairW - 35).slice(0,1), baseX + 27, yy + 3.2);
-                    }
+                const assetRowH = 4.6;
+                assetRows.forEach((row, ri) => {
+                    const yy = y + 4 + ri * assetRowH;
+                    const full = row.length === 1;
+                    const segments = full ? [{ item: row[0], x: left, w: width }] : [
+                        { item: row[0], x: left, w: width / 2 },
+                        { item: row[1], x: left + width / 2, w: width / 2 }
+                    ];
+                    segments.forEach(({ item, x, w }) => {
+                        const labelW = full ? 34 : 27;
+                        pdf.setDrawColor(197,205,213); pdf.line(x, yy + assetRowH, x + w, yy + assetRowH);
+                        pdf.setFont('helvetica','bold'); pdf.setFontSize(5.7); pdf.setTextColor(52,66,83);
+                        pdf.text(item[0] + ':', x + 1.5, yy + 3);
+                        pdf.setFont('helvetica','normal'); pdf.setFontSize(6.1); pdf.setTextColor(...dark);
+                        pdf.text(pdf.splitTextToSize(String(item[1] || '-'), w - labelW - 3).slice(0,1), x + labelW, yy + 3);
+                    });
                 });
-                y += 25;
+                y += 30;
             }
 
             function pageBreak(required = 18) {
