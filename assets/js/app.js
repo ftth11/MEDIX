@@ -4389,7 +4389,11 @@ function renderMaintenanceHistory() {
             if (noLkNode) noLkNode.value = noLkDisplay || '-';
             const waktuNode = clone.querySelector('#dlk-tgl');
             if (waktuNode) waktuNode.value = waktuRaw;
-            clone.querySelectorAll('input:not([type="radio"]):not([type="checkbox"])').forEach(node=>{
+            // Field internal (termasuk ID dokumen Firestore) tidak boleh menjadi teks pada PDF.
+            // Sebelumnya input hidden ikut diubah menjadi elemen visual sehingga ID dokumen
+            // muncul tepat di bawah nomor LK.
+            clone.querySelectorAll('input[type="hidden"]').forEach(node => node.remove());
+            clone.querySelectorAll('input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"])').forEach(node=>{
                 const value = node.id === 'dlk-no' ? (noLkDisplay || node.value || '-') :
                     node.id === 'dlk-tgl' ? waktuDisplay : (node.value || '-');
                 const display = document.createElement('div');
