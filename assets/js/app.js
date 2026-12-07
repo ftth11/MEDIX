@@ -4321,7 +4321,7 @@ function renderMaintenanceHistory() {
             }
             // Performance matrix in the same wide horizontal position as the hospital sheet.
             band(y,5,'Pemeriksaan Kinerja Alat');y+=5;
-            const pcols=[38,12,20,20,20,20,30,28],ph=['Parameter','Satuan','Nilai Setting','Nilai Terukur 1','Nilai Terukur 2','Nilai Terukur 3','Nilai Acuan','Baik / Tidak'];
+            const pcols=[38,12,20,20,20,20,30,30],ph=['Parameter','Satuan','Nilai Setting','Nilai Terukur 1','Nilai Terukur 2','Nilai Terukur 3','Nilai Acuan','Baik / Tidak'];
             let x=L;ph.forEach((v,i)=>{cell(x,y,pcols[i],8,v,{bold:true,size:4.35,align:i===0?'left':'center',fill:pale});x+=pcols[i];});y+=8;
             const pRows=Math.max(1,pfa.length||6);
             for(let r=0;r<pRows;r++){const a=pfa[r]||{};const vals=[a.nama||a.parameter||'',a.satuan||a.unit||'',a.setting||a.nilaiSetting||'',a.t1||a.nilaiTerukur1||'',a.t2||a.nilaiTerukur2||'',a.t3||a.nilaiTerukur3||'',a.acuan||a.nilaiAcuan||'',a.status||a.hasil||''];
