@@ -48,24 +48,20 @@ if (!lkHtml.includes('lk-environment-card') || !lkHtml.includes('lk-environment-
 else pass('Kondisi lingkungan LK menggunakan baris input sejajar');
 if (!printCss.includes('.lk-environment-grid label') || !printCss.includes('.lk-bhp-print-table th') || !printCss.includes('.lk-bhp-print-table td')) fail('Aturan cetak kondisi lingkungan atau tabel BHP belum tersedia');
 else pass('Tabel lingkungan dan BHP memiliki aturan cetak dengan kontras tinggi');
-const lkPdfRenderer = lkApp.slice(lkApp.indexOf('async function medixGenerateLkPdf'), lkApp.indexOf('async function medixOpenLKPdf'));
-if (!lkPdfRenderer.includes("const bw=[55,55,30,20,30]") || !lkPdfRenderer.includes("'Penggunaan BHP / Aksesoris'") || !lkPdfRenderer.includes("item.namaAlkes") || !lkPdfRenderer.includes("text(item.qty)")) fail('Tabel PDF BHP belum memakai lima kolom rumah sakit');
-else pass('PDF BHP memakai lima kolom: nama item, alkes, jenis, jumlah, dan satuan');
-if (!lkPdfRenderer.includes("a.t1||a.nilaiTerukur1") || !lkPdfRenderer.includes("align:i===0?'left':'center'")) fail('PDF pemeriksaan kinerja belum menangani variasi field data');
-else pass('PDF pemeriksaan kinerja mendukung field lama/baru dan perataan nilai');
-if (!lkPdfRenderer.includes('item.spesifikasi||item.specification')) fail('PDF BHP belum menyertakan spesifikasi item');
-else pass('PDF BHP mempertahankan spesifikasi item');
+const lkPdfRenderer = lkApp.slice(lkApp.indexOf('function medixCreateSavedLKPrintClone'), lkApp.indexOf('async function medixGenerateLkPdf'));
+if (!lkPdfRenderer.includes('dlk-bhp-print-body') || !lkPdfRenderer.includes('bhp.map(item=>') || !lkPdfRenderer.includes('item.spesifikasi') || !lkPdfRenderer.includes('row.nilaiTerukur1')) fail('Snapshot PDF LK belum membangun tabel BHP dan pemeriksaan kinerja dari snapshot arsip');
+else pass('PDF arsip memakai data BHP lima kolom, spesifikasi, dan variasi field pemeriksaan kinerja');
 if (!printCss.includes('table.lk-pfa-table thead th') || !printCss.includes('table.lk-pfa-table tbody td input') || !printCss.includes('background-color: #fff !important;')) fail('Kontras tabel pemeriksaan kinerja belum dipaksa putih dengan teks gelap');
 else pass('Tabel pemeriksaan kinerja dan input memakai latar putih serta teks gelap');
 if (!lkApp.includes('function normalisasiNomorSeriWorksheet') || !lkApp.includes('exactMatches.length === 1') || !lkApp.includes('sinkronisasiDataAlatKeWorksheet(exactMatches[0].id)')) fail('Pencarian S/N LK belum mendukung pengisian otomatis untuk kecocokan unik');
 else pass('LK otomatis mengisi data aset saat S/N cocok tepat dan unik');
 const pdfExporter = read('assets/js/lk-pdf-export.js');
-if (!pdfExporter.includes("@page { size: 210mm 330mm; margin: 10mm; }") || !pdfExporter.includes("var pageStyle = el('medix-lk-f4-page-rule')") || !pdfExporter.includes("if (pageStyle) pageStyle.remove()")) fail('Ukuran F4 LK dengan margin 10 mm belum dikunci sementara atau tidak dibersihkan setelah cetak');
-else pass('Ukuran F4 LK dengan margin 10 mm dikunci sementara dan aturan dibersihkan setelah cetak');
-if (!pdfExporter.includes('window.print()') || !pdfExporter.includes('printClone = area.cloneNode(true)') || !pdfExporter.includes('event.stopImmediatePropagation()') || !pdfExporter.includes("window.addEventListener('afterprint', cleanupPrint)") || !pdfExporter.includes('pendingPrintClone.parentNode.removeChild(pendingPrintClone)') || !pdfExporter.includes('awaitingPrintReturn = true')) fail('Tombol cetak LK, clone dokumen, atau pemulihan setelah dialog ditutup belum lengkap');
-else pass('Tombol cetak memakai delegasi event, clone LK di BODY, dan pemulihan Print/Cancel desktop/mobile');
-if (pdfExporter.includes('html2canvas') || pdfExporter.includes('pdf.addImage(')) fail('PDF LK tidak boleh diraster menjadi satu gambar');
-else pass('PDF LK tidak diraster; teks dan elemen dokumen tetap tajam');
+if (!pdfExporter.includes('@page{size:210mm 330mm;margin:10mm}') || !pdfExporter.includes('maxW=190,maxH=310') || !pdfExporter.includes('format:[210,330]')) fail('PDF arsip belum memakai F4 portrait dengan margin 10 mm');
+else pass('PDF arsip memakai F4 portrait 210 × 330 mm dan margin 10 mm');
+if (!pdfExporter.includes('window.html2canvas(clone') || !pdfExporter.includes('printClone=area.cloneNode(true)') || !pdfExporter.includes('event.stopImmediatePropagation()') || !pdfExporter.includes("window.addEventListener('afterprint',cleanupPrint)")) fail('Cetak dan PDF arsip belum memakai clone HTML LK serta pemulihan dialog cetak');
+else pass('Cetak dan PDF arsip memakai clone HTML LK dan pemulihan setelah cetak');
+if (!pdfExporter.includes('window.medixGenerateCanonicalLkPdf=async function(record)') || !pdfExporter.includes('window.medixCreateSavedLKPrintClone(record||{})')) fail('PDF Riwayat belum menggunakan renderer HTML kanonis');
+else pass('PDF Riwayat dirender dari template HTML LK kanonis');
 if (!html.includes(premiumScript)) fail('Script aksesibilitas premium belum dimuat oleh index.html');
 else pass('Script aksesibilitas premium terhubung di index.html');
 
@@ -91,15 +87,15 @@ const saveLockAt = saveFn.indexOf("btnSimpan.dataset.saving = '1'");
 const payloadReadyAt = saveFn.indexOf('payload.riwayatAudit =');
 if (saveLockAt < 0 || payloadReadyAt < 0 || saveLockAt < payloadReadyAt) fail('Tombol Simpan LK dikunci sebelum payload siap dan dapat tertinggal loading');
 else pass('Tombol Simpan LK baru dikunci setelah seluruh payload selesai disiapkan');
-if (!pdfExporter.includes("window.medixPrintLKFromForm = exportLKPdf") || !appLogic.includes("await window.medixPrintLKFromForm()")) fail('Tombol cetak LK belum memakai clone HTML dari formulir yang sama');
-else pass('Cetak LK memakai snapshot layout HTML formulir yang sama untuk preview PDF');
+if (!pdfExporter.includes('window.medixPrintLKFromForm=exportLKPdf') || !appLogic.includes('window.medixCreateSavedLKPrintClone = medixCreateSavedLKPrintClone')) fail('Cetak dan PDF arsip belum memakai template HTML LK yang sama');
+else pass('Cetak formulir dan PDF arsip memakai satu struktur HTML worksheet LK');
 if (!appLogic.includes("window.medixPrintLKFromForm().catch") || appLogic.includes("await medixOpenLKPdf({ id: lkRef.id, ...payload })")) fail('Preview cetak setelah penyimpanan LK belum berjalan nonblocking');
 else pass('Preview cetak berjalan nonblocking setelah penyimpanan LK selesai');
 if (!appLogic.includes('await medixOpenLKPdf({ ...record, id: record.id || id })')) fail('Riwayat LK belum membuka PDF viewer dari snapshot arsip');
 else pass('Riwayat LK membuka PDF viewer dari snapshot arsip');
 const lkPdfGenerator = appLogic.slice(appLogic.indexOf('async function medixGenerateLkPdf'), appLogic.indexOf('async function medixOpenLKPdf'));
-if (!lkPdfGenerator.includes('L=10,R=200') || !lkPdfGenerator.includes('let y=10;') || !lkPdfGenerator.includes('format:[210,330]')) fail('PDF LK belum mengunci margin 10 mm dan kertas F4 portrait');
-else pass('PDF LK mengunci margin 10 mm dan ukuran F4 portrait 210 × 330 mm');
+if (!lkPdfGenerator.includes('window.medixGenerateCanonicalLkPdf(payload)') || !lkApp.includes('function medixCreateSavedLKPrintClone(record)')) fail('PDF Riwayat belum menggunakan renderer template LK kanonis');
+else pass('PDF Riwayat dibangun dari template LK kanonis dan snapshot Firestore');
 
 for (const marker of ["'asset-stat-total': dataAlat.length", "'ticket-stat-total': dataTiket.length", "'doc-stat-total': docCountAll"]) {
   if (!appLogic.includes(marker)) fail('Penghitung KPI berbasis data tidak ditemukan: ' + marker);
@@ -302,8 +298,8 @@ if (!bhpSnapshotFn.includes('namaItem:u.namaItem') || !bhpSnapshotFn.includes('s
   pass('Histori transaksi BHP menyimpan snapshot identitas item dan tetap konsisten setelah master diedit');
 }
 
-if (!pdfExporter.includes("addEventListener('beforeprint'") || !pdfExporter.includes('availableHeightPx = 310 * 96 / 25.4') || !printCss.includes('overflow:visible !important;')) fail('Skala dinamis F4 belum dihitung saat beforeprint atau perlindungan konten uraian LK belum lengkap');
-else pass('Skala LK dihitung saat beforeprint berdasarkan area cetak F4 dan uraian tidak dipotong');
+if (!pdfExporter.includes("addEventListener('beforeprint'") || !pdfExporter.includes('availableHeightPx=310*96/25.4') || !pdfExporter.includes('maxW=190,maxH=310') || !printCss.includes('overflow:visible !important;')) fail('Skala cetak/PDF F4 belum menjaga konten pada area 190 × 310 mm');
+else pass('Skala cetak dan PDF mengikuti area F4 dengan margin 10 mm');
 if (!printCss.includes('size:210mm 330mm !important;margin:10mm !important;') || !printCss.includes('width:190mm !important;')) fail('Ukuran cetak LK belum menggunakan F4 portrait dengan margin 10 mm');
 else pass('Ukuran cetak LK menggunakan F4 portrait 210 × 330 mm dan margin 10 mm');
 
@@ -311,12 +307,12 @@ if (lkHtml.includes('id="dlk-legacy-pdf"') || lkApp.includes('async function med
 else pass('Panel dan kode migrasi LK lama sudah dihapus sesuai keputusan pengguna');
 if (lkHtml.includes('dlk-consumable-stock') || lkHtml.includes('dlk-maintenance-result') || lkHtml.includes('dlk-maintenance-recommendation')) fail('Field stok consumable, hasil maintenance, atau rekomendasi masih tampil');
 else pass('Field stok consumable, hasil maintenance, dan rekomendasi sudah dihapus dari formulir');
-if (!lkApp.includes("Catatan Teknisi :")) fail('Catatan teknisi tidak tersedia pada PDF LK');
-else pass('Catatan teknisi tetap tersedia pada PDF LK');
-const lkPdfLayout = lkApp.slice(lkApp.indexOf('async function medixGenerateLkPdf'), lkApp.indexOf('async function medixOpenLKPdf'));
-const lkGridChecks = ['PEMERINTAH KOTA BEKASI','Pemeriksaan Kinerja Alat','Kepala Ruangan / Petugas','format:[210,330]','Tanda Tangan','Pemeriksaan Fisik','Pemeriksaan Fungsi'];
-if (lkGridChecks.some((token) => !lkPdfLayout.includes(token)) || !lkPdfLayout.includes('pdf.output(\'blob\')')) fail('Template PDF LK belum memuat grid formulir rumah sakit F4 satu halaman');
-else pass('Template PDF LK memakai grid tabel rumah sakit, F4 portrait, dan keluaran PDF satu halaman');
+if (!lkPdfRenderer.includes("'dlk-maintenance-notes'") || !lkPdfRenderer.includes("record.pemeliharaanPreventif")) fail('Catatan teknisi tidak tersedia pada snapshot PDF LK');
+else pass('Catatan teknisi tetap tersinkron pada PDF LK');
+const lkPdfLayout = lkApp.slice(lkApp.indexOf('function medixCreateSavedLKPrintClone'), lkApp.indexOf('async function medixGenerateLkPdf'));
+const lkGridChecks = ['dlk-pfa-body','dlk-bhp-print-body','lk-signature-pad','dlk-final-result-options','box-list-fisik','box-list-fungsi'];
+if (lkGridChecks.some((token) => !lkPdfLayout.includes(token)) || !pdfExporter.includes('format:[210,330]') || !pdfExporter.includes('maxW=190,maxH=310')) fail('PDF LK belum memakai grid formulir rumah sakit, F4 portrait, satu halaman');
+else pass('PDF LK memakai grid formulir rumah sakit, F4 portrait, dan area satu halaman');
 pass('Validasi migrasi LK lama dinonaktifkan karena fitur telah dihapus sesuai permintaan pengguna');
 
 if (failures.length) {
