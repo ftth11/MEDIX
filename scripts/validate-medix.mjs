@@ -50,6 +50,12 @@ if (!printCss.includes('.lk-environment-grid label') || !printCss.includes('.lk-
 else pass('Tabel lingkungan dan BHP memiliki aturan cetak dengan kontras tinggi');
 if (!lkApp.includes("['BHP / Aksesoris', 52], ['Alkes', 53], ['Jenis', 34]") || !lkApp.includes("['Jumlah', 20], ['Satuan', 31]")) fail('Kolom PDF BHP belum mengikuti lima kolom pada tabel arsip');
 else pass('PDF BHP menampilkan nama item, alkes, jenis, jumlah, dan satuan');
+if (!lkApp.includes('row.nilaiSetting') || !lkApp.includes('row.nilaiTerukur1') || !lkApp.includes('row.nilaiAcuan') || !lkApp.includes('const textY = y + Math.max(2.8')) fail('PDF pemeriksaan kinerja belum menangani variasi field dan perataan vertikal nilai');
+else pass('PDF pemeriksaan kinerja mendukung field lama/baru dan meratakan nilai di tengah sel');
+if (!lkApp.includes('item.spesifikasi || item.specification') || !lkApp.includes('lines[0].push(...pdf.splitTextToSize')) fail('PDF BHP belum menyertakan spesifikasi item');
+else pass('PDF BHP mempertahankan spesifikasi item pada kolom nama BHP');
+if (!printCss.includes('table.lk-pfa-table thead th') || !printCss.includes('table.lk-pfa-table tbody td input') || !printCss.includes('background-color: #fff !important;')) fail('Kontras tabel pemeriksaan kinerja belum dipaksa putih dengan teks gelap');
+else pass('Tabel pemeriksaan kinerja dan input memakai latar putih serta teks gelap');
 if (!lkApp.includes('function normalisasiNomorSeriWorksheet') || !lkApp.includes('exactMatches.length === 1') || !lkApp.includes('sinkronisasiDataAlatKeWorksheet(exactMatches[0].id)')) fail('Pencarian S/N LK belum mendukung pengisian otomatis untuk kecocokan unik');
 else pass('LK otomatis mengisi data aset saat S/N cocok tepat dan unik');
 const pdfExporter = read('assets/js/lk-pdf-export.js');
