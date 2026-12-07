@@ -307,12 +307,12 @@ else pass('Skala LK dihitung saat beforeprint berdasarkan area cetak F4 dan urai
 if (!printCss.includes('size:210mm 330mm !important;margin:10mm !important;') || !printCss.includes('width:190mm !important;')) fail('Ukuran cetak LK belum menggunakan F4 portrait dengan margin 10 mm');
 else pass('Ukuran cetak LK menggunakan F4 portrait 210 × 330 mm dan margin 10 mm');
 
-if (!lkHtml.includes('id="dlk-legacy-pdf"') || !lkHtml.includes('id="dlk-legacy-import-text"')) fail('Panel migrasi PDF LK lama belum tersedia');
-else pass('Panel upload dan pratinjau hasil ekstraksi PDF LK lama tersedia');
-if (!lkApp.includes('async function medixReadLegacyLkPdf') || !lkApp.includes('pdfjsLib.getDocument') || !lkApp.includes('medixCopyLegacyLkText')) fail('Ekstraksi teks PDF LK lama belum tersedia');
-else pass('Ekstraksi teks PDF LK lama berjalan lokal dan hasilnya dapat disalin');
-if (!lkHtml.includes('medixApplyLegacyLkDraft') || !lkApp.includes('function medixParseLegacyLkDraft') || !lkApp.includes('function medixApplyLegacyLkDraft')) fail('Pemetaan hasil PDF ke formulir LK belum tersedia');
-else pass('Pemetaan PDF mengisi kolom uraian/tanggal/lingkungan dengan tinjauan manual dan tanpa mengubah master aset');
+if (lkHtml.includes('id="dlk-legacy-pdf"') || lkApp.includes('async function medixReadLegacyLkPdf')) fail('Fitur migrasi LK lama masih aktif');
+else pass('Panel dan kode migrasi LK lama sudah dihapus sesuai keputusan pengguna');
+if (lkHtml.includes('dlk-consumable-stock') || lkHtml.includes('dlk-maintenance-result') || lkHtml.includes('dlk-maintenance-recommendation')) fail('Field stok consumable, hasil maintenance, atau rekomendasi masih tampil');
+else pass('Field stok consumable, hasil maintenance, dan rekomendasi sudah dihapus dari formulir');
+if (!lkApp.includes("Catatan Teknisi :")) fail('Catatan teknisi tidak tersedia pada PDF LK');
+else pass('Catatan teknisi tetap tersedia pada PDF LK');
 const lkPdfLayout = lkApp.slice(lkApp.indexOf('async function medixGenerateLkPdf'), lkApp.indexOf('async function medixOpenLKPdf'));
 const lkGridChecks = ['PEMERINTAH KOTA BEKASI','Pemeriksaan Kinerja Alat','Kepala Ruangan / Petugas','format:[210,330]','Tanda Tangan','Pemeriksaan Fisik','Pemeriksaan Fungsi'];
 if (lkGridChecks.some((token) => !lkPdfLayout.includes(token)) || !lkPdfLayout.includes('pdf.output(\'blob\')')) fail('Template PDF LK belum memuat grid formulir rumah sakit F4 satu halaman');
