@@ -866,3 +866,43 @@ body.dark-mode .mx-ticket-filter-count{color:#afc4d4}
 #tab-kalibrasi .doc-kind-lk{background:#eef2f8;color:#344e70;border-color:#b8c5d7}
 #tab-kalibrasi .doc-status-good{background:#eef6ef;color:#315d38;border-color:#b9d1bd}
 #tab-kalibrasi .doc-status-review{background:#fff5e9;color:#805421;border-color:#e0c79f}
+
+
+/* LK worksheet: lock table geometry so headings and entry cells share the same columns */
+#area-lembar-kerja-resmi{box-sizing:border-box;max-width:100%;overflow-x:hidden}
+#area-lembar-kerja-resmi .lk-info-top-card,
+#area-lembar-kerja-resmi .lk-pfa-card,
+#area-lembar-kerja-resmi .lk-reference-card,
+#area-lembar-kerja-resmi .lk-bhp-usage-card,
+#area-lembar-kerja-resmi .lk-signature-grid{min-width:0;max-width:100%;box-sizing:border-box}
+#area-lembar-kerja-resmi .lk-data-table{width:100%!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}
+#area-lembar-kerja-resmi .lk-data-table th{width:18%!important;text-align:left!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#area-lembar-kerja-resmi .lk-data-table td{width:32%!important;min-width:0!important;overflow:hidden!important}
+#area-lembar-kerja-resmi .lk-data-table input,
+#area-lembar-kerja-resmi .lk-data-table select{display:block;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#area-lembar-kerja-resmi .lk-pfa-wrap{width:100%!important;max-width:100%!important;overflow-x:auto!important}
+#area-lembar-kerja-resmi .lk-pfa-table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important}
+#area-lembar-kerja-resmi .lk-pfa-table th:nth-child(1),#area-lembar-kerja-resmi .lk-pfa-table td:nth-child(1){width:23%!important;text-align:left!important}
+#area-lembar-kerja-resmi .lk-pfa-table th:nth-child(2),#area-lembar-kerja-resmi .lk-pfa-table td:nth-child(2){width:8%!important}
+#area-lembar-kerja-resmi .lk-pfa-table th:nth-child(3),#area-lembar-kerja-resmi .lk-pfa-table td:nth-child(3){width:12%!important}
+#area-lembar-kerja-resmi .lk-pfa-table th:nth-child(4),#area-lembar-kerja-resmi .lk-pfa-table td:nth-child(4),
+#area-lembar-kerja-resmi .lk-pfa-table th:nth-child(5),#area-lembar-kerja-resmi .lk-pfa-table td:nth-child(5),
+#area-lembar-kerja-resmi .lk-pfa-table th:nth-child(6),#area-lembar-kerja-resmi .lk-pfa-table td:nth-child(6){width:11.5%!important}
+#area-lembar-kerja-resmi .lk-pfa-table th:nth-child(7),#area-lembar-kerja-resmi .lk-pfa-table td:nth-child(7){width:12%!important}
+#area-lembar-kerja-resmi .lk-pfa-table th:nth-child(8),#area-lembar-kerja-resmi .lk-pfa-table td:nth-child(8){width:10.5%!important}
+#area-lembar-kerja-resmi .lk-pfa-table thead th{padding:5px 3px!important;text-align:center!important;vertical-align:middle!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.25!important}
+#area-lembar-kerja-resmi .lk-pfa-table tbody td{padding:3px!important;vertical-align:middle!important;min-width:0!important;overflow:hidden!important}
+#area-lembar-kerja-resmi .lk-pfa-table tbody td input,
+#area-lembar-kerja-resmi .lk-pfa-table tbody td select{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;text-align:center!important;padding:3px 1px!important;font-size:9px!important}
+#area-lembar-kerja-resmi .lk-pfa-table tbody td:first-child input{text-align:left!important}
+#area-lembar-kerja-resmi .lk-signature-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;border:1px solid #7f8b97!important}
+#area-lembar-kerja-resmi .lk-signature-card{min-width:0!important;border:0!important;border-right:1px solid #aeb8c2!important;border-radius:0!important;padding:6px!important}
+#area-lembar-kerja-resmi .lk-signature-card:last-child{border-right:0!important}
+#area-lembar-kerja-resmi .lk-signature-pad{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+@media(max-width:767px){
+ #area-lembar-kerja-resmi .lk-pfa-table{min-width:760px!important}
+ #area-lembar-kerja-resmi .lk-pfa-wrap{overflow-x:auto!important}
+ #area-lembar-kerja-resmi .lk-signature-grid{grid-template-columns:1fr!important}
+ #area-lembar-kerja-resmi .lk-signature-card{border-right:0!important;border-bottom:1px solid #aeb8c2!important}
+ #area-lembar-kerja-resmi .lk-signature-card:last-child{border-bottom:0!important}
+}
