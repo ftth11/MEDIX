@@ -1021,3 +1021,24 @@ body.dark-mode .mx-ticket-filter-count{color:#afc4d4}
  }
  #area-lembar-kerja-resmi .uraian-pekerjaan-wrapper .lk-uraian-field{min-height:76px!important;border-right:0!important;border-bottom:1px solid #aeb8c2!important}
 }
+
+/* LK form: balanced widths, readable fields and consistent full grid borders */
+#area-lembar-kerja-resmi .lk-info-top-card.lk-environment-card{grid-column:span 5!important;min-width:0!important}
+#area-lembar-kerja-resmi .lk-info-top-card:not(.lk-environment-card){grid-column:span 7!important;min-width:0!important}
+#area-lembar-kerja-resmi .lk-environment-grid{grid-template-columns:1fr!important;width:100%!important}
+#area-lembar-kerja-resmi .lk-environment-grid label{grid-template-columns:minmax(0,1fr) 64px 18px!important;min-height:38px!important;padding:6px 8px!important;font-size:10px!important;border:1px solid #aeb8c2!important}
+#area-lembar-kerja-resmi .lk-environment-grid label input{min-height:25px!important;font-size:11px!important}
+#area-lembar-kerja-resmi .lk-data-table{table-layout:fixed!important}
+#area-lembar-kerja-resmi .lk-data-table th{width:19%!important;white-space:normal!important;font-size:9px!important}
+#area-lembar-kerja-resmi .lk-data-table td{width:31%!important;overflow-wrap:anywhere!important}
+#area-lembar-kerja-resmi .lk-data-table input{height:25px!important;min-height:25px!important;font-size:10px!important;white-space:normal!important}
+#area-lembar-kerja-resmi .lk-work-check-grid,#area-lembar-kerja-resmi .lk-work-check-card,
+#area-lembar-kerja-resmi .lk-reference-grid,#area-lembar-kerja-resmi .lk-reference-check-grid,
+#area-lembar-kerja-resmi .lk-uraian-structured{border:1px solid #7f8b97!important;border-radius:0!important}
+#area-lembar-kerja-resmi .lk-work-check-card{border-right:1px solid #aeb8c2!important}
+#area-lembar-kerja-resmi .lk-work-check-card>*{border-radius:0!important}
+#area-lembar-kerja-resmi .lk-reference-grid>label,#area-lembar-kerja-resmi .lk-reference-check-grid>label,
+#area-lembar-kerja-resmi .lk-uraian-field{border:1px solid #aeb8c2!important;border-radius:0!important;min-width:0!important}
+#area-lembar-kerja-resmi .lk-reference-grid select,#area-lembar-kerja-resmi .lk-reference-grid input{width:100%!important;min-width:0!important}
+#area-lembar-kerja-resmi .lk-uraian-field textarea{min-height:54px!important}
+/* Riwayat LK: center the three requested identity columns */
