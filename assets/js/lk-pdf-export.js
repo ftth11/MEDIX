@@ -79,6 +79,9 @@
       '#area-lembar-kerja-resmi.medix-lk-pdf-render textarea{resize:none!important;overflow:visible!important;white-space:pre-wrap!important}',
       '#area-lembar-kerja-resmi.medix-lk-pdf-render .medix-lk-pdf-field{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;white-space:pre-wrap!important;overflow:visible!important;overflow-wrap:anywhere!important;word-break:break-word!important;min-width:0!important;max-width:100%!important;height:auto!important;max-height:none!important;line-height:1.25!important;padding:3px 4px!important;color:#111827!important}',
       '#area-lembar-kerja-resmi.medix-lk-pdf-render .medix-lk-pdf-multiline{display:block!important;text-align:center!important;white-space:pre-wrap!important;overflow:visible!important;overflow-wrap:anywhere!important;word-break:break-word!important;height:auto!important;min-height:24px!important;max-height:none!important;line-height:1.3!important;padding:5px 4px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render [data-pdf-field="dlk-no"],#area-lembar-kerja-resmi.medix-lk-pdf-render [data-pdf-field="dlk-tgl"]{display:inline-flex!important;vertical-align:middle!important;align-items:center!important;justify-content:center!important;font-family:inherit!important;font-size:10px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important;padding:1px 3px!important;min-height:15px!important;height:auto!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render [data-pdf-field="dlk-no"]{width:190px!important;min-width:190px!important;max-width:190px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render [data-pdf-field="dlk-tgl"]{width:145px!important;min-width:145px!important;max-width:145px!important}',
       '#area-lembar-kerja-resmi.medix-lk-pdf-render table{width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}',
       '#area-lembar-kerja-resmi.medix-lk-pdf-render th,#area-lembar-kerja-resmi.medix-lk-pdf-render td{vertical-align:middle!important;text-align:center!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;word-break:break-word!important;height:auto!important;max-height:none!important;line-height:1.25!important;padding:4px 3px!important}',
       '#area-lembar-kerja-resmi.medix-lk-pdf-render tr{break-inside:avoid!important;page-break-inside:avoid!important}',
@@ -124,10 +127,20 @@
       var canvas=await window.html2canvas(clone,{scale:3,backgroundColor:'#ffffff',useCORS:true,allowTaint:false,logging:false,scrollX:0,scrollY:0,width:captureWidth,height:captureHeight,windowWidth:Math.max(1024,captureWidth+100),windowHeight:captureHeight+200});
       if(!canvas.width||!canvas.height)throw new Error('Tampilan LK arsip kosong.');
       var pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:[210,330],compress:true});
-      var maxW=190,maxH=310,fit=Math.min(maxW/canvas.width,maxH/canvas.height);
-      var w=canvas.width*fit,h=canvas.height*fit,x=(210-w)/2,y=10+(maxH-h)/2;
-      if(fit<0.72)console.warn('LK arsip sangat padat; seluruh isi tetap dipertahankan dalam satu halaman F4.',{fit:fit,captureHeight:captureHeight});
-      pdf.addImage(canvas.toDataURL('image/png'),'PNG',x,y,w,h,undefined,'FAST');
+      // Buat bidang cetak F4 bermargin tetap 10 mm pada keempat sisi.
+      // Konten dirender proporsional dan dipusatkan di dalam bidang 190 × 310 mm,
+      // sehingga tidak diregangkan dan tidak menempel ke salah satu tepi kertas.
+      var pageArea=document.createElement('canvas');
+      var pageAreaWidth=Math.round(190*96/25.4*3),pageAreaHeight=Math.round(310*96/25.4*3);
+      pageArea.width=pageAreaWidth;pageArea.height=pageAreaHeight;
+      var pageContext=pageArea.getContext('2d');
+      pageContext.fillStyle='#ffffff';pageContext.fillRect(0,0,pageAreaWidth,pageAreaHeight);
+      var fit=Math.min(pageAreaWidth/canvas.width,pageAreaHeight/canvas.height);
+      var drawW=Math.round(canvas.width*fit),drawH=Math.round(canvas.height*fit);
+      var drawX=Math.round((pageAreaWidth-drawW)/2),drawY=Math.round((pageAreaHeight-drawH)/2);
+      pageContext.drawImage(canvas,drawX,drawY,drawW,drawH);
+      if(fit<0.72)console.warn('LK arsip sangat padat; seluruh isi dipertahankan dalam satu halaman F4 dengan margin 10 mm.',{fit:fit,captureHeight:captureHeight});
+      pdf.addImage(pageArea.toDataURL('image/png'),'PNG',10,10,190,310,undefined,'FAST');
       return pdf.output('blob');
     }finally{
       if(clone.parentNode)clone.parentNode.removeChild(clone);
