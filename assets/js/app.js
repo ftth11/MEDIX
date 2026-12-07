@@ -3833,11 +3833,7 @@ function renderMaintenanceHistory() {
             document.getElementById('dlk-selected-alat-id').value = alatId;
             sinkronisasiDataAlatKeWorksheet(alatId);
             document.querySelectorAll('input[name="dlk-jenis"]').forEach(r => { if(r.value === "Corrective Maintenance") r.checked = true; });
-            stringFotoBeforeBase64 = (targetTiket && targetTiket.fotoBefore) ? targetTiket.fotoBefore : "-";
-            const boxBefore = document.getElementById('box-preview-foto-before');
-            if(stringFotoBeforeBase64 !== '-') { boxBefore.innerHTML = `<img src="${stringFotoBeforeBase64}" class="max-w-full max-h-full w-auto h-auto object-contain rounded" style="display:block;">`; }
-            else { boxBefore.innerHTML = `[ Tidak Ada Foto Before ]`; }
-
+            // Foto bukti tetap tersimpan dan ditampilkan pada detail tiket, bukan pada LK.
             try {
                 await db.collection("troubleTickets").doc(tiketId).update({ statusTiket: "Sedang Dikerjakan" });
                 try {
@@ -4636,8 +4632,6 @@ function renderMaintenanceHistory() {
                 teknisiTtd: tekNama,
                 saksiTtd: document.getElementById('dlk-kepala-ruangan-nama')?.value || document.getElementById('dlk-select-nama-saksi')?.value || '',
                 pjTtd: 'Arrief Nurcahyo, S.Tr.Em.',
-                fotoAlat: stringFotoBase64 || '-',
-                fotoBefore: stringFotoBeforeBase64 || '-',
                 envSuhu: document.getElementById('dlk-env-suhu')?.value || '-',
                 envLembab: document.getElementById('dlk-env-lembab')?.value || '-',
                 paramAlatKerja: JSON.stringify(terpakaiAlatKerja),
@@ -6819,9 +6813,8 @@ function renderMaintenanceHistory() {
         }
 
         function resetFotoAfterDisplay() {
-            document.getElementById('box-preview-foto').innerHTML = `[ Ambil Foto Selesai ]`;
-            document.getElementById('dlk-input-foto-container').style.display = 'block';
-            document.getElementById('btn-retake-after').style.display = 'none';
+            // Foto tidak lagi menjadi bagian dari Lembar Kerja; bukti foto hanya berada di E-Ticket.
+            stringFotoBase64 = "-";
         }
 
         function exportKeExcelMassal() {
