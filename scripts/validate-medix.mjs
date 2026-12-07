@@ -66,8 +66,8 @@ if (!pdfExporter.includes('captureHeight=Math.ceil(Math.max(clone.scrollHeight,c
 else pass('PDF Riwayat menangkap seluruh tinggi konten tanpa batas viewport tetap');
 if (!pdfExporter.includes('scale:3') || !pdfExporter.includes("canvas.toDataURL('image/png')") || !pdfExporter.includes('maxH=310')) fail('Resolusi atau batas halaman PDF F4 belum optimal');
 else pass('PDF Riwayat memakai raster resolusi tinggi dan dipaskan ke area cetak F4 satu halaman');
-if (!pdfExporter.includes('.lk-pfa-table{min-width:0!important;width:100%!important') || !pdfExporter.includes('.lk-reference-grid{grid-template-columns:repeat(4,minmax(0,1fr))')) fail('Layout tabel PDF belum dikompakkan untuk menjaga keterbacaan satu halaman');
-else pass('Tabel pemeriksaan dan referensi memakai lebar halaman penuh tanpa overflow');
+if (!pdfExporter.includes('width:190mm!important;max-width:190mm!important;min-width:190mm!important') || !pdfExporter.includes('left:-100000px!important') || pdfExporter.includes('font-size:7.6px!important') || pdfExporter.includes('.lk-pfa-table{min-width:0!important;width:100%!important')) fail('PDF Riwayat belum mempertahankan tipografi dan lebar tabel dari template lembar kerja');
+else pass('PDF Riwayat memakai template lembar kerja tanpa pengecilan font/tabel khusus dan area F4 bermargin 10 mm');
 
 if (!html.includes(premiumScript)) fail('Script aksesibilitas premium belum dimuat oleh index.html');
 else pass('Script aksesibilitas premium terhubung di index.html');
