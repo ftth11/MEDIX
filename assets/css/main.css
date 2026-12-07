@@ -4524,3 +4524,71 @@ body.dark-mode .placeholder-slate-500::placeholder {
     color: #17212b !important;
   }
 }
+
+
+/* Environment fields follow the same label/value alignment as the hospital LK. */
+#area-lembar-kerja-resmi .lk-environment-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border: 1px solid #c5cdd5;
+  background: #fff;
+}
+#area-lembar-kerja-resmi .lk-environment-grid label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 54px 20px;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 4px 6px;
+  border-bottom: 1px solid #d2d9df;
+  color: #334155;
+  font-size: 8px;
+  font-weight: 700;
+}
+#area-lembar-kerja-resmi .lk-environment-grid label:last-child { border-bottom: 0; }
+#area-lembar-kerja-resmi .lk-environment-grid input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #cbd5df !important;
+  border-radius: 2px !important;
+  padding: 3px 4px !important;
+  background: #fff !important;
+  color: #17212b !important;
+  text-align: center;
+  font-size: 9px !important;
+  font-weight: 800;
+}
+#area-lembar-kerja-resmi .lk-bhp-print-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  color: #17212b;
+  background: #fff;
+  font-size: 8px;
+}
+#area-lembar-kerja-resmi .lk-bhp-print-table th {
+  background: #e9eef2 !important;
+  color: #17212b !important;
+  border: 1px solid #9aa6b2 !important;
+  padding: 4px 3px;
+  text-align: center;
+  vertical-align: middle;
+  font-weight: 800;
+}
+#area-lembar-kerja-resmi .lk-bhp-print-table td {
+  background: #fff !important;
+  color: #17212b !important;
+  border: 1px solid #c5cdd5 !important;
+  padding: 4px 3px;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+@media print {
+  #area-lembar-kerja-resmi .lk-environment-grid label,
+  #area-lembar-kerja-resmi .lk-bhp-print-table th,
+  #area-lembar-kerja-resmi .lk-bhp-print-table td {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
