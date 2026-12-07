@@ -1138,3 +1138,45 @@ body.dark-mode .mx-ticket-filter-count{color:#afc4d4}
   #area-lembar-kerja-resmi .lk-bhp-entry-table,
   #area-lembar-kerja-resmi .lk-pfa-table{width:100%!important;min-width:0!important}
 }
+
+
+/* LK: visible full grid lines on BHP / accessories usage table */
+#area-lembar-kerja-resmi .lk-bhp-table-wrap{
+  border:1px solid #7f8b97!important;border-radius:0!important;
+  overflow-x:auto!important;background:#fff!important;
+}
+#area-lembar-kerja-resmi .lk-bhp-entry-table{
+  border:1.5px solid #7f8b97!important;border-collapse:collapse!important;
+  border-spacing:0!important;background:#fff!important;
+}
+#area-lembar-kerja-resmi .lk-bhp-entry-table thead th,
+#area-lembar-kerja-resmi .lk-bhp-entry-table tbody td{
+  border:1px solid #8d99a4!important;
+  border-right:1px solid #8d99a4!important;
+  border-bottom:1px solid #8d99a4!important;
+}
+#area-lembar-kerja-resmi .lk-bhp-entry-table thead th{
+  background:#e9eef2!important;text-align:center!important;
+  vertical-align:middle!important;font-weight:800!important;
+}
+#area-lembar-kerja-resmi .lk-bhp-entry-table tbody td{background:#fff!important}
+#area-lembar-kerja-resmi .lk-bhp-entry-table tbody tr:nth-child(even) td{background:#f7f9fb!important}
+#area-lembar-kerja-resmi .lk-final-result-card{width:100%!important;text-align:center!important}
+#area-lembar-kerja-resmi .lk-final-result-title{display:block!important;text-align:center!important}
+#area-lembar-kerja-resmi .lk-final-result-options{
+  display:flex!important;flex-wrap:wrap!important;justify-content:center!important;
+  align-items:center!important;text-align:center!important;gap:10px 22px!important;
+  width:100%!important;margin:0 auto!important;
+}
+#area-lembar-kerja-resmi .lk-final-result-options label{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;white-space:normal!important;gap:5px!important;
+}
+#area-lembar-kerja-resmi .lk-final-result-options input[type=radio]{
+  flex:0 0 auto!important;margin:0!important;
+}
+@media print{
+ #area-lembar-kerja-resmi .lk-bhp-table-wrap{overflow:visible!important}
+ #area-lembar-kerja-resmi .lk-bhp-entry-table{width:100%!important;min-width:0!important}
+ #area-lembar-kerja-resmi .lk-final-result-options{justify-content:center!important}
+}
