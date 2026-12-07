@@ -4800,3 +4800,57 @@ body.dark-mode .placeholder-slate-500::placeholder {
   #area-lembar-kerja-resmi .lk-document-meta{grid-template-columns:minmax(0,1fr)!important;gap:5px!important}
   #area-lembar-kerja-resmi .lk-document-meta-item{justify-content:flex-start!important}
 }
+
+
+/* LK compact grid: table cells share one continuous border with no white gutters. */
+#area-lembar-kerja-resmi table,
+#area-lembar-kerja-resmi .lk-bhp-print-table,
+#area-lembar-kerja-resmi .lk-pfa-table,
+#area-lembar-kerja-resmi .lk-data-table {
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  margin-block: 0 !important;
+}
+#area-lembar-kerja-resmi table th,
+#area-lembar-kerja-resmi table td {
+  border-width: 1px !important;
+}
+#area-lembar-kerja-resmi .lk-pfa-card,
+#area-lembar-kerja-resmi .lk-reference-card,
+#area-lembar-kerja-resmi .lk-reference-grid,
+#area-lembar-kerja-resmi .lk-reference-check-grid,
+#area-lembar-kerja-resmi .lk-work-check-grid,
+#area-lembar-kerja-resmi .lk-signature-grid,
+#area-lembar-kerja-resmi .lk-environment-grid,
+#area-lembar-kerja-resmi #dlk-bhp-print-summary {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#area-lembar-kerja-resmi .lk-pfa-card,
+#area-lembar-kerja-resmi .lk-reference-card,
+#area-lembar-kerja-resmi .lk-work-check-grid,
+#area-lembar-kerja-resmi .lk-signature-grid,
+#area-lembar-kerja-resmi #dlk-bhp-print-summary {
+  margin-block: 2px !important;
+}
+#area-lembar-kerja-resmi .lk-pfa-head,
+#area-lembar-kerja-resmi .lk-reference-heading {
+  margin: 0 !important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table th,
+#area-lembar-kerja-resmi .lk-pfa-table td,
+#area-lembar-kerja-resmi .lk-bhp-print-table th,
+#area-lembar-kerja-resmi .lk-bhp-print-table td,
+#area-lembar-kerja-resmi .lk-data-table th,
+#area-lembar-kerja-resmi .lk-data-table td {
+  padding: 2px 3px !important;
+}
+@media print {
+  #area-lembar-kerja-resmi .lk-pfa-card,
+  #area-lembar-kerja-resmi .lk-reference-card,
+  #area-lembar-kerja-resmi .lk-work-check-grid,
+  #area-lembar-kerja-resmi .lk-signature-grid,
+  #area-lembar-kerja-resmi #dlk-bhp-print-summary {
+    margin-block: 1px !important;
+  }
+}
