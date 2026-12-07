@@ -80,6 +80,9 @@ if (!appLogic.includes("window.medixPrintLKFromForm().catch") || appLogic.includ
 else pass('Preview cetak berjalan nonblocking setelah penyimpanan LK selesai');
 if (!appLogic.includes('await medixOpenLKPdf({ ...record, id: record.id || id })')) fail('Riwayat LK belum membuka PDF viewer dari snapshot arsip');
 else pass('Riwayat LK membuka PDF viewer dari snapshot arsip');
+const lkPdfGenerator = appLogic.slice(appLogic.indexOf('async function medixGenerateLkPdf'), appLogic.indexOf('async function medixOpenLKPdf'));
+if (!lkPdfGenerator.includes('const shiftY = (pageH - margin) * scaleFactor * (1 - fitScale)')) fail('Transform skala vertikal PDF LK belum mengunci margin atas 10 mm; konten berisiko bergeser ke bawah');
+else pass('Transform PDF LK mengunci posisi konten dari margin atas 10 mm setelah skala vertikal');
 
 for (const marker of ["'asset-stat-total': dataAlat.length", "'ticket-stat-total': dataTiket.length", "'doc-stat-total': docCountAll"]) {
   if (!appLogic.includes(marker)) fail('Penghitung KPI berbasis data tidak ditemukan: ' + marker);
