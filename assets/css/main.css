@@ -4980,3 +4980,114 @@ body.dark-mode .placeholder-slate-500::placeholder {
  #area-lembar-kerja-resmi > div{padding:8px!important}
  #area-lembar-kerja-resmi .lk-signature-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
+
+/* LK FORM V2: rapatkan section secara nyata dan satukan garis antar panel. */
+#area-lembar-kerja-resmi > div {
+  padding: 8px !important;
+}
+#area-lembar-kerja-resmi > div.space-y-3 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0 !important;
+}
+#area-lembar-kerja-resmi .grid,
+#area-lembar-kerja-resmi .lk-work-check-grid,
+#area-lembar-kerja-resmi .lk-environment-grid,
+#area-lembar-kerja-resmi .lk-reference-grid,
+#area-lembar-kerja-resmi .lk-reference-check-grid {
+  gap: 0 !important;
+}
+#area-lembar-kerja-resmi .lk-info-top-card,
+#area-lembar-kerja-resmi .lk-work-check-card,
+#area-lembar-kerja-resmi .lk-pfa-card,
+#area-lembar-kerja-resmi .lk-reference-card,
+#area-lembar-kerja-resmi .lk-bhp-usage-card,
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper,
+#area-lembar-kerja-resmi .lk-signature-grid,
+#area-lembar-kerja-resmi .lk-data-table,
+#area-lembar-kerja-resmi .lk-pfa-wrap {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#area-lembar-kerja-resmi .lk-work-check-grid > .lk-work-check-card {
+  margin: 0 -1px 0 0 !important;
+  border: 1px solid #64748b !important;
+  padding: 4px !important;
+}
+#area-lembar-kerja-resmi .lk-work-check-grid > .lk-work-check-card + .lk-work-check-card {
+  border-left: 0 !important;
+}
+#area-lembar-kerja-resmi .lk-info-top-card {
+  padding: 4px !important;
+  border-color: #64748b !important;
+}
+#area-lembar-kerja-resmi .lk-info-top-card + .lk-info-top-card {
+  border-left: 0 !important;
+}
+#area-lembar-kerja-resmi .lk-pfa-card,
+#area-lembar-kerja-resmi .lk-reference-card,
+#area-lembar-kerja-resmi .lk-bhp-usage-card,
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper {
+  border: 1px solid #64748b !important;
+  padding: 4px !important;
+  margin-top: -1px !important;
+}
+#area-lembar-kerja-resmi .lk-pfa-card + .lk-reference-card,
+#area-lembar-kerja-resmi .lk-reference-card + .lk-reference-card,
+#area-lembar-kerja-resmi .lk-reference-card + .lk-bhp-usage-card,
+#area-lembar-kerja-resmi .lk-bhp-usage-card + .lk-signature-grid {
+  margin-top: -1px !important;
+}
+#area-lembar-kerja-resmi .lk-pfa-head,
+#area-lembar-kerja-resmi .lk-reference-heading,
+#area-lembar-kerja-resmi .lk-bhp-usage-card > div:first-child {
+  margin: 0 !important;
+  padding: 3px 4px !important;
+  line-height: 1.15 !important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table,
+#area-lembar-kerja-resmi .lk-data-table,
+#area-lembar-kerja-resmi .lk-bhp-print-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  margin: 0 !important;
+}
+#area-lembar-kerja-resmi .lk-data-table th,
+#area-lembar-kerja-resmi .lk-data-table td,
+#area-lembar-kerja-resmi .lk-pfa-table th,
+#area-lembar-kerja-resmi .lk-pfa-table td,
+#area-lembar-kerja-resmi .lk-bhp-print-table th,
+#area-lembar-kerja-resmi .lk-bhp-print-table td {
+  border: 1px solid #64748b !important;
+  padding: 2px 3px !important;
+  line-height: 1.12 !important;
+}
+#area-lembar-kerja-resmi .lk-work-check-card h4,
+#area-lembar-kerja-resmi .lk-work-check-card > div,
+#area-lembar-kerja-resmi .lk-work-check-card [id^="box-list-"] {
+  margin-block: 0 !important;
+}
+#area-lembar-kerja-resmi .lk-work-check-card [id^="box-list-"] {
+  gap: 1px !important;
+}
+#area-lembar-kerja-resmi .lk-uraian-structured,
+#area-lembar-kerja-resmi .lk-uraian-field {
+  gap: 2px !important;
+  margin: 0 !important;
+}
+#area-lembar-kerja-resmi .lk-uraian-field textarea,
+#area-lembar-kerja-resmi .lk-reference-notes textarea {
+  min-height: 34px !important;
+  padding: 3px !important;
+}
+#area-lembar-kerja-resmi .lk-signature-grid {
+  margin-top: -1px !important;
+  border: 1px solid #64748b !important;
+}
+@media(max-width:767px) {
+  #area-lembar-kerja-resmi .lk-work-check-grid {grid-template-columns:1fr!important}
+  #area-lembar-kerja-resmi .lk-work-check-grid > .lk-work-check-card + .lk-work-check-card {
+    border-left: 1px solid #64748b !important;
+    border-top: 0 !important;
+  }
+}
