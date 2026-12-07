@@ -4210,8 +4210,6 @@ function renderMaintenanceHistory() {
                     cleaning: checked('dlk-pm-cleaning'), accessories: checked('dlk-pm-accessories'),
                     function: checked('dlk-pm-function'), performance: checked('dlk-pm-performance'),
                     consumable: checked('dlk-pm-consumable'), lubrication: checked('dlk-pm-lubrication'),
-                    stock: value('dlk-consumable-stock'), result: value('dlk-maintenance-result'),
-                    recommendation: value('dlk-maintenance-recommendation'),
                     notes: value('dlk-maintenance-notes')
                 }
             };
@@ -4226,9 +4224,7 @@ function renderMaintenanceHistory() {
                 'dlk-insulation-resistance':e.insulationResistance,'dlk-power-resistance':e.powerResistance,'dlk-leak-current':e.leakCurrent,
                 'dlk-leak-electrode':e.leakElectrode,'dlk-cleanliness':e.cleanliness,
                 'dlk-battery-condition':e.batteryCondition,'dlk-battery-vdc':e.batteryVdc,
-                'dlk-battery-reference':e.batteryReference,'dlk-consumable-stock':m.stock,
-                'dlk-maintenance-result':m.result,'dlk-maintenance-recommendation':m.recommendation,
-                'dlk-maintenance-notes':m.notes
+                'dlk-battery-reference':e.batteryReference,'dlk-maintenance-notes':m.notes
             };
             Object.entries(values).forEach(([id,val])=>{const el=document.getElementById(id);if(el)el.value=val||'';});
             const checks = {
@@ -4350,9 +4346,7 @@ function renderMaintenanceHistory() {
             band(y,5,'Pemeliharaan Preventif');y+=5;
             const pmLabels=[['Pembersihan Main Unit',pm.cleaning],['Pemeriksaan Aksesoris Alat',pm.accessories],['Pemantauan Fungsi Alat',pm.function],['Pemantauan Kinerja Alat',pm.performance],['Penggantian Consumable Part',pm.consumable],['Lubricating / Tightening',pm.lubrication]];
             const pw=C/3;for(let r=0;r<2;r++)for(let c=0;c<3;c++){const a=pmLabels[r*3+c];cell(L+c*pw,y,pw,6,a[0]+'  '+(a[1]?'[ X ]':'[   ]'),{size:4.6});}y+=12;
-            cell(L,y,C/3,6,'Stok Consumable: '+text(pm.stock),{size:4.6});cell(L+C/3,y,C/3,6,'Hasil Maintenance: '+text(pm.result),{size:4.6});cell(L+2*C/3,y,C/3,6,'Hasil: '+text(payload.hasilTunggal),{size:4.6});y+=6;
-            cell(L,y,C,5,'Rekomendasi Hasil Pekerjaan : '+text(pm.recommendation),{size:4.8});y+=5;
-            cell(L,y,C,5,'Catatan : '+text(pm.notes||payload.desc_kerja),{size:4.6});y+=5;
+            cell(L,y,C,5,'Catatan Teknisi : '+text(pm.notes||payload.desc_kerja),{size:4.6});y+=5;
             // Lima kolom BHP / aksesoris mengikuti tabel arsip LK rumah sakit.
             const bhpRows=arr(payload.bhpUsage);
             if(bhpRows.length){
@@ -5354,7 +5348,7 @@ function renderMaintenanceHistory() {
 
                 if (kategori === 'alatkerja') {
                     return `
-                        <div class="flex items-center justify-between bg-slate-50 border border-slate-200 p-1 rounded-lg gap-2 text-[10px]">
+                        <div class="flex items-center justify-between bg-slate-50 border border-slate-200 p-1 rounded-lg gap-2 text-[10px] lk-check-row">
                             <span class="flex-1 font-medium truncate text-slate-800">• ${namaItem}</span>
                             ${isUser ? '' : `<button type="button" onclick="hapusPoinSpesifik('${kategori}', ${i})" class="no-print text-rose-500 hover:text-rose-700 font-bold px-1.5 text-xs" title="Hapus Item">×</button>`}
                         </div>
@@ -5363,7 +5357,7 @@ function renderMaintenanceHistory() {
                     return `
                         <div class="flex items-center justify-between bg-slate-50 border border-slate-200 p-1 rounded-lg gap-2 text-[10px]">
                             <span class="flex-1 font-medium truncate text-slate-800">• ${namaItem}</span>
-                            <div class="flex items-center space-x-1 no-print text-slate-700">
+                            <div class="flex items-center gap-2 no-print text-slate-700 lk-check-options">
                                 <label class="cursor-pointer text-[9px]"><input type="radio" name="chk_${kategori}_${i}" ${statusItem==='Baik'?'checked':''} ${isUser?'disabled':''} onclick="updateStatusPoinCeklis('${kategori}', ${i}, 'Baik')"> Baik</label>
                                 <label class="cursor-pointer text-[9px]"><input type="radio" name="chk_${kategori}_${i}" ${statusItem==='Tidak'?'checked':''} ${isUser?'disabled':''} onclick="updateStatusPoinCeklis('${kategori}', ${i}, 'Tidak')"> Tidak</label>
                                 <label class="cursor-pointer text-[9px]"><input type="radio" name="chk_${kategori}_${i}" ${statusItem==='N/A'?'checked':''} ${isUser?'disabled':''} onclick="updateStatusPoinCeklis('${kategori}', ${i}, 'N/A')"> N/A</label>
@@ -5414,7 +5408,7 @@ function renderMaintenanceHistory() {
                 <td><input type="text" value="${medixEscPfa(r.t2||'')}" data-pfa-index="${i}" data-pfa-field="t2"></td>
                 <td><input type="text" value="${medixEscPfa(r.t3||'')}" data-pfa-index="${i}" data-pfa-field="t3"></td>
                 <td><input type="text" value="${medixEscPfa(r.acuan||'')}" data-pfa-index="${i}" data-pfa-field="acuan"></td>
-                <td class="pfa-center"><label title="Baik"><input type="radio" name="pfa-status-${i}" value="Baik" ${r.status==='Baik'?'checked':''} data-pfa-index="${i}" data-pfa-field="status"> B</label><label title="Tidak"><input type="radio" name="pfa-status-${i}" value="Tidak" ${r.status==='Tidak'?'checked':''} data-pfa-index="${i}" data-pfa-field="status"> T</label></td>
+                <td class="pfa-center"><label title="Baik"><input type="radio" name="pfa-status-${i}" value="Baik" ${r.status==='Baik'?'checked':''} data-pfa-index="${i}" data-pfa-field="status"> Baik</label><label title="Tidak"><input type="radio" name="pfa-status-${i}" value="Tidak" ${r.status==='Tidak'?'checked':''} data-pfa-index="${i}" data-pfa-field="status"> Tidak</label></td>
             </tr>`).join('');
             body.querySelectorAll('[data-pfa-index][data-pfa-field]').forEach(el=>{
                 const handler=()=>{const i=Number(el.dataset.pfaIndex),field=el.dataset.pfaField;if(!pemeriksaanKinerjaLK[i])return;pemeriksaanKinerjaLK[i][field]=el.type==='radio'?(el.checked?el.value:pemeriksaanKinerjaLK[i][field]):el.value;};
@@ -8295,168 +8289,3 @@ function renderMaintenanceHistory() {
         }
 
 
-/* Legacy LK PDF migration: extract searchable text locally for review.
-   This deliberately does not save or overwrite records automatically. */
-async function medixReadLegacyLkPdf(file) {
-    const status = document.getElementById('dlk-legacy-import-status');
-    const result = document.getElementById('dlk-legacy-import-result');
-    const output = document.getElementById('dlk-legacy-import-text');
-    const pagesLabel = document.getElementById('dlk-legacy-import-pages');
-    if (!file || !status || !result || !output) return;
-    result.classList.add('hidden');
-    output.value = '';
-    if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name || '')) {
-        status.textContent = 'File harus berformat PDF.';
-        return;
-    }
-    if (file.size > 20 * 1024 * 1024) {
-        status.textContent = 'Ukuran PDF maksimal 20 MB untuk proses pembacaan lokal.';
-        return;
-    }
-    if (!window.pdfjsLib?.getDocument) {
-        status.textContent = 'Mesin pembaca PDF belum tersedia. Muat ulang aplikasi dan coba kembali.';
-        return;
-    }
-    status.textContent = 'Sedang membaca teks PDF di perangkat...';
-    try {
-        if (window.pdfjsLib.GlobalWorkerOptions) {
-            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        }
-        const buffer = await file.arrayBuffer();
-        const pdf = await window.pdfjsLib.getDocument({ data: buffer }).promise;
-        const pageTexts = [];
-        for (let pageNo = 1; pageNo <= pdf.numPages; pageNo++) {
-            const page = await pdf.getPage(pageNo);
-            const content = await page.getTextContent();
-            const lines = [];
-            let currentY = null;
-            let currentLine = [];
-            content.items.forEach(item => {
-                if (!item.str) return;
-                const y = Math.round(item.transform?.[5] || 0);
-                if (currentY !== null && Math.abs(y - currentY) > 3) {
-                    if (currentLine.length) lines.push(currentLine.join(' ').replace(/\s+/g, ' ').trim());
-                    currentLine = [];
-                }
-                currentY = y;
-                currentLine.push(item.str);
-            });
-            if (currentLine.length) lines.push(currentLine.join(' ').replace(/\s+/g, ' ').trim());
-            pageTexts.push('--- HALAMAN ' + pageNo + ' ---\n' + lines.filter(Boolean).join('\n'));
-        }
-        const extracted = pageTexts.join('\n\n').trim();
-        output.value = extracted;
-        if (pagesLabel) pagesLabel.textContent = file.name + ' • ' + pdf.numPages + ' halaman • ' + extracted.length.toLocaleString('id-ID') + ' karakter terbaca';
-        result.classList.remove('hidden');
-        status.textContent = extracted.length
-            ? 'Ekstraksi selesai. Cocokkan teks dengan dokumen asli sebelum digunakan.'
-            : 'PDF tidak memiliki lapisan teks yang dapat diekstrak. Kemungkinan berupa hasil scan/gambar.';
-        if (!extracted) output.value = 'Tidak ditemukan teks digital. Dokumen kemungkinan berupa hasil scan. Gunakan PDF asli sebagai acuan input manual.';
-    } catch (error) {
-        console.error('[MEDIX] Pembacaan PDF LK lama gagal:', error);
-        status.textContent = 'PDF gagal dibaca: ' + (error?.message || error);
-    }
-}
-function medixCopyLegacyLkText() {
-    const output = document.getElementById('dlk-legacy-import-text');
-    if (!output?.value) return;
-    output.select();
-    try {
-        if (navigator.clipboard?.writeText) {
-            navigator.clipboard.writeText(output.value).then(
-                () => showToast('Teks hasil ekstraksi berhasil disalin.', 'success'),
-                () => { document.execCommand('copy'); showToast('Teks hasil ekstraksi disalin.', 'success'); }
-            );
-        } else {
-            document.execCommand('copy');
-            showToast('Teks hasil ekstraksi disalin.', 'success');
-        }
-    } catch (error) {
-        showToast('Tidak dapat menyalin teks. Silakan salin manual.', 'warning');
-    }
-}
-
-
-/* Map common legacy LK labels to editable fields. Asset identity is intentionally
-   excluded because it must come from the MEDIX asset master. */
-function medixParseLegacyLkDraft(raw) {
-    const text = String(raw || '').replace(/\r/g, '\n');
-    const get = (labels) => {
-        const names = labels.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-        const re = new RegExp('(?:^|\\n)\\s*(?:' + names + ')\\s*[:：-]\\s*([\\s\\S]*?)(?=\\n\\s*(?:No\\.?\\s*LK|Tanggal|Tgl\\.?|Waktu|Jenis|Hasil|Keluhan|Penyebab|Pengecekan|Pemeriksaan|Solusi|Suhu|Kelembaban|Kelembapan|Teknisi|Nama Teknisi|$)|$)', 'i');
-        const m = text.match(re);
-        return m ? m[1].trim().replace(/\n{2,}/g, '\n') : '';
-    };
-    const dateMatch = text.match(/(?:Tanggal|Tgl\.?|Waktu Pengerjaan)\s*[:：-]?\s*(\d{1,2}[/-]\d{1,2}[/-]\d{4}|\d{4}-\d{2}-\d{2})(?:\s+(\d{1,2}:\d{2}))?/i);
-    let dateValue = '';
-    if (dateMatch) {
-        const rawDate = dateMatch[1];
-        if (/^\d{4}-/.test(rawDate)) dateValue = rawDate;
-        else {
-            const parts = rawDate.split(/[/-]/).map(Number);
-            const [dd, mm, yyyy] = parts;
-            if (dd > 0 && dd <= 31 && mm > 0 && mm <= 12) dateValue = yyyy+'-'+String(mm).padStart(2,'0')+'-'+String(dd).padStart(2,'0');
-        }
-        if (dateValue && dateMatch[2]) dateValue += 'T' + dateMatch[2];
-    }
-    const numberAfter = (labels) => {
-        const value = get(labels);
-        const m = value.match(/-?\d+(?:[.,]\d+)?/);
-        return m ? m[0].replace(',', '.') : '';
-    };
-    return {
-        date: dateValue,
-        keluhan: get(['Keluhan','Keluhan/Permasalahan','Permasalahan']),
-        penyebab: get(['Penyebab','Analisa Penyebab']),
-        pengecekan: get(['Pengecekan','Pemeriksaan','Hasil Pengecekan','Analisa']),
-        solusi: get(['Solusi','Tindakan','Perbaikan']),
-        suhu: numberAfter(['Suhu Ruangan','Suhu']),
-        lembab: numberAfter(['Kelembaban','Kelembapan','RH']),
-        jenis: get(['Jenis Pekerjaan','Jenis Pemeliharaan']),
-        hasil: get(['Hasil Pemeriksaan','Kesimpulan','Hasil']),
-        teknisi: get(['Nama Teknisi','Teknisi'])
-    };
-}
-function medixApplyLegacyLkDraft() {
-    const status = document.getElementById('dlk-legacy-import-status');
-    const raw = document.getElementById('dlk-legacy-import-text')?.value || '';
-    if (!raw.trim()) { if(status) status.textContent = 'Belum ada teks PDF untuk diterapkan.'; return; }
-    if (document.getElementById('dlk-firebase-id')?.value) {
-        showToast('LK tersimpan bersifat final. Buat LK baru untuk migrasi dokumen lama.', 'warning');
-        return;
-    }
-    const draft = medixParseLegacyLkDraft(raw);
-    const fields = [
-        ['dlk-tgl', draft.date], ['dlk-uraian-keluhan', draft.keluhan],
-        ['dlk-uraian-penyebab', draft.penyebab], ['dlk-uraian-pengecekan', draft.pengecekan],
-        ['dlk-uraian-solusi', draft.solusi], ['dlk-env-suhu', draft.suhu],
-        ['dlk-env-lembab', draft.lembab]
-    ];
-    let applied = 0;
-    fields.forEach(([id,value]) => {
-        const el = document.getElementById(id);
-        if (!el || !value || el.readOnly || el.disabled) return;
-        el.value = value;
-        el.dispatchEvent(new Event('input', {bubbles:true}));
-        el.dispatchEvent(new Event('change', {bubbles:true}));
-        applied++;
-    });
-    if (draft.jenis) {
-        const wanted = /preventive|pencegahan/i.test(draft.jenis) ? 'Preventive Maintenance'
-            : /corrective|perbaikan/i.test(draft.jenis) ? 'Corrective Maintenance'
-            : /inspection|inspeksi/i.test(draft.jenis) ? 'Inspection' : '';
-        if (wanted) {
-            const radio = [...document.querySelectorAll('input[name="dlk-jenis"]')].find(x => x.value.toLowerCase() === wanted.toLowerCase());
-            if (radio) { radio.checked = true; radio.dispatchEvent(new Event('change',{bubbles:true})); applied++; }
-        }
-    }
-    if (draft.teknisi) {
-        const select = document.getElementById('dlk-select-nama-teknisi');
-        const option = [...(select?.options || [])].find(x => x.text.trim().toLowerCase() === draft.teknisi.toLowerCase() || x.value.trim().toLowerCase() === draft.teknisi.toLowerCase());
-        if (option) { select.value = option.value; select.dispatchEvent(new Event('change',{bubbles:true})); applied++; }
-    }
-    if (status) status.textContent = applied
-        ? applied + ' kolom terisi dari PDF. Lengkapi identitas aset dan periksa semua data sebelum menyimpan.'
-        : 'Tidak ditemukan label yang cocok. Gunakan teks PDF sebagai acuan input manual.';
-    showToast(applied ? applied + ' kolom formulir terisi. Periksa kembali sebelum simpan.' : 'Tidak ada kolom yang cocok untuk diisi otomatis.', applied ? 'success' : 'warning');
-}
