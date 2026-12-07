@@ -4352,6 +4352,7 @@ function renderMaintenanceHistory() {
             // Final result and three equal signature boxes.
             const result=payload.hasilTunggal||pm.result||'-';
             cell(L,y,C,6,'Hasil Pemeriksaan Akhir :  '+result,{bold:true,size:5.2});y+=6;
+            band(y,5,'Tanda Tangan');y+=5;
             const sigTop=y,sigW=C/3,sigs=[
                 {title:'Teknisi Pelaksana',name:payload.teknisiTtd,data:payload.ttdTeknisi},
                 {title:'Kepala Ruangan / Petugas',name:payload.saksiTtd,data:payload.ttdUser},
