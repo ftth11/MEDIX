@@ -4288,28 +4288,45 @@ function renderMaintenanceHistory() {
                 pdf.setFont('helvetica', 'bold'); pdf.setFontSize(9.2);
                 pdf.text('LEMBAR KERJA PEMELIHARAAN ALAT KESEHATAN', 105, y + 3, { align: 'center' });
                 y += 6;
-                pdf.setFont('helvetica', 'normal'); pdf.setFontSize(7);
+                pdf.setFont('helvetica', 'normal'); pdf.setFontSize(6.5);
                 const dt = String(payload.textTgl || '').replace('T', ' ');
-                pdf.text(`No. Lembar Kerja: ${payload.noLk || '-'}`, left + 1, y + 3);
-                pdf.text(`Jenis: ${payload.jenisKerja || '-'}`, 91, y + 3, { align: 'center' });
-                pdf.text(`Tanggal: ${dt || '-'}`, right - 1, y + 3, { align: 'right' });
-                y += 6;
-                pdf.setDrawColor(...lineColor); pdf.rect(left, y, width, 20);
+                const metaY = y + 3;
+                pdf.text('No. LK', left + 1, metaY);
+                pdf.text(pdf.splitTextToSize(String(payload.noLk || '-'), 43).slice(0, 1), left + 16, metaY);
+                pdf.text('Jenis Pekerjaan', 79, metaY);
+                pdf.text(pdf.splitTextToSize(String(payload.jenisKerja || '-'), 39).slice(0, 1), 101, metaY);
+                pdf.text('Tanggal', right - 43, metaY);
+                pdf.text(pdf.splitTextToSize(dt || '-', 34).slice(0, 1), right - 1, metaY, { align: 'right' });
+                y += 7;
+                pdf.setDrawColor(...lineColor); pdf.setFillColor(255,255,255); pdf.rect(left, y, width, 22, 'FD');
                 pdf.setFillColor(242, 245, 248); pdf.rect(left, y, width, 4, 'F');
-                pdf.setFont('helvetica', 'bold'); pdf.setFontSize(6.5); pdf.text('DATA ALAT KESEHATAN', left + 2, y + 2.8);
-                pdf.setFont('helvetica', 'normal'); pdf.setFontSize(7);
+                pdf.setFont('helvetica', 'bold'); pdf.setFontSize(6.5); pdf.setTextColor(...dark);
+                pdf.text('DATA ALAT KESEHATAN', left + 2, y + 2.8);
                 const rows = [
-                    [`Nama Alat: ${alat.nama || '-'}`, `No. Inventaris: ${alat.kodeAlat || alat.kodeAset || alat.kode || '-'}`],
-                    [`Merk / Tipe: ${[alat.merk, alat.tipe].filter(Boolean).join(' / ') || '-'}`, `No. Seri: ${alat.seri || '-'}`],
-                    [`Instalasi / Ruangan: ${alat.ruangan || alat.lokasi || '-'}`, `Tgl Kalibrasi: ${payload.tglKalibrasi || '-'}`],
-                    [`Tgl Berakhir Kalibrasi: ${payload.tglExpKalibrasi || '-'}`, `Hasil: ${payload.hasilTunggal || '-'}`]
+                    [['Nama Alat', alat.nama], ['No. Inventaris', alat.kodeAlat || alat.kodeAset || alat.kode],
+                     ['Merk / Tipe', [alat.merk, alat.tipe].filter(Boolean).join(' / ')], ['No. Seri', alat.seri]],
+                    [['Instalasi / Ruangan', alat.ruangan || alat.lokasi], ['Tgl Kalibrasi', payload.tglKalibrasi],
+                     ['Tgl Berakhir Kalibrasi', payload.tglExpKalibrasi], ['Hasil', payload.hasilTunggal]]
                 ];
-                rows.forEach((r, i) => {
-                    const yy = y + 7 + i * 3.2;
-                    pdf.text(r[0], left + 2, yy);
-                    pdf.text(r[1], 108, yy);
+                const pairW = width / 2;
+                rows.forEach((row, ri) => {
+                    const yy = y + 7 + ri * 7.2;
+                    for (let p = 0; p < 2; p++) {
+                        const baseX = left + p * pairW;
+                        const [labelA, valueA, labelB, valueB] = p === 0
+                            ? [row[0][0], row[0][1], row[2][0], row[2][1]]
+                            : [row[1][0], row[1][1], row[3][0], row[3][1]];
+                        pdf.setFont('helvetica','bold'); pdf.setFontSize(5.7); pdf.setTextColor(70,80,90);
+                        pdf.text(labelA + ':', baseX + 2, yy);
+                        pdf.setFont('helvetica','normal'); pdf.setFontSize(6.2); pdf.setTextColor(...dark);
+                        pdf.text(pdf.splitTextToSize(String(valueA || '-'), pairW - 35).slice(0,1), baseX + 27, yy);
+                        pdf.setFont('helvetica','bold'); pdf.setFontSize(5.7); pdf.setTextColor(70,80,90);
+                        pdf.text(labelB + ':', baseX + 2, yy + 3.2);
+                        pdf.setFont('helvetica','normal'); pdf.setFontSize(6.2); pdf.setTextColor(...dark);
+                        pdf.text(pdf.splitTextToSize(String(valueB || '-'), pairW - 35).slice(0,1), baseX + 27, yy + 3.2);
+                    }
                 });
-                y += 23;
+                y += 25;
             }
 
             function pageBreak(required = 18) {
@@ -4478,20 +4495,28 @@ function renderMaintenanceHistory() {
                 ['Ukur 2', 19], ['Ukur 3', 19], ['Acuan', 27], ['Hasil', 25]
             ];
             let cx = left;
-            pdf.setFillColor(242, 245, 248); pdf.setDrawColor(...lineColor);
-            cols.forEach(([label, w]) => { pdf.rect(cx, y, w, 6, 'FD'); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(5.8); pdf.text(label, cx + w / 2, y + 4, { align: 'center' }); cx += w; });
+            pdf.setFillColor(242, 245, 248); pdf.setDrawColor(...lineColor); pdf.setTextColor(...dark);
+            cols.forEach(([label, w]) => {
+                pdf.rect(cx, y, w, 6, 'FD');
+                pdf.setFont('helvetica', 'bold'); pdf.setFontSize(5.8);
+                pdf.setTextColor(...dark); pdf.text(label, cx + w / 2, y + 4, { align: 'center' }); cx += w;
+            });
             y += 6;
             const pfaRows = pfa.length ? pfa : [{ nama: 'Belum ada data pemeriksaan', satuan: '', setting: '', t1: '', t2: '', t3: '', acuan: '', status: '' }];
             pfaRows.forEach(row => {
                 const vals = [row.nama || '-', row.satuan || '-', row.setting || '-', row.t1 || '-', row.t2 || '-', row.t3 || '-', row.acuan || '-', row.status || '-'];
-                const heights = vals.map((v, i) => pdf.splitTextToSize(String(v), cols[i][1] - 2).length);
-                const rh = Math.max(6, Math.min(12, Math.max(...heights) * 2.7 + 2));
+                const heights = vals.map((v, i) => pdf.splitTextToSize(String(v), cols[i][1] - 3).length);
+                const rh = Math.max(6, Math.min(15, Math.max(...heights) * 2.7 + 2));
                 let xx = left;
                 vals.forEach((v, i) => {
-                    pdf.setDrawColor(190, 198, 205); pdf.rect(xx, y, cols[i][1], rh);
-                    pdf.setFont('helvetica', 'normal'); pdf.setFontSize(5.7);
-                    pdf.text(pdf.splitTextToSize(String(v), cols[i][1] - 2).slice(0, 2), xx + 1, y + 2.8);
-                    xx += cols[i][1];
+                    const colW = cols[i][1];
+                    pdf.setFillColor(255,255,255); pdf.setDrawColor(190,198,205);
+                    pdf.rect(xx, y, colW, rh, 'FD');
+                    pdf.setFont('helvetica', 'normal'); pdf.setFontSize(5.7); pdf.setTextColor(...dark);
+                    const lines = pdf.splitTextToSize(String(v), colW - 3).slice(0, 4);
+                    const centered = i > 0;
+                    pdf.text(lines, centered ? xx + colW/2 : xx + 1.5, y + 2.8, centered ? { align: 'center' } : {});
+                    xx += colW;
                 });
                 y += rh;
             });
@@ -4518,7 +4543,7 @@ function renderMaintenanceHistory() {
                 const bhpCols = [['Nama Item', 100], ['Jumlah', 25], ['Satuan', 25], ['Keterangan', 40]];
                 let xx = left;
                 pdf.setFillColor(242,245,248);
-                bhpCols.forEach(([label,w])=>{pdf.rect(xx,y,w,6,'FD');pdf.setFont('helvetica','bold');pdf.setFontSize(6);pdf.text(label,xx+2,y+4);xx+=w;});
+                bhpCols.forEach(([label,w])=>{pdf.setFillColor(242,245,248);pdf.setDrawColor(...lineColor);pdf.rect(xx,y,w,6,'FD');pdf.setFont('helvetica','bold');pdf.setFontSize(6);pdf.setTextColor(...dark);pdf.text(label,xx+2,y+4);xx+=w;});
                 y += 6;
                 bhp.forEach(item=>{
                     const vals=[item.namaItem||item.nama||item.itemName||'-',String(item.qty??'-'),item.satuan||'-',item.keterangan||'-'];
@@ -4526,7 +4551,7 @@ function renderMaintenanceHistory() {
                     const lines=vals.map((v,i)=>pdf.splitTextToSize(String(v),bhpCols[i][1]-3));
                     const rowH=Math.max(6,Math.min(15,Math.max(...lines.map(v=>v.length))*2.7+2));
                     pageBreak(rowH+2); let x=left;
-                    vals.forEach((v,i)=>{pdf.rect(x,y,bhpCols[i][1],rowH);pdf.setFont('helvetica','normal');pdf.setFontSize(6);pdf.text(lines[i].slice(0,4),x+1.5,y+2.8);x+=bhpCols[i][1];});
+                    vals.forEach((v,i)=>{pdf.setFillColor(255,255,255);pdf.setDrawColor(190,198,205);pdf.rect(x,y,bhpCols[i][1],rowH,'FD');pdf.setFont('helvetica','normal');pdf.setFontSize(6);pdf.setTextColor(...dark);const centered=i===1||i===2;pdf.text(lines[i].slice(0,4),centered?x+bhpCols[i][1]/2:x+1.5,y+2.8,centered?{align:'center'}:{});x+=bhpCols[i][1];});
                     y+=rowH;
                 });
                 y+=3;
