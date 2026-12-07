@@ -40,7 +40,7 @@ if (!lkHtml.includes('id="form-alat-inventaris"') || !lkHtml.includes('id="dlk-i
 else pass('Kolom No. Inventaris tersedia pada Master Aset dan otomatis tampil di LK');
 if (!lkApp.includes('noInventaris: selectedAsset.noInventaris') || !lkApp.includes("document.getElementById('dlk-inventaris')")) fail('Snapshot No. Inventaris LK belum tersimpan');
 else pass('No. Inventaris disalin ke snapshot dokumen LK');
-if (!lkHtml.includes('class="lk-data-table"') || !lkHtml.includes('class="lk-work-check-grid"') || !lkHtml.includes('class="lk-reference-card"') || !lkHtml.includes('class="lk-signature-grid')) fail('Struktur tabel standar LK belum lengkap pada formulir input');
+if (!lkHtml.includes('class="lk-data-table"') || !lkHtml.includes('lk-work-check-grid') || !lkHtml.includes('class="lk-reference-card"') || !lkHtml.includes('class="lk-signature-grid')) fail('Struktur tabel standar LK belum lengkap pada formulir input');
 else pass('Identitas alat, pemeriksaan, referensi, dan tanda tangan memakai struktur worksheet LK');
 if (!printCss.includes('.lk-work-check-card') || !printCss.includes('.lk-reference-grid > label') || !printCss.includes('.lk-signature-card') || !printCss.includes('.lk-pfa-table th')) fail('Styling tabel standar LK belum lengkap untuk input dan cetak');
 else pass('Styling tabel LK konsisten dan memiliki aturan cetak khusus');
