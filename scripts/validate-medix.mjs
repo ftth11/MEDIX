@@ -72,7 +72,7 @@ if (!lkPdfRenderer.includes("const noLkDisplay = record.noLk || record.nomorLk |
 else pass('Nomor LK dan waktu pengerjaan diambil dari arsip serta seluruh input teks dirender sebagai elemen yang terbaca');
 if (!pdfExporter.includes('.medix-lk-pdf-field{display:flex!important;align-items:center!important;justify-content:center!important') || !pdfExporter.includes('th,#area-lembar-kerja-resmi.medix-lk-pdf-render td{vertical-align:middle!important;text-align:center!important') || !pdfExporter.includes('overflow-wrap:anywhere!important')) fail('Perataan teks, pemenggalan baris, atau tinggi tabel PDF belum mencegah isian terpotong');
 else pass('Isi kolom PDF rata tengah, terbungkus otomatis, dan tinggi baris mengikuti isi');
-if (!pdfExporter.includes('[data-pdf-field="dlk-no"]{width:190px!important') || !pdfExporter.includes('[data-pdf-field="dlk-tgl"]{width:145px!important') || !pdfExporter.includes('font-size:10px!important;font-weight:700!important')) fail('Ukuran nomor LK dan waktu pengerjaan belum diseragamkan');
+if (!pdfExporter.includes('.lk-document-meta{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important') || !pdfExporter.includes('[data-pdf-field="dlk-no"]{width:145px!important') || !pdfExporter.includes('[data-pdf-field="dlk-tgl"]{width:155px!important') || !pdfExporter.includes('border-bottom:1px solid #475569!important')) fail('Posisi dan ukuran nomor LK/waktu pengerjaan belum mengikuti dua kolom metadata yang rapi');
 else pass('Nomor LK dan waktu pengerjaan memakai ukuran huruf seragam dan lebar bidang terukur');
 
 
