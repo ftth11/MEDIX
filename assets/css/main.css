@@ -4235,3 +4235,68 @@ body.dark-mode .placeholder-slate-400::placeholder,
 body.dark-mode .placeholder-slate-500::placeholder {
   color: #8fa1b6 !important;
 }
+
+
+/* LK master worksheet: aligned asset identity table shared by form and native print clone. */
+#area-lembar-kerja-resmi .lk-data-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border: 1px solid #9aa6b2;
+  background: #fff;
+  color: #192634;
+  font-size: 9px;
+}
+#area-lembar-kerja-resmi .lk-data-table th,
+#area-lembar-kerja-resmi .lk-data-table td {
+  border: 1px solid #c5cdd5;
+  padding: 3px 5px;
+  vertical-align: middle;
+  text-align: left;
+}
+#area-lembar-kerja-resmi .lk-data-table th {
+  width: 19%;
+  background: #eef2f5;
+  color: #344253;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#area-lembar-kerja-resmi .lk-data-table td {
+  width: 31%;
+  min-width: 0;
+}
+#area-lembar-kerja-resmi .lk-data-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid #d5dce3;
+  border-radius: 0;
+  padding: 2px 1px;
+  background: #fff;
+  color: #17212b;
+  font: inherit;
+  line-height: 1.35;
+  outline: none;
+}
+#area-lembar-kerja-resmi .lk-data-input:focus {
+  border-bottom-color: #2563eb;
+}
+@media print {
+  #area-lembar-kerja-resmi .lk-data-table {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    font-size: 8px;
+  }
+  #area-lembar-kerja-resmi .lk-data-table th,
+  #area-lembar-kerja-resmi .lk-data-table td {
+    padding: 2px 4px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #area-lembar-kerja-resmi .lk-data-table th { background: #eef2f5 !important; }
+  #area-lembar-kerja-resmi .lk-data-input {
+    color: #111827 !important;
+    background: transparent !important;
+  }
+}
