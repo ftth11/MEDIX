@@ -8647,3 +8647,88 @@ function medixCopyLegacyLkText() {
         showToast('Tidak dapat menyalin teks. Silakan salin manual.', 'warning');
     }
 }
+
+
+/* Map common legacy LK labels to editable fields. Asset identity is intentionally
+   excluded because it must come from the MEDIX asset master. */
+function medixParseLegacyLkDraft(raw) {
+    const text = String(raw || '').replace(/\r/g, '\n');
+    const get = (labels) => {
+        const names = labels.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+        const re = new RegExp('(?:^|\\n)\\s*(?:' + names + ')\\s*[:：-]\\s*([\\s\\S]*?)(?=\\n\\s*(?:No\\.?\\s*LK|Tanggal|Tgl\\.?|Waktu|Jenis|Hasil|Keluhan|Penyebab|Pengecekan|Pemeriksaan|Solusi|Suhu|Kelembaban|Kelembapan|Teknisi|Nama Teknisi|$)|$)', 'i');
+        const m = text.match(re);
+        return m ? m[1].trim().replace(/\\n{2,}/g, '\\n') : '';
+    };
+    const dateMatch = text.match(/(?:Tanggal|Tgl\.?|Waktu Pengerjaan)\s*[:：-]?\s*(\d{1,2}[/-]\d{1,2}[/-]\d{4}|\d{4}-\d{2}-\d{2})(?:\s+(\d{1,2}:\d{2}))?/i);
+    let dateValue = '';
+    if (dateMatch) {
+        const rawDate = dateMatch[1];
+        if (/^\d{4}-/.test(rawDate)) dateValue = rawDate;
+        else {
+            const parts = rawDate.split(/[/-]/).map(Number);
+            const [dd, mm, yyyy] = parts;
+            if (dd > 0 && dd <= 31 && mm > 0 && mm <= 12) dateValue = yyyy+'-'+String(mm).padStart(2,'0')+'-'+String(dd).padStart(2,'0');
+        }
+        if (dateValue && dateMatch[2]) dateValue += 'T' + dateMatch[2];
+    }
+    const numberAfter = (labels) => {
+        const value = get(labels);
+        const m = value.match(/-?\\d+(?:[.,]\\d+)?/);
+        return m ? m[0].replace(',', '.') : '';
+    };
+    return {
+        date: dateValue,
+        keluhan: get(['Keluhan','Keluhan/Permasalahan','Permasalahan']),
+        penyebab: get(['Penyebab','Analisa Penyebab']),
+        pengecekan: get(['Pengecekan','Pemeriksaan','Hasil Pengecekan','Analisa']),
+        solusi: get(['Solusi','Tindakan','Perbaikan']),
+        suhu: numberAfter(['Suhu Ruangan','Suhu']),
+        lembab: numberAfter(['Kelembaban','Kelembapan','RH']),
+        jenis: get(['Jenis Pekerjaan','Jenis Pemeliharaan']),
+        hasil: get(['Hasil Pemeriksaan','Kesimpulan','Hasil']),
+        teknisi: get(['Nama Teknisi','Teknisi'])
+    };
+}
+function medixApplyLegacyLkDraft() {
+    const status = document.getElementById('dlk-legacy-import-status');
+    const raw = document.getElementById('dlk-legacy-import-text')?.value || '';
+    if (!raw.trim()) { if(status) status.textContent = 'Belum ada teks PDF untuk diterapkan.'; return; }
+    if (document.getElementById('dlk-firebase-id')?.value) {
+        showToast('LK tersimpan bersifat final. Buat LK baru untuk migrasi dokumen lama.', 'warning');
+        return;
+    }
+    const draft = medixParseLegacyLkDraft(raw);
+    const fields = [
+        ['dlk-tgl', draft.date], ['dlk-uraian-keluhan', draft.keluhan],
+        ['dlk-uraian-penyebab', draft.penyebab], ['dlk-uraian-pengecekan', draft.pengecekan],
+        ['dlk-uraian-solusi', draft.solusi], ['dlk-env-suhu', draft.suhu],
+        ['dlk-env-lembab', draft.lembab]
+    ];
+    let applied = 0;
+    fields.forEach(([id,value]) => {
+        const el = document.getElementById(id);
+        if (!el || !value || el.readOnly || el.disabled) return;
+        el.value = value;
+        el.dispatchEvent(new Event('input', {bubbles:true}));
+        el.dispatchEvent(new Event('change', {bubbles:true}));
+        applied++;
+    });
+    if (draft.jenis) {
+        const wanted = /preventive|pencegahan/i.test(draft.jenis) ? 'Preventive Maintenance'
+            : /corrective|perbaikan/i.test(draft.jenis) ? 'Corrective Maintenance'
+            : /inspection|inspeksi/i.test(draft.jenis) ? 'Inspection' : '';
+        if (wanted) {
+            const radio = [...document.querySelectorAll('input[name="dlk-jenis"]')].find(x => x.value.toLowerCase() === wanted.toLowerCase());
+            if (radio) { radio.checked = true; radio.dispatchEvent(new Event('change',{bubbles:true})); applied++; }
+        }
+    }
+    if (draft.teknisi) {
+        const select = document.getElementById('dlk-select-nama-teknisi');
+        const option = [...(select?.options || [])].find(x => x.text.trim().toLowerCase() === draft.teknisi.toLowerCase() || x.value.trim().toLowerCase() === draft.teknisi.toLowerCase());
+        if (option) { select.value = option.value; select.dispatchEvent(new Event('change',{bubbles:true})); applied++; }
+    }
+    if (status) status.textContent = applied
+        ? applied + ' kolom terisi dari PDF. Lengkapi identitas aset dan periksa semua data sebelum menyimpan.'
+        : 'Tidak ditemukan label yang cocok. Gunakan teks PDF sebagai acuan input manual.';
+    showToast(applied ? applied + ' kolom formulir terisi. Periksa kembali sebelum simpan.' : 'Tidak ada kolom yang cocok untuk diisi otomatis.', applied ? 'success' : 'warning');
+}
