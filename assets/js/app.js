@@ -4322,7 +4322,7 @@ function renderMaintenanceHistory() {
             }
             // Performance matrix in the same wide horizontal position as the hospital sheet.
             band(y,5,'Pemeriksaan Kinerja Alat');y+=5;
-            const pcols=[36,14,19,19,19,19,27,42],ph=['Parameter','Satuan','Nilai Setting','Nilai Terukur 1','Nilai Terukur 2','Nilai Terukur 3','Nilai Acuan','Baik / Tidak'];
+            const pcols=[32,12,18,18,18,18,28,46],ph=['Parameter','Satuan','Nilai Setting','Nilai Terukur 1','Nilai Terukur 2','Nilai Terukur 3','Nilai Acuan','Baik / Tidak'];
             let x=L;ph.forEach((v,i)=>{cell(x,y,pcols[i],5,v,{bold:true,size:4.5,align:'center',fill:pale});x+=pcols[i];});y+=5;
             const pRows=Math.max(1,Math.min(7,pfa.length||6));
             for(let r=0;r<pRows;r++){const a=pfa[r]||{};const vals=[a.nama||a.parameter||'',a.satuan||a.unit||'',a.setting||a.nilaiSetting||'',a.t1||a.nilaiTerukur1||'',a.t2||a.nilaiTerukur2||'',a.t3||a.nilaiTerukur3||'',a.acuan||a.nilaiAcuan||'',a.status||a.hasil||''];
@@ -4330,7 +4330,7 @@ function renderMaintenanceHistory() {
             // Daya, battery and preventive maintenance blocks.
             const leftW=58,midW=48,rightW=C-leftW-midW;
             cell(L,y,leftW,5,'Daya Alat',{bold:true,size:5});cell(L+leftW,y,midW,5,'Pemeriksaan kondisi Battery Internal',{bold:true,size:5});cell(L+leftW+midW,y,rightW,5,'Spesifikasi / Hasil ukur',{bold:true,size:5});y+=5;
-            cell(L,y,leftW,7,'Daya alat: '+text(listrik.powerVa)+' VA',{size:4.8});cell(L+leftW,y,midW,7,'Battery: '+text(listrik.batteryCondition),{size:4.8});cell(L+leftW+midW,y,rightW/2,7,'Terukur: '+text(listrik.batteryVdc),{size:4.6});cell(L+leftW+midW+rightW/2,y,rightW/2,7,'Acuan: '+text(listrik.batteryReference),{size:4.6});y+=7;
+            cell(L,y,leftW,7,'Daya alat: '+text(listrik.powerVa)+' VA',{size:4.8});cell(L+leftW,y,midW,7,'Battery: '+text(listrik.batteryCondition)+' | Kebersihan: '+text(listrik.cleanliness),{size:4.5});cell(L+leftW+midW,y,rightW/2,7,'Terukur: '+text(listrik.batteryVdc),{size:4.6});cell(L+leftW+midW+rightW/2,y,rightW/2,7,'Acuan: '+text(listrik.batteryReference),{size:4.6});y+=7;
             band(y,5,'Pemeliharaan Preventif');y+=5;
             const pmLabels=[['Pembersihan Main Unit',pm.cleaning],['Pemeriksaan Aksesoris Alat',pm.accessories],['Pemantauan Fungsi Alat',pm.function],['Pemantauan Kinerja Alat',pm.performance],['Penggantian Consumable Part',pm.consumable],['Lubricating / Tightening',pm.lubrication]];
             const pw=C/3;for(let r=0;r<2;r++)for(let c=0;c<3;c++){const a=pmLabels[r*3+c];cell(L+c*pw,y,pw,6,a[0]+'  '+(a[1]?'[ X ]':'[   ]'),{size:4.6});}y+=12;
