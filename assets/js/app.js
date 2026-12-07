@@ -4285,7 +4285,7 @@ function renderMaintenanceHistory() {
             line(L,y+21,R,y+21,.35);line(L,y+22,R,y+22,.15);y+=23;
             cell(L,y,C,5,'LEMBAR KERJA PEMELIHARAAN ALAT KESEHATAN',{bold:true,size:7,align:'center'});
             y+=5;
-            const meta=[['No Lembar Kerja',payload.noLk||'-',48],['Jenis Pekerjaan',payload.jenisKerja||'-',104],['Tanggal',date||'-',48]];
+            const meta=[['No Lembar Kerja',payload.noLk||'-',46],['Jenis Pekerjaan',payload.jenisKerja||'-',92],['Tanggal',date||'-',52]];
             let mx=L;meta.forEach(([a,b,w])=>{cell(mx,y,w,8,a+' : '+b,{size:5.1,bold:false});mx+=w;});y+=8;
             // Data alat: grid identik dengan bagian identitas pada form RS.
             const inv=payload.noInventaris||alat.noInventaris||alat.kodeAlat||alat.kodeAset||alat.kode||'-';
@@ -4321,11 +4321,11 @@ function renderMaintenanceHistory() {
             }
             // Performance matrix in the same wide horizontal position as the hospital sheet.
             band(y,5,'Pemeriksaan Kinerja Alat');y+=5;
-            const pcols=[32,12,18,18,18,18,28,46],ph=['Parameter','Satuan','Nilai Setting','Nilai Terukur 1','Nilai Terukur 2','Nilai Terukur 3','Nilai Acuan','Baik / Tidak'];
-            let x=L;ph.forEach((v,i)=>{cell(x,y,pcols[i],5,v,{bold:true,size:4.5,align:'center',fill:pale});x+=pcols[i];});y+=5;
+            const pcols=[38,12,20,20,20,20,30,28],ph=['Parameter','Satuan','Nilai Setting','Nilai Terukur 1','Nilai Terukur 2','Nilai Terukur 3','Nilai Acuan','Baik / Tidak'];
+            let x=L;ph.forEach((v,i)=>{cell(x,y,pcols[i],8,v,{bold:true,size:4.35,align:i===0?'left':'center',fill:pale});x+=pcols[i];});y+=8;
             const pRows=Math.max(1,pfa.length||6);
             for(let r=0;r<pRows;r++){const a=pfa[r]||{};const vals=[a.nama||a.parameter||'',a.satuan||a.unit||'',a.setting||a.nilaiSetting||'',a.t1||a.nilaiTerukur1||'',a.t2||a.nilaiTerukur2||'',a.t3||a.nilaiTerukur3||'',a.acuan||a.nilaiAcuan||'',a.status||a.hasil||''];
-                x=L;vals.forEach((v,i)=>{cell(x,y,pcols[i],5.3,v,{size:4.4,align:i===0?'left':'center'});x+=pcols[i];});y+=5.3;}
+                x=L;vals.forEach((v,i)=>{cell(x,y,pcols[i],6,v,{size:4.35,align:i===0?'left':'center'});x+=pcols[i];});y+=6;}
             // Electrical inspection follows the performance table, in the same order as the input form.
             band(y,5,'Pemeriksaan Listrik dan Keselamatan');y+=5;
             const safety=[
@@ -4369,8 +4369,8 @@ function renderMaintenanceHistory() {
                 {title:'Kepala Ruangan / Petugas',name:payload.saksiTtd,data:payload.ttdUser},
                 {title:'Penanggung Jawab Alkes',name:payload.pjTtd,data:payload.ttdPJ}
             ];
-            sigs.forEach((s,i)=>{const x=L+i*sigW;cell(x,sigTop,sigW,4,s.title,{bold:true,size:4.8,align:'center'});if(s.data&&s.data.startsWith('data:image/')){try{pdf.addImage(s.data,s.data.startsWith('data:image/png')?'PNG':'JPEG',x+7,sigTop+5,sigW-14,14,undefined,'FAST');}catch(_){}}cell(x,sigTop+19,sigW,7,s.name||'-',{size:4.8,align:'center'});});
-            const bottom=sigTop+26;
+            sigs.forEach((s,i)=>{const x=L+i*sigW;cell(x,sigTop,sigW,30,'',{size:4.8});cell(x,sigTop,sigW,5,s.title,{bold:true,size:4.7,align:'center',fill:pale});if(s.data&&s.data.startsWith('data:image/')){try{pdf.addImage(s.data,s.data.startsWith('data:image/png')?'PNG':'JPEG',x+7,sigTop+6,sigW-14,14,undefined,'FAST');}catch(_){}}line(x,sigTop+22,x+sigW,sigTop+22,.18);cell(x,sigTop+22,sigW,8,s.name||'-',{size:4.7,align:'center'});});
+            const bottom=sigTop+30;
             pdf.setFont('helvetica','italic');pdf.setFontSize(4.3);pdf.setTextColor(80,80,80);pdf.text('* Coret yang tidak perlu',L,bottom+3);
             if(bottom>H-5) throw new Error('Layout LK melebihi batas halaman F4. Kurangi jumlah baris pemeriksaan kinerja.');
             return pdf.output('blob');
