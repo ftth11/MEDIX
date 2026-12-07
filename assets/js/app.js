@@ -4373,11 +4373,34 @@ function renderMaintenanceHistory() {
                 span.textContent=node.options[node.selectedIndex]?.textContent||node.value||'-';
                 node.replaceWith(span);
             });
+            // html2canvas tidak selalu menggambar value pada input/date/textarea secara konsisten.
+            // Ubah semua kontrol teks menjadi elemen teks biasa agar nilai arsip pasti terlihat.
+            const waktuRaw = String(record.textTgl || record.waktuPengerjaan || record.tanggalPengerjaan || '').trim();
+            const waktuMatch = waktuRaw.match(/^(\\d{4})-(\\d{2})-(\\d{2})(?:[T ](\\d{2}):(\\d{2}))?/);
+            const waktuDisplay = waktuMatch
+                ? waktuMatch[3] + '/' + waktuMatch[2] + '/' + waktuMatch[1] + (waktuMatch[4] ? '  ' + waktuMatch[4] + ':' + waktuMatch[5] : '')
+                : (waktuRaw || '-');
+            const noLkDisplay = record.noLk || record.nomorLk || record.nomorLK || record.noLK || '';
+            const noLkNode = clone.querySelector('#dlk-no');
+            if (noLkNode) noLkNode.value = noLkDisplay || '-';
+            const waktuNode = clone.querySelector('#dlk-tgl');
+            if (waktuNode) waktuNode.value = waktuRaw;
             clone.querySelectorAll('input:not([type="radio"]):not([type="checkbox"])').forEach(node=>{
-                node.setAttribute('value',node.value||'');
-                node.readOnly=true;
+                const value = node.id === 'dlk-no' ? (noLkDisplay || node.value || '-') :
+                    node.id === 'dlk-tgl' ? waktuDisplay : (node.value || '-');
+                const display = document.createElement('div');
+                display.className = (node.className || '') + ' medix-lk-pdf-field';
+                display.textContent = value;
+                display.setAttribute('data-pdf-field', node.id || 'value');
+                node.replaceWith(display);
             });
-            clone.querySelectorAll('textarea').forEach(node=>{node.textContent=node.value||'';node.readOnly=true;});
+            clone.querySelectorAll('textarea').forEach(node=>{
+                const display = document.createElement('div');
+                display.className = (node.className || '') + ' medix-lk-pdf-field medix-lk-pdf-multiline';
+                display.textContent = node.value || node.textContent || '-';
+                display.setAttribute('data-pdf-field', node.id || 'textarea');
+                node.replaceWith(display);
+            });
             return clone;
         }
         window.medixCreateSavedLKPrintClone = medixCreateSavedLKPrintClone;
