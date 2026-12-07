@@ -4495,11 +4495,11 @@ function renderMaintenanceHistory() {
                 ['Ukur 2', 19], ['Ukur 3', 19], ['Acuan', 27], ['Hasil', 25]
             ];
             let cx = left;
-            pdf.setFillColor(242, 245, 248); pdf.setDrawColor(...lineColor); pdf.setTextColor(...dark);
             cols.forEach(([label, w]) => {
-                pdf.rect(cx, y, w, 6, 'FD');
+                pdf.setFillColor(235, 239, 243); pdf.rect(cx, y, w, 6, 'F');
+                pdf.setDrawColor(...lineColor); pdf.rect(cx, y, w, 6, 'S');
                 pdf.setFont('helvetica', 'bold'); pdf.setFontSize(5.8);
-                pdf.setTextColor(...dark); pdf.text(label, cx + w / 2, y + 4, { align: 'center' }); cx += w;
+                pdf.setTextColor(25, 38, 52); pdf.text(label, cx + w / 2, y + 4, { align: 'center' }); cx += w;
             });
             y += 6;
             const pfaRows = pfa.length ? pfa : [{ nama: 'Belum ada data pemeriksaan', satuan: '', setting: '', t1: '', t2: '', t3: '', acuan: '', status: '' }];
@@ -4510,9 +4510,11 @@ function renderMaintenanceHistory() {
                 let xx = left;
                 vals.forEach((v, i) => {
                     const colW = cols[i][1];
-                    pdf.setFillColor(255,255,255); pdf.setDrawColor(190,198,205);
-                    pdf.rect(xx, y, colW, rh, 'FD');
-                    pdf.setFont('helvetica', 'normal'); pdf.setFontSize(5.7); pdf.setTextColor(...dark);
+                    // Isi sel digambar terpisah dari garis agar tidak mewarisi
+                    // warna fill gelap dari elemen PDF sebelumnya.
+                    pdf.setFillColor(255, 255, 255); pdf.rect(xx, y, colW, rh, 'F');
+                    pdf.setDrawColor(190, 198, 205); pdf.rect(xx, y, colW, rh, 'S');
+                    pdf.setFont('helvetica', 'normal'); pdf.setFontSize(5.7); pdf.setTextColor(25, 38, 52);
                     const lines = pdf.splitTextToSize(String(v), colW - 3).slice(0, 4);
                     const centered = i > 0;
                     pdf.text(lines, centered ? xx + colW/2 : xx + 1.5, y + 2.8, centered ? { align: 'center' } : {});
@@ -4543,7 +4545,7 @@ function renderMaintenanceHistory() {
                 const bhpCols = [['Nama Item', 100], ['Jumlah', 25], ['Satuan', 25], ['Keterangan', 40]];
                 let xx = left;
                 pdf.setFillColor(242,245,248);
-                bhpCols.forEach(([label,w])=>{pdf.setFillColor(242,245,248);pdf.setDrawColor(...lineColor);pdf.rect(xx,y,w,6,'FD');pdf.setFont('helvetica','bold');pdf.setFontSize(6);pdf.setTextColor(...dark);pdf.text(label,xx+2,y+4);xx+=w;});
+                bhpCols.forEach(([label,w])=>{pdf.setFillColor(235,239,243);pdf.rect(xx,y,w,6,'F');pdf.setDrawColor(...lineColor);pdf.rect(xx,y,w,6,'S');pdf.setFont('helvetica','bold');pdf.setFontSize(6);pdf.setTextColor(25,38,52);pdf.text(label,xx+2,y+4);xx+=w;});
                 y += 6;
                 bhp.forEach(item=>{
                     const vals=[item.namaItem||item.nama||item.itemName||'-',String(item.qty??'-'),item.satuan||'-',item.keterangan||'-'];
@@ -4551,7 +4553,7 @@ function renderMaintenanceHistory() {
                     const lines=vals.map((v,i)=>pdf.splitTextToSize(String(v),bhpCols[i][1]-3));
                     const rowH=Math.max(6,Math.min(15,Math.max(...lines.map(v=>v.length))*2.7+2));
                     pageBreak(rowH+2); let x=left;
-                    vals.forEach((v,i)=>{pdf.setFillColor(255,255,255);pdf.setDrawColor(190,198,205);pdf.rect(x,y,bhpCols[i][1],rowH,'FD');pdf.setFont('helvetica','normal');pdf.setFontSize(6);pdf.setTextColor(...dark);const centered=i===1||i===2;pdf.text(lines[i].slice(0,4),centered?x+bhpCols[i][1]/2:x+1.5,y+2.8,centered?{align:'center'}:{});x+=bhpCols[i][1];});
+                    vals.forEach((v,i)=>{pdf.setFillColor(255,255,255);pdf.rect(x,y,bhpCols[i][1],rowH,'F');pdf.setDrawColor(190,198,205);pdf.rect(x,y,bhpCols[i][1],rowH,'S');pdf.setFont('helvetica','normal');pdf.setFontSize(6);pdf.setTextColor(25,38,52);const centered=i===1||i===2;pdf.text(lines[i].slice(0,4),centered?x+bhpCols[i][1]/2:x+1.5,y+2.8,centered?{align:'center'}:{});x+=bhpCols[i][1];});
                     y+=rowH;
                 });
                 y+=3;
@@ -4598,7 +4600,7 @@ function renderMaintenanceHistory() {
                 const archiveFitScale = Math.max(0.38, requiredScale);
                 return medixGenerateLkPdf(payload, documentId, archiveFitScale);
             }
-            footer();
+            // Footer dihilangkan agar tidak pernah menimpa tabel pemeriksaan kinerja.
             pdf.internal.write('Q');
             // Arsip LK adalah satu lembar F4. Buang halaman tambahan jika
             // ada library/komponen eksternal yang tanpa sengaja menambah halaman.
