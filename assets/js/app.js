@@ -4542,21 +4542,53 @@ function renderMaintenanceHistory() {
 
             if (bhp.length) {
                 section('Penggunaan BHP / Aksesoris');
-                const bhpCols = [['Nama Item', 100], ['Jumlah', 25], ['Satuan', 25], ['Keterangan', 40]];
+                const bhpCols = [
+                    ['BHP / Aksesoris', 52], ['Alkes', 53], ['Jenis', 34],
+                    ['Jumlah', 20], ['Satuan', 31]
+                ];
                 let xx = left;
-                pdf.setFillColor(242,245,248);
-                bhpCols.forEach(([label,w])=>{pdf.setFillColor(235,239,243);pdf.rect(xx,y,w,6,'F');pdf.setDrawColor(...lineColor);pdf.rect(xx,y,w,6,'S');pdf.setFont('helvetica','bold');pdf.setFontSize(6);pdf.setTextColor(25,38,52);pdf.text(label,xx+2,y+4);xx+=w;});
-                y += 6;
-                bhp.forEach(item=>{
-                    const vals=[item.namaItem||item.nama||item.itemName||'-',String(item.qty??'-'),item.satuan||'-',item.keterangan||'-'];
-                    pdf.setFont('helvetica','normal'); pdf.setFontSize(6);
-                    const lines=vals.map((v,i)=>pdf.splitTextToSize(String(v),bhpCols[i][1]-3));
-                    const rowH=Math.max(6,Math.min(15,Math.max(...lines.map(v=>v.length))*2.7+2));
-                    pageBreak(rowH+2); let x=left;
-                    vals.forEach((v,i)=>{pdf.setFillColor(255,255,255);pdf.rect(x,y,bhpCols[i][1],rowH,'F');pdf.setDrawColor(190,198,205);pdf.rect(x,y,bhpCols[i][1],rowH,'S');pdf.setFont('helvetica','normal');pdf.setFontSize(6);pdf.setTextColor(25,38,52);const centered=i===1||i===2;pdf.text(lines[i].slice(0,4),centered?x+bhpCols[i][1]/2:x+1.5,y+2.8,centered?{align:'center'}:{});x+=bhpCols[i][1];});
-                    y+=rowH;
+                bhpCols.forEach(([label, w], i) => {
+                    pdf.setFillColor(233, 238, 242);
+                    pdf.rect(xx, y, w, 6, 'F');
+                    pdf.setDrawColor(...lineColor);
+                    pdf.rect(xx, y, w, 6, 'S');
+                    pdf.setFont('helvetica', 'bold');
+                    pdf.setFontSize(5.8);
+                    pdf.setTextColor(25, 38, 52);
+                    pdf.text(label, xx + w / 2, y + 4, { align: 'center' });
+                    xx += w;
                 });
-                y+=3;
+                y += 6;
+                bhp.forEach(item => {
+                    const vals = [
+                        item.namaItem || item.nama || item.itemName || '-',
+                        item.namaAlkes || '-',
+                        item.jenisItem || '-',
+                        String(item.qty ?? '-'),
+                        item.satuan || '-'
+                    ];
+                    pdf.setFont('helvetica', 'normal');
+                    pdf.setFontSize(5.8);
+                    const lines = vals.map((v, i) => pdf.splitTextToSize(String(v), bhpCols[i][1] - 4));
+                    const rowH = Math.max(7, Math.min(18, Math.max(...lines.map(v => v.length)) * 2.7 + 3));
+                    pageBreak(rowH + 2);
+                    let x = left;
+                    vals.forEach((v, i) => {
+                        const colW = bhpCols[i][1];
+                        pdf.setFillColor(255, 255, 255);
+                        pdf.rect(x, y, colW, rowH, 'F');
+                        pdf.setDrawColor(190, 198, 205);
+                        pdf.rect(x, y, colW, rowH, 'S');
+                        pdf.setFont('helvetica', 'normal');
+                        pdf.setFontSize(5.8);
+                        pdf.setTextColor(25, 38, 52);
+                        const centered = i === 3 || i === 4;
+                        pdf.text(lines[i].slice(0, 5), centered ? x + colW / 2 : x + 1.5, y + 2.8, centered ? { align: 'center' } : {});
+                        x += colW;
+                    });
+                    y += rowH;
+                });
+                y += 3;
             }
 
             section('Hasil Pemeriksaan Akhir');
