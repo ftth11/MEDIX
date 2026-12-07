@@ -858,3 +858,11 @@ body.dark-mode .mx-ticket-filter-count{color:#afc4d4}
  #tab-kalibrasi .mx-doc-history-table thead th,
  #tab-kalibrasi .mx-doc-history-table tbody td{padding:7px 6px}
 }
+
+#tab-kalibrasi .doc-kind{display:inline-block;padding:3px 6px;border:1px solid #aeb8c0;border-radius:2px;font-size:9px;font-weight:750;line-height:1.3}
+#tab-kalibrasi .doc-kind-calibration{background:#fff8e8;color:#80530a;border-color:#ddc58b}
+#tab-kalibrasi .doc-kind-sop{background:#edf7fa;color:#1c596b;border-color:#a9cbd5}
+#tab-kalibrasi .doc-kind-ticket{background:#fff0f0;color:#923d3d;border-color:#dfb3b3}
+#tab-kalibrasi .doc-kind-lk{background:#eef2f8;color:#344e70;border-color:#b8c5d7}
+#tab-kalibrasi .doc-status-good{background:#eef6ef;color:#315d38;border-color:#b9d1bd}
+#tab-kalibrasi .doc-status-review{background:#fff5e9;color:#805421;border-color:#e0c79f}
