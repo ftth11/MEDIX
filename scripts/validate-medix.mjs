@@ -306,6 +306,13 @@ else pass('Skala LK dihitung saat beforeprint berdasarkan area cetak F4 dan urai
 if (!printCss.includes('size:210mm 330mm !important;margin:10mm !important;') || !printCss.includes('width:190mm !important;')) fail('Ukuran cetak LK belum menggunakan F4 portrait dengan margin 10 mm');
 else pass('Ukuran cetak LK menggunakan F4 portrait 210 × 330 mm dan margin 10 mm');
 
+if (!lkHtml.includes('id="dlk-legacy-pdf"') || !lkHtml.includes('id="dlk-legacy-import-text"')) fail('Panel migrasi PDF LK lama belum tersedia');
+else pass('Panel upload dan pratinjau hasil ekstraksi PDF LK lama tersedia');
+if (!lkApp.includes('async function medixReadLegacyLkPdf') || !lkApp.includes('pdfjsLib.getDocument') || !lkApp.includes('medixCopyLegacyLkText')) fail('Ekstraksi teks PDF LK lama belum tersedia');
+else pass('Ekstraksi teks PDF LK lama berjalan lokal dan hasilnya dapat disalin');
+if (!lkApp.includes('Tidak ada data yang disimpan otomatis') && !lkApp.includes('Tidak ada data yang disimpan')) fail('Peringatan tinjau manual sebelum migrasi belum tersedia');
+else pass('Migrasi LK lama tidak menyimpan atau menimpa data secara otomatis');
+
 if (failures.length) {
   console.error('\\nVALIDATION FAILED');
   for (const failure of failures) console.error('- ' + failure);
