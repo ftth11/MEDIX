@@ -5168,3 +5168,5 @@ body.dark-mode .placeholder-slate-500::placeholder {
 #area-lembar-kerja-resmi .lk-signature-card {justify-content:flex-start!important;gap:0!important}
 #area-lembar-kerja-resmi .lk-signature-pad {height:32px!important;margin:0!important}
 #area-lembar-kerja-resmi .lk-signature-name {margin:0!important;padding:0!important;line-height:1.1!important}
+
+#area-lembar-kerja-resmi [data-pdf-field="dlk-tgl"]{border:0!important;border-bottom:0!important;box-shadow:none!important;text-decoration:none!important}
