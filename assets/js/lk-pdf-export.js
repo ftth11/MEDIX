@@ -220,7 +220,27 @@
         '@media print{@page{size:210mm 330mm;margin:10mm}}',
         '@media print{#area-lembar-kerja-resmi #dlk-txt-deskripsi-tunggal{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}}',
         '@media print{#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper{height:auto!important;max-height:none!important;overflow:visible!important}}'
-      ].join('\n');document.head.appendChild(pageStyle);
+        '#area-lembar-kerja-resmi.medix-lk-pdf-render .medix-letterhead-content .letterhead-city{font-size:11px!important;font-weight:700!important;line-height:1.2!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .medix-letterhead-content .letterhead-dinas{font-size:12px!important;font-weight:700!important;line-height:1.2!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .medix-letterhead-content .letterhead-rsud{font-size:14px!important;font-weight:800!important;line-height:1.2!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .medix-letterhead-content .letterhead-address{font-size:9px!important;line-height:1.25!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render table th,#area-lembar-kerja-resmi.medix-lk-pdf-render table td{vertical-align:middle!important;text-align:center!important;padding:4px 4px!important;line-height:1.3!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-environment-grid,#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-environment-grid label,#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-environment-grid input{ text-align:left!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-info-top-card:not(.lk-environment-card) table th,#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-info-top-card:not(.lk-environment-card) table td,#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-info-top-card:not(.lk-environment-card) .medix-lk-pdf-field{text-align:left!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-work-check-card h4{text-align:center!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-work-check-card [id^="box-list-"],#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-work-check-card [id^="box-list-"] *{text-align:left!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .uraian-pekerjaan-wrapper,#area-lembar-kerja-resmi.medix-lk-pdf-render .uraian-pekerjaan-wrapper .lk-uraian-field,#area-lembar-kerja-resmi.medix-lk-pdf-render .uraian-pekerjaan-wrapper .lk-uraian-field label,#area-lembar-kerja-resmi.medix-lk-pdf-render .uraian-pekerjaan-wrapper .medix-lk-pdf-field{text-align:left!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-reference-card .lk-reference-grid,#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-reference-card .lk-reference-grid label,#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-reference-card .lk-reference-grid input,#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-reference-card .lk-reference-grid select,#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-reference-notes,#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-reference-notes .medix-lk-pdf-field{text-align:left!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-reference-check-grid{min-height:0!important;grid-auto-rows:minmax(22px,auto)!important;gap:0!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-reference-card{padding:3px 4px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-reference-notes{display:block!important;margin-top:2px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render [data-pdf-field="dlk-maintenance-notes"]{min-height:48px!important;height:auto!important;width:100%!important;display:block!important;text-align:left!important;padding:5px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-table td:first-child,#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-table td:first-child *{text-align:left!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-final-result-card{border-left:1px solid #64748b!important;border-right:1px solid #64748b!important;border-top:0!important;border-bottom:0!important;border-radius:0!important;margin:0!important;padding:2px 4px!important;box-shadow:none!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-final-result-title{border:0!important;margin:0!important;padding:2px 3px!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-signature-pad{height:32px!important;margin:0!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-signature-name{margin:0!important;padding:0!important;line-height:1.1!important}'
+    ].join('\n');document.head.appendChild(pageStyle);
       await waitForImages(printClone);
       printClone.style.removeProperty('zoom');
       await new Promise(function(resolve){requestAnimationFrame(function(){requestAnimationFrame(resolve);});});
@@ -293,6 +313,26 @@
       '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-final-result-options{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;width:100%!important;padding:0!important;margin:0!important;align-items:stretch!important}',
       '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-final-result-options label{display:flex!important;min-width:0!important;min-height:22px!important;margin:0!important;padding:2px 3px!important;border-right:1px solid #64748b!important;border-radius:0!important;box-sizing:border-box!important;justify-content:center!important;align-items:center!important;text-align:center!important}',
       '#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-final-result-options label:last-child{border-right:0!important}' ,
+      '#area-lembar-kerja-resmi .medix-letterhead-content .letterhead-city{font-size:11px!important;font-weight:700!important}',
+      '#area-lembar-kerja-resmi .medix-letterhead-content .letterhead-dinas{font-size:12px!important;font-weight:700!important}',
+      '#area-lembar-kerja-resmi .medix-letterhead-content .letterhead-rsud{font-size:14px!important;font-weight:800!important}',
+      '#area-lembar-kerja-resmi .medix-letterhead-content .letterhead-address{font-size:9px!important}',
+      '#area-lembar-kerja-resmi table th,#area-lembar-kerja-resmi table td{vertical-align:middle!important;text-align:center!important;padding:4px 4px!important;line-height:1.3!important}',
+      '#area-lembar-kerja-resmi .lk-environment-grid,#area-lembar-kerja-resmi .lk-environment-grid label,#area-lembar-kerja-resmi .lk-environment-grid input{text-align:left!important}',
+      '#area-lembar-kerja-resmi .lk-info-top-card:not(.lk-environment-card) table th,#area-lembar-kerja-resmi .lk-info-top-card:not(.lk-environment-card) table td{text-align:left!important}',
+      '#area-lembar-kerja-resmi .lk-work-check-card h4{text-align:center!important}',
+      '#area-lembar-kerja-resmi .lk-work-check-card [id^="box-list-"],#area-lembar-kerja-resmi .lk-work-check-card [id^="box-list-"] *{text-align:left!important}',
+      '#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper,#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper .lk-uraian-field,#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper .lk-uraian-field label{text-align:left!important}',
+      '#area-lembar-kerja-resmi .lk-reference-card .lk-reference-grid,#area-lembar-kerja-resmi .lk-reference-card .lk-reference-grid label,#area-lembar-kerja-resmi .lk-reference-card .lk-reference-grid input,#area-lembar-kerja-resmi .lk-reference-card .lk-reference-grid select,#area-lembar-kerja-resmi .lk-reference-notes,#area-lembar-kerja-resmi .lk-reference-notes textarea{text-align:left!important}',
+      '#area-lembar-kerja-resmi .lk-reference-check-grid{min-height:0!important;grid-auto-rows:minmax(22px,auto)!important;gap:0!important}',
+      '#area-lembar-kerja-resmi .lk-reference-card{padding:3px 4px!important}',
+      '#area-lembar-kerja-resmi .lk-reference-notes{display:block!important;margin-top:2px!important}',
+      '#area-lembar-kerja-resmi .lk-reference-notes textarea{min-height:48px!important;height:auto!important;width:100%!important;padding:5px!important}',
+      '#area-lembar-kerja-resmi .lk-bhp-print-table td:first-child,#area-lembar-kerja-resmi .lk-bhp-print-table td:first-child *{text-align:left!important}',
+      '#area-lembar-kerja-resmi .lk-final-result-card{border-left:1px solid #64748b!important;border-right:1px solid #64748b!important;border-top:0!important;border-bottom:0!important;border-radius:0!important;margin:0!important;padding:2px 4px!important;box-shadow:none!important}',
+      '#area-lembar-kerja-resmi .lk-final-result-title{border:0!important;margin:0!important;padding:2px 3px!important}',
+      '#area-lembar-kerja-resmi .lk-signature-pad{height:32px!important;margin:0!important}',
+      '#area-lembar-kerja-resmi .lk-signature-name{margin:0!important;padding:0!important;line-height:1.1!important}'
     ].join('\n');
     document.head.appendChild(style);
   }
