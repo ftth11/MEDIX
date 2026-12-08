@@ -5341,7 +5341,7 @@ body.dark-mode .placeholder-slate-500::placeholder {
 #area-lembar-kerja-resmi .uraian-pekerjaan-wrapper > h4,
 #area-lembar-kerja-resmi .lk-pfa-head h4,
 #area-lembar-kerja-resmi .lk-reference-heading,
-#area-lembar-kerja-resmi .lk-bhp-usage-card > div:first-child > div:first-child > div:first-child {
+#area-lembar-kerja-resmi .lk-bhp-usage-card .font-black.text-slate-800 {
   text-align:left!important;
   vertical-align:middle!important;
   align-items:center!important;
@@ -5358,7 +5358,7 @@ body.dark-mode .placeholder-slate-500::placeholder {
   padding-top:3px!important;
   padding-bottom:3px!important;
 }
-#area-lembar-kerja-resmi .lk-bhp-usage-card > div:first-child > div:first-child > div:first-child {
+#area-lembar-kerja-resmi .lk-bhp-usage-card .font-black.text-slate-800 {
   display:block!important;
   width:100%!important;
 }
