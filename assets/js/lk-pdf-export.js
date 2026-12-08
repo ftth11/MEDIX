@@ -249,7 +249,7 @@
   window.medixPrintLKFromForm=exportLKPdf;
   window.addEventListener('beforeprint',function(){
     if(!pendingPrintClone)return;
-    var availableHeightPx=310*96/25.4,scale=1;
+    var availableHeightPx=324.92*96/25.4,scale=1;
     pendingPrintClone.style.setProperty('zoom',String(scale),'important');
     for(var pass=0;pass<4;pass++){
       var height=pendingPrintClone.getBoundingClientRect().height;
