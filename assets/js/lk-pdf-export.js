@@ -26,13 +26,13 @@
         var option=document.createElement('option');option.value=item[0];option.textContent=item[1];paper.appendChild(option);
       });
       if (paper) paper.value=(activeConfig&&activeConfig.defaultPreset)||'F4';
-      var margin=el('medix-print-margin');if(margin)margin.value=String(activeConfig&&activeConfig.defaultMargin!=null?activeConfig.defaultMargin:10);
+      var margin=el('medix-print-margin');if(margin)margin.value=String(activeConfig&&activeConfig.defaultMargin!=null?activeConfig.defaultMargin:5.08);
       var scale=el('medix-print-scale');if(scale)scale.value='100';
       var fit=el('medix-print-fit');if(fit)fit.value='fit';
       var orient=(activeConfig&&activeConfig.defaultOrientation)||'portrait';
       modal.querySelectorAll('[data-orient]').forEach(function(button){button.classList.toggle('active',button.getAttribute('data-orient')===orient);});
       var controls=modal.querySelector('.medix-print-controls');if(controls)controls.classList.toggle('medix-print-lk-fixed',activeConfig&&activeConfig.mode==='lk');
-      var summary=el('medix-print-summary');if(summary)summary.textContent='LK dicetak pada kertas F4 portrait (210 × 330 mm), satu halaman, margin 1 cm.';
+      var summary=el('medix-print-summary');if(summary)summary.textContent='LK dicetak pada kertas F4 portrait (210 × 330 mm), margin atas/bawah 0,1 inci dan kiri/kanan 0,2 inci.';
     }
   }
   window.medixOpenPrintSettings=function(targetWindow,config){
@@ -65,7 +65,7 @@
     var style=document.createElement('style');style.id='medix-lk-f4-page-rule';
     style.textContent=[
       /* PDF memakai ukuran dan tipografi template lembar kerja; hanya area kertas yang ditetapkan. */
-      '#area-lembar-kerja-resmi.medix-lk-pdf-render{display:block!important;position:absolute!important;left:-100000px!important;top:0!important;right:auto!important;bottom:auto!important;width:190mm!important;max-width:190mm!important;min-width:190mm!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important;color:#0f172a!important}',
+      '#area-lembar-kerja-resmi.medix-lk-pdf-render{display:block!important;position:absolute!important;left:-100000px!important;top:0!important;right:auto!important;bottom:auto!important;width:199.84mm!important;max-width:199.84mm!important;min-width:199.84mm!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important;color:#0f172a!important}',
       '#area-lembar-kerja-resmi.medix-lk-pdf-render>div{width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;margin:0!important;padding:3mm!important;border:0.25mm solid #334155!important;overflow:visible!important;background:#fff!important}',
       '#area-lembar-kerja-resmi.medix-lk-pdf-render *{box-sizing:border-box!important;max-height:none!important;overflow:visible!important}',
       '#area-lembar-kerja-resmi.medix-lk-pdf-render [style*="max-height"],#area-lembar-kerja-resmi.medix-lk-pdf-render [style*="overflow"]{max-height:none!important;overflow:visible!important}',
@@ -188,7 +188,7 @@
       // Konten dirender proporsional dan dipusatkan di dalam bidang 190 × 310 mm,
       // sehingga tidak diregangkan dan tidak menempel ke salah satu tepi kertas.
       var pageArea=document.createElement('canvas');
-      var pageAreaWidth=Math.round(190*96/25.4*3),pageAreaHeight=Math.round(310*96/25.4*3);
+      var pageAreaWidth=Math.round(199.84*96/25.4*3),pageAreaHeight=Math.round(324.92*96/25.4*3);
       pageArea.width=pageAreaWidth;pageArea.height=pageAreaHeight;
       var pageContext=pageArea.getContext('2d');
       pageContext.fillStyle='#ffffff';pageContext.fillRect(0,0,pageAreaWidth,pageAreaHeight);
@@ -196,8 +196,8 @@
       var drawW=Math.round(canvas.width*fit),drawH=Math.round(canvas.height*fit);
       var drawX=Math.round((pageAreaWidth-drawW)/2),drawY=Math.round((pageAreaHeight-drawH)/2);
       pageContext.drawImage(canvas,drawX,drawY,drawW,drawH);
-      if(fit<0.72)console.warn('LK arsip sangat padat; seluruh isi dipertahankan dalam satu halaman F4 dengan margin 10 mm.',{fit:fit,captureHeight:captureHeight});
-      pdf.addImage(pageArea.toDataURL('image/png'),'PNG',10,10,190,310,undefined,'FAST');
+      if(fit<0.72)console.warn('LK arsip sangat padat; seluruh isi dipertahankan dalam satu halaman F4 dengan margin 0,1 inci atas/bawah dan 0,2 inci kiri/kanan.',{fit:fit,captureHeight:captureHeight});
+      pdf.addImage(pageArea.toDataURL('image/png'),'PNG',5.08,2.54,199.84,324.92,undefined,'FAST');
       return pdf.output('blob');
     }finally{
       if(clone.parentNode)clone.parentNode.removeChild(clone);
@@ -236,7 +236,7 @@
       pendingPrintClone=printClone;document.body.appendChild(printClone);
       area.classList.add('hidden');document.body.classList.add('medix-lk-printing');
       var pageStyle=document.createElement('style');pageStyle.id='medix-lk-f4-page-rule';      pageStyle.textContent=[
-        '@media print{@page{size:210mm 330mm;margin:10mm}}',
+        '@media print{@page{size:210mm 330mm;margin:2.54mm 5.08mm}}',
         '@media print{#area-lembar-kerja-resmi #dlk-txt-deskripsi-tunggal{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}}',
         '@media print{#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper{height:auto!important;max-height:none!important;overflow:visible!important}}'
     ].join('\n');document.head.appendChild(pageStyle);
