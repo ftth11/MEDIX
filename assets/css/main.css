@@ -5418,3 +5418,134 @@ body.dark-mode .placeholder-slate-500::placeholder {
 #area-lembar-kerja-resmi .lk-pfa-head h4.lk-section-title{flex:1 1 auto!important;margin:0!important}
 #area-lembar-kerja-resmi .lk-reference-heading.lk-section-title{margin:0 0 3px!important}
 #area-lembar-kerja-resmi .lk-bhp-usage-card .lk-section-title{background:transparent!important;border:0!important;padding:0!important;margin:0!important;min-height:0!important}
+
+/* MEDIX LK FINAL ALIGNMENT — satu aturan untuk form, preview, cetak, dan PDF arsip. */
+#area-lembar-kerja-resmi .medix-letterhead,
+#area-lembar-kerja-resmi .medix-letterhead * {
+  color:#000 !important;
+  font-weight:800 !important;
+}
+#area-lembar-kerja-resmi .lk-data-table th,
+#area-lembar-kerja-resmi .lk-data-table td,
+#area-lembar-kerja-resmi .lk-data-table td *,
+#area-lembar-kerja-resmi .lk-data-table input,
+#area-lembar-kerja-resmi .lk-data-table select,
+#area-lembar-kerja-resmi .lk-data-table textarea {
+  text-align:left !important;
+  text-align-last:left !important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table {
+  border:1px solid #64748b !important;
+  border-collapse:collapse !important;
+  border-spacing:0 !important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table th,
+#area-lembar-kerja-resmi .lk-pfa-table td {
+  border:1px solid #64748b !important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table td:last-child,
+#area-lembar-kerja-resmi .lk-pfa-table th:last-child {
+  border-left:1px solid #64748b !important;
+  border-right:1px solid #64748b !important;
+}
+#area-lembar-kerja-resmi .lk-bhp-print-only {
+  border:1px solid #64748b !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+#area-lembar-kerja-resmi .lk-bhp-print-table {
+  width:100% !important;
+  border:1px solid #64748b !important;
+  border-collapse:collapse !important;
+  border-spacing:0 !important;
+}
+#area-lembar-kerja-resmi .lk-bhp-print-table th,
+#area-lembar-kerja-resmi .lk-bhp-print-table td,
+#area-lembar-kerja-resmi .lk-bhp-print-table td *,
+#area-lembar-kerja-resmi .lk-bhp-print-table th * {
+  border:1px solid #64748b !important;
+  text-align:left !important;
+  text-align-last:left !important;
+  vertical-align:middle !important;
+}
+#area-lembar-kerja-resmi .lk-bhp-print-table td:nth-last-child(2),
+#area-lembar-kerja-resmi .lk-bhp-print-table th:nth-last-child(2) {
+  text-align:center !important;
+}
+#area-lembar-kerja-resmi .lk-final-result-card {
+  border:1px solid #64748b !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  text-align:left !important;
+}
+#area-lembar-kerja-resmi .lk-final-result-title {
+  text-align:left !important;
+  border:0 !important;
+  border-bottom:1px solid #64748b !important;
+}
+#area-lembar-kerja-resmi .lk-final-result-options {
+  display:flex !important;
+  flex-wrap:wrap !important;
+  justify-content:flex-start !important;
+  align-items:center !important;
+  gap:4px 14px !important;
+  border:0 !important;
+}
+#area-lembar-kerja-resmi .lk-final-result-options label {
+  border:0 !important;
+  justify-content:flex-start !important;
+  text-align:left !important;
+  white-space:normal !important;
+}
+#area-lembar-kerja-resmi .lk-final-result-options label::before,
+#area-lembar-kerja-resmi .lk-final-result-options label::after {
+  border:0 !important;
+  box-shadow:none !important;
+}
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-data-table th,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-data-table td,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-data-table td *,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-data-table input,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-data-table select,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-data-table textarea,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-table th,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-table td,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-table td *,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-final-result-card,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-final-result-title,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-final-result-options,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-final-result-options label {
+  text-align:left !important;
+  text-align-last:left !important;
+}
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table th,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-table th,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-table td {
+  border:1px solid #64748b !important;
+}
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-final-result-card {
+  border:1px solid #64748b !important;
+}
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-final-result-options label {
+  border:0 !important;
+}
+@media print {
+  #area-lembar-kerja-resmi .medix-letterhead,
+  #area-lembar-kerja-resmi .medix-letterhead * { color:#000 !important; font-weight:800 !important; }
+  #area-lembar-kerja-resmi .lk-data-table th,
+  #area-lembar-kerja-resmi .lk-data-table td,
+  #area-lembar-kerja-resmi .lk-data-table td *,
+  #area-lembar-kerja-resmi .lk-data-table input,
+  #area-lembar-kerja-resmi .lk-data-table select { text-align:left !important; text-align-last:left !important; }
+  #area-lembar-kerja-resmi .lk-pfa-table th,
+  #area-lembar-kerja-resmi .lk-pfa-table td,
+  #area-lembar-kerja-resmi .lk-bhp-print-table th,
+  #area-lembar-kerja-resmi .lk-bhp-print-table td { border:1px solid #64748b !important; }
+  #area-lembar-kerja-resmi .lk-bhp-print-table th,
+  #area-lembar-kerja-resmi .lk-bhp-print-table td,
+  #area-lembar-kerja-resmi .lk-bhp-print-table td * { text-align:left !important; }
+  #area-lembar-kerja-resmi .lk-final-result-card { border:1px solid #64748b !important; text-align:left !important; }
+  #area-lembar-kerja-resmi .lk-final-result-options { display:flex !important; flex-wrap:wrap !important; justify-content:flex-start !important; }
+  #area-lembar-kerja-resmi .lk-final-result-options label { border:0 !important; text-align:left !important; justify-content:flex-start !important; }
+}
