@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'medix-cache-v147';
+const CACHE_VERSION = 'medix-cache-v148';
 const APP_SHELL = [
   './',
   './index.html',
