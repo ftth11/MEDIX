@@ -4380,9 +4380,9 @@ function renderMaintenanceHistory() {
             // html2canvas tidak selalu menggambar value pada input/date/textarea secara konsisten.
             // Ubah semua kontrol teks menjadi elemen teks biasa agar nilai arsip pasti terlihat.
             const waktuRaw = String(record.textTgl || record.waktuPengerjaan || record.tanggalPengerjaan || '').trim();
-            const waktuMatch = waktuRaw.match(/^(\\d{4})-(\\d{2})-(\\d{2})(?:[T ](\\d{2}):(\\d{2}))?/);
+            const waktuMatch = waktuRaw.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);
             const waktuDisplay = waktuMatch
-                ? waktuMatch[3] + '/' + waktuMatch[2] + '/' + waktuMatch[1] + (waktuMatch[4] ? '  ' + waktuMatch[4] + ':' + waktuMatch[5] : '')
+                ? waktuMatch[3] + '/' + waktuMatch[2] + '/' + waktuMatch[1] + (waktuMatch[4] ? ' ' + waktuMatch[4] + ':' + waktuMatch[5] : '')
                 : (waktuRaw || '-');
             const noLkDisplay = record.noLk || record.nomorLk || record.nomorLK || record.noLK || '';
             const noLkNode = clone.querySelector('#dlk-no');
