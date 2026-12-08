@@ -5117,3 +5117,54 @@ body.dark-mode .placeholder-slate-500::placeholder {
  #area-lembar-kerja-resmi .lk-final-result-options label{border-right:0!important;border-bottom:1px solid #64748b!important}
  #area-lembar-kerja-resmi .lk-final-result-options label:last-child{border-bottom:0!important}
 }
+
+
+/* LK PRINT ALIGNMENT V4: keterbacaan isi tabel dan hierarki kop surat. */
+#area-lembar-kerja-resmi,
+#area-lembar-kerja-resmi * { text-align:center!important; }
+#area-lembar-kerja-resmi .medix-letterhead-content,
+#area-lembar-kerja-resmi .medix-letterhead-content * { text-align:center!important; }
+#area-lembar-kerja-resmi .letterhead-city {font-size:11px!important;font-weight:700!important;line-height:1.2!important}
+#area-lembar-kerja-resmi .letterhead-dinas {font-size:12px!important;font-weight:700!important;line-height:1.2!important}
+#area-lembar-kerja-resmi .letterhead-rsud {font-size:14px!important;font-weight:800!important;line-height:1.2!important}
+#area-lembar-kerja-resmi .letterhead-address {font-size:9px!important;line-height:1.25!important}
+#area-lembar-kerja-resmi table th,
+#area-lembar-kerja-resmi table td {vertical-align:middle!important;text-align:center!important;padding:4px 4px!important;line-height:1.3!important}
+#area-lembar-kerja-resmi .lk-environment-grid,
+#area-lembar-kerja-resmi .lk-environment-grid label,
+#area-lembar-kerja-resmi .lk-environment-grid input,
+#area-lembar-kerja-resmi .lk-info-top-card:not(.lk-environment-card) table th,
+#area-lembar-kerja-resmi .lk-info-top-card:not(.lk-environment-card) table td,
+#area-lembar-kerja-resmi .lk-info-top-card:not(.lk-environment-card) .medix-lk-pdf-field {text-align:left!important}
+#area-lembar-kerja-resmi .lk-work-check-card h4 {text-align:center!important}
+#area-lembar-kerja-resmi .lk-work-check-card #box-list-alatkerja,
+#area-lembar-kerja-resmi .lk-work-check-card #box-list-fisik,
+#area-lembar-kerja-resmi .lk-work-check-card #box-list-fungsi,
+#area-lembar-kerja-resmi .lk-work-check-card #box-list-alatkerja *,
+#area-lembar-kerja-resmi .lk-work-check-card #box-list-fisik *,
+#area-lembar-kerja-resmi .lk-work-check-card #box-list-fungsi * {text-align:left!important}
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper,
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper .lk-uraian-field,
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper .lk-uraian-field label,
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper .medix-lk-pdf-field {text-align:left!important}
+#area-lembar-kerja-resmi .lk-reference-card .lk-reference-grid,
+#area-lembar-kerja-resmi .lk-reference-card .lk-reference-grid label,
+#area-lembar-kerja-resmi .lk-reference-card .lk-reference-grid input,
+#area-lembar-kerja-resmi .lk-reference-card .lk-reference-grid select,
+#area-lembar-kerja-resmi .lk-reference-notes,
+#area-lembar-kerja-resmi .lk-reference-notes textarea,
+#area-lembar-kerja-resmi .lk-reference-notes .medix-lk-pdf-field {text-align:left!important}
+#area-lembar-kerja-resmi .lk-reference-check-grid {min-height:0!important;grid-auto-rows:minmax(22px,auto)!important;gap:0!important}
+#area-lembar-kerja-resmi .lk-reference-card {padding:3px 4px!important}
+#area-lembar-kerja-resmi .lk-reference-heading {padding:2px 4px!important;line-height:1.15!important}
+#area-lembar-kerja-resmi .lk-reference-notes {display:block!important;margin-top:2px!important}
+#area-lembar-kerja-resmi .lk-reference-notes textarea,
+#area-lembar-kerja-resmi [data-pdf-field="dlk-maintenance-notes"] {min-height:48px!important;height:auto!important;width:100%!important;padding:5px!important;display:block!important}
+#area-lembar-kerja-resmi .lk-bhp-print-table td:first-child,
+#area-lembar-kerja-resmi .lk-bhp-print-table td:first-child * {text-align:left!important}
+#area-lembar-kerja-resmi .lk-final-result-card {border-left:1px solid #64748b!important;border-right:1px solid #64748b!important;border-top:0!important;border-bottom:0!important;border-radius:0!important;margin:0!important;padding:2px 4px!important;box-shadow:none!important}
+#area-lembar-kerja-resmi .lk-final-result-title {border:0!important;margin:0!important;padding:2px 3px!important}
+#area-lembar-kerja-resmi .lk-final-result-options {padding:1px 3px!important}
+#area-lembar-kerja-resmi .lk-signature-card {justify-content:flex-start!important;gap:0!important}
+#area-lembar-kerja-resmi .lk-signature-pad {height:32px!important;margin:0!important}
+#area-lembar-kerja-resmi .lk-signature-name {margin:0!important;padding:0!important;line-height:1.1!important}
