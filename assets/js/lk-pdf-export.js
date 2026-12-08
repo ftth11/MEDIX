@@ -214,6 +214,20 @@
     try{
       setModal(false);
       var printClone=area.cloneNode(true);syncFormState(area,printClone);
+      // Tampilkan tanggal dan jam dengan spasi, bukan pemisah ISO "T", pada hasil cetak.
+      var workTime=printClone.querySelector('#dlk-tgl');
+      if(workTime){
+        var rawWorkTime=String(workTime.value||'').trim();
+        var matchWorkTime=rawWorkTime.match(/^(\\d{4})-(\\d{2})-(\\d{2})[T ](\\d{2}):(\\d{2})/);
+        var visibleWorkTime=matchWorkTime
+          ? matchWorkTime[3]+'-'+matchWorkTime[2]+'-'+matchWorkTime[1]+' '+matchWorkTime[4]+':'+matchWorkTime[5]
+          : rawWorkTime.replace('T',' ');
+        var workTimeText=document.createElement('div');
+        workTimeText.className='medix-lk-pdf-field';
+        workTimeText.setAttribute('data-pdf-field','dlk-tgl');
+        workTimeText.textContent=visibleWorkTime||'-';
+        workTime.replaceWith(workTimeText);
+      }
       printClone.id='area-lembar-kerja-resmi';printClone.classList.remove('hidden');printClone.classList.add('medix-lk-print-ready');
       printClone.querySelectorAll('.no-print,button,input[type="file"]').forEach(function(node){node.classList.add('medix-print-clone-hidden');});
       pendingPrintClone=printClone;document.body.appendChild(printClone);
