@@ -5460,13 +5460,14 @@ body.dark-mode .placeholder-slate-500::placeholder {
   border-spacing:0 !important;
 }
 #area-lembar-kerja-resmi .lk-bhp-print-table th,
-#area-lembar-kerja-resmi .lk-bhp-print-table td,
-#area-lembar-kerja-resmi .lk-bhp-print-table td *,
-#area-lembar-kerja-resmi .lk-bhp-print-table th * {
+#area-lembar-kerja-resmi .lk-bhp-print-table td {
   border:1px solid #64748b !important;
-  text-align:left !important;
-  text-align-last:left !important;
   vertical-align:middle !important;
+}
+#area-lembar-kerja-resmi .lk-bhp-print-table th *,
+#area-lembar-kerja-resmi .lk-bhp-print-table td * {
+  border:0 !important;
+  text-align:left !important;
 }
 #area-lembar-kerja-resmi .lk-bhp-print-table td:nth-last-child(2),
 #area-lembar-kerja-resmi .lk-bhp-print-table th:nth-last-child(2) {
@@ -5508,8 +5509,7 @@ body.dark-mode .placeholder-slate-500::placeholder {
 #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-data-table input,
 #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-data-table select,
 #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-data-table textarea,
-#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-table th,
-#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-table td,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-table th *,
 #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-table td *,
 #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-final-result-card,
 #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-final-result-title,
