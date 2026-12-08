@@ -184,9 +184,9 @@
       var canvas=await window.html2canvas(clone,{scale:3,backgroundColor:'#ffffff',useCORS:true,allowTaint:false,logging:false,scrollX:0,scrollY:0,width:captureWidth,height:captureHeight,windowWidth:Math.max(1024,captureWidth+100),windowHeight:captureHeight+200});
       if(!canvas.width||!canvas.height)throw new Error('Tampilan LK arsip kosong.');
       var pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:[210,330],compress:true});
-      // Buat bidang cetak F4 bermargin tetap 10 mm pada keempat sisi.
-      // Konten dirender proporsional dan dipusatkan di dalam bidang 190 × 310 mm,
-      // sehingga tidak diregangkan dan tidak menempel ke salah satu tepi kertas.
+      // Standar cetak LK: F4 portrait 210 × 330 mm.
+      // Margin atas/bawah 2,54 mm (0,1 inci), kiri/kanan 5,08 mm (0,2 inci).
+      // Area efektif 199,84 × 324,92 mm; konten diperkecil proporsional agar tetap satu halaman.
       var pageArea=document.createElement('canvas');
       var pageAreaWidth=Math.round(199.84*96/25.4*3),pageAreaHeight=Math.round(324.92*96/25.4*3);
       pageArea.width=pageAreaWidth;pageArea.height=pageAreaHeight;
@@ -236,7 +236,7 @@
       pendingPrintClone=printClone;document.body.appendChild(printClone);
       area.classList.add('hidden');document.body.classList.add('medix-lk-printing');
       var pageStyle=document.createElement('style');pageStyle.id='medix-lk-f4-page-rule';      pageStyle.textContent=[
-        '@media print{@page{size:210mm 330mm;margin:2.54mm 5.08mm}}',
+        '@media print{@page{size:210mm 330mm portrait;margin:2.54mm 5.08mm 2.54mm 5.08mm}}',
         '@media print{#area-lembar-kerja-resmi #dlk-txt-deskripsi-tunggal{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}}',
         '@media print{#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper{height:auto!important;max-height:none!important;overflow:visible!important}}'
     ].join('\n');document.head.appendChild(pageStyle);
