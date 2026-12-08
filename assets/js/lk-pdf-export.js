@@ -213,7 +213,28 @@
 #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td.pfa-center .pfa-choice-static span{display:inline-block!important;border:0!important;padding:0!important;margin:0!important}
 
 `;
-    document.head.appendChild(style);return style;
+    style.textContent += `
+/* PFA SAVED PDF: tabel dibatasi lebar konten kertas, kolom status cukup dan tidak terpotong. */
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-wrap{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible!important}
+#area-lembar-kerja-resmi.medix-lk-pdf-render table.lk-pfa-table{display:table!important;width:100%!important;max-width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important;border-spacing:0!important;box-sizing:border-box!important}
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table th,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td{box-sizing:border-box!important;min-width:0!important;max-width:100%!important}
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table th:nth-child(1),#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td:nth-child(1){width:23%!important}
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table th:nth-child(2),#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td:nth-child(2){width:7%!important}
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table th:nth-child(3),#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td:nth-child(3),
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table th:nth-child(4),#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td:nth-child(4),
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table th:nth-child(5),#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td:nth-child(5),
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table th:nth-child(6),#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td:nth-child(6){width:10%!important}
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table th:nth-child(7),#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td:nth-child(7){width:12%!important}
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table th:nth-child(8),#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td:nth-child(8){width:18%!important}
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td.pfa-center{padding:2px 1px!important;white-space:nowrap!important;text-align:center!important;overflow:hidden!important;border:1px solid #64748b!important}
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td.pfa-center .pfa-choice-group,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td.pfa-center .pfa-choice-static{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-evenly!important;gap:2px!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;white-space:nowrap!important;overflow:hidden!important}
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td.pfa-center .pfa-choice-group label,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td.pfa-center .pfa-choice-group label+label{display:inline-flex!important;flex:0 1 auto!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-left:0!important;border-right:0!important;box-shadow:none!important;background:transparent!important;white-space:nowrap!important;font-size:7px!important}
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td.pfa-center .pfa-choice-static span{display:inline-block!important;flex:0 1 auto!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;white-space:nowrap!important;font-size:7px!important}
+`;
+document.head.appendChild(style);return style;
   }
   window.medixGenerateCanonicalLkPdf=async function(record){
     if(!window.jspdf||!window.jspdf.jsPDF)throw new Error('Library PDF belum termuat.');
