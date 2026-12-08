@@ -2644,8 +2644,8 @@ body.medix-public-rekam #modal-kartu .kartu-body { max-height:calc(100vh - 230px
 #qrcode-container img:first-child,
 #qrcode-container canvas:first-child{visibility:visible !important;opacity:1 !important;}
 
-/* LK cetak: HTML asli, bukan efek "gambar ditempel". Satu A4 portrait,
-   ukuran natural dan kompak tanpa zoom/transform. */
+/* LK cetak: HTML asli pada F4 portrait 210 × 330 mm,
+   dengan margin atas/bawah 0,1 inci dan kiri/kanan 0,2 inci. */
 @media print {
   @page{size:210mm 330mm !important;margin:2.54mm 5.08mm !important;}
   html, body{background:#fff !important;}
