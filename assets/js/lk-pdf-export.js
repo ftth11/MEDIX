@@ -236,7 +236,7 @@
       pendingPrintClone=printClone;document.body.appendChild(printClone);
       area.classList.add('hidden');document.body.classList.add('medix-lk-printing');
       var pageStyle=document.createElement('style');pageStyle.id='medix-lk-f4-page-rule';      pageStyle.textContent=[
-        '@media print{@page{size:210mm 330mm portrait;margin:2.54mm 5.08mm 2.54mm 5.08mm}}',
+        '@media print{@page{size:210mm 330mm;margin:2.54mm 5.08mm}}',
         '@media print{#area-lembar-kerja-resmi #dlk-txt-deskripsi-tunggal{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}}',
         '@media print{#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper{height:auto!important;max-height:none!important;overflow:visible!important}}'
     ].join('\n');document.head.appendChild(pageStyle);
