@@ -5366,3 +5366,30 @@ body.dark-mode .placeholder-slate-500::placeholder {
   #area-lembar-kerja-resmi h3.text-xs,
   #area-lembar-kerja-resmi h3.text-sm {font-size:16px!important}
 }
+
+
+/* LK DESIGN SYSTEM V153 — satu hierarki visual untuk form dan dokumen resmi. */
+#area-lembar-kerja-resmi .letterhead-city{font-size:12px!important;font-weight:700!important}
+#area-lembar-kerja-resmi .letterhead-dinas{font-size:13px!important;font-weight:800!important}
+#area-lembar-kerja-resmi .letterhead-rsud{font-size:16px!important;font-weight:900!important;line-height:1.18!important}
+#area-lembar-kerja-resmi .letterhead-address{font-size:9px!important;line-height:1.25!important}
+#area-lembar-kerja-resmi .medix-letterhead{align-items:center!important;gap:10px!important;padding-bottom:5px!important}
+#area-lembar-kerja-resmi .medix-letterhead-logo{width:58px!important;height:58px!important;flex:0 0 58px!important}
+#area-lembar-kerja-resmi .medix-letterhead-content{flex:1 1 auto!important;min-width:0!important}
+#area-lembar-kerja-resmi .text-center>h3.text-xs,
+#area-lembar-kerja-resmi .text-center>h3.text-sm{display:block!important;font-size:15px!important;font-weight:900!important;line-height:1.25!important;letter-spacing:.25px!important;text-align:center!important;text-decoration:none!important;padding:3px 0 5px!important;border-bottom:1px solid #334155!important;margin:2px 0 4px!important}
+#area-lembar-kerja-resmi .lk-environment-card h4,
+#area-lembar-kerja-resmi .lk-info-top-card:not(.lk-environment-card)>div:first-child>div:first-child h4,
+#area-lembar-kerja-resmi .lk-work-check-card h4,
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper>h4,
+#area-lembar-kerja-resmi .lk-pfa-head,
+#area-lembar-kerja-resmi .lk-reference-heading,
+#area-lembar-kerja-resmi .lk-bhp-usage-card>div:first-child>div:first-child>div:first-child{display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;min-height:25px!important;box-sizing:border-box!important;margin:0 0 4px!important;padding:5px 7px!important;background:#eef2f6!important;border:1px solid #cbd5e1!important;border-left:3px solid #475569!important;color:#172033!important;font-size:10px!important;font-weight:800!important;line-height:1.2!important;text-align:left!important;vertical-align:middle!important}
+#area-lembar-kerja-resmi .lk-pfa-head{justify-content:space-between!important;gap:8px!important}
+#area-lembar-kerja-resmi .lk-pfa-head h4{margin:0!important;padding:0!important;background:transparent!important;border:0!important;font-size:10px!important}
+#area-lembar-kerja-resmi .lk-bhp-usage-card>div:first-child>div:first-child>div:first-child{border:0!important;background:transparent!important;padding:0!important;margin:0!important;min-height:0!important}
+#area-lembar-kerja-resmi .lk-info-top-card,#area-lembar-kerja-resmi .lk-work-check-card,#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper,#area-lembar-kerja-resmi .lk-pfa-card,#area-lembar-kerja-resmi .lk-reference-card{border-color:#94a3b8!important;border-radius:3px!important;box-shadow:none!important}
+#area-lembar-kerja-resmi table{border-collapse:collapse!important;border-spacing:0!important}
+#area-lembar-kerja-resmi table th,#area-lembar-kerja-resmi table td{vertical-align:middle!important;text-align:center!important;border-color:#64748b!important}
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper label,#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper textarea,#area-lembar-kerja-resmi .lk-reference-grid label,#area-lembar-kerja-resmi .lk-reference-grid input,#area-lembar-kerja-resmi .lk-reference-grid select,#area-lembar-kerja-resmi .lk-reference-notes,#area-lembar-kerja-resmi .lk-reference-notes textarea{text-align:left!important}
+#area-lembar-kerja-resmi .lk-work-check-card h4{text-align:left!important}
