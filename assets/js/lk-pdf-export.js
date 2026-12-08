@@ -194,6 +194,20 @@
 #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-table td:first-child{text-align:left!important}
 #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-table td:first-child b{display:inline-block!important;margin-bottom:2px!important}
 #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-table td:nth-child(4){text-align:center!important}
+
+/* LK PFA WIDTH FIX — final override for saved-PDF rendering; no split status column. */
+#area-lembar-kerja-resmi .lk-pfa-wrap{width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible!important}
+#area-lembar-kerja-resmi .lk-pfa-table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important;border-spacing:0!important}
+#area-lembar-kerja-resmi .lk-pfa-table th:nth-child(1),#area-lembar-kerja-resmi .lk-pfa-table td:nth-child(1){width:26%!important}
+#area-lembar-kerja-resmi .lk-pfa-table th:nth-child(2),#area-lembar-kerja-resmi .lk-pfa-table td:nth-child(2){width:8%!important}
+#area-lembar-kerja-resmi .lk-pfa-table th:nth-child(3),#area-lembar-kerja-resmi .lk-pfa-table td:nth-child(3),#area-lembar-kerja-resmi .lk-pfa-table th:nth-child(4),#area-lembar-kerja-resmi .lk-pfa-table td:nth-child(4),#area-lembar-kerja-resmi .lk-pfa-table th:nth-child(5),#area-lembar-kerja-resmi .lk-pfa-table td:nth-child(5),#area-lembar-kerja-resmi .lk-pfa-table th:nth-child(6),#area-lembar-kerja-resmi .lk-pfa-table td:nth-child(6){width:11%!important}
+#area-lembar-kerja-resmi .lk-pfa-table th:nth-child(7),#area-lembar-kerja-resmi .lk-pfa-table td:nth-child(7){width:11%!important}
+#area-lembar-kerja-resmi .lk-pfa-table th:nth-child(8),#area-lembar-kerja-resmi .lk-pfa-table td:nth-child(8){width:11%!important}
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center{white-space:nowrap!important;text-align:center!important;border:1px solid #64748b!important}
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center label,#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center label+label{display:inline-flex!important;float:none!important;position:static!important;width:auto!important;min-width:0!important;margin:0 2px!important;padding:0!important;border:0!important;border-left:0!important;border-right:0!important;background:none!important;box-shadow:none!important;outline:0!important;white-space:nowrap!important}
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center label:before,#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center label:after{display:none!important;content:none!important}
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center input[type=radio]{margin:0 2px 0 0!important;width:10px!important;height:10px!important}
+
 `;
     document.head.appendChild(style);return style;
   }
