@@ -5325,3 +5325,44 @@ body.dark-mode .placeholder-slate-500::placeholder {
   #area-lembar-kerja-resmi table td {padding:5px 4px!important;line-height:1.3!important}
   #area-lembar-kerja-resmi .lk-signature-action {display:none!important}
 }
+
+
+/* LK V152: judul dokumen diperbesar; judul setiap bagian rata kiri dan sejajar tengah vertikal. */
+#area-lembar-kerja-resmi h3.text-xs,
+#area-lembar-kerja-resmi h3.text-sm {
+  font-size:16px!important;
+  line-height:1.25!important;
+  font-weight:800!important;
+  text-align:center!important;
+}
+#area-lembar-kerja-resmi .lk-environment-card h4,
+#area-lembar-kerja-resmi .lk-info-top-card:not(.lk-environment-card) h4,
+#area-lembar-kerja-resmi .lk-work-check-card h4,
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper > h4,
+#area-lembar-kerja-resmi .lk-pfa-head h4,
+#area-lembar-kerja-resmi .lk-reference-heading,
+#area-lembar-kerja-resmi .lk-bhp-usage-card > div:first-child > div:first-child > div:first-child {
+  text-align:left!important;
+  vertical-align:middle!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+}
+#area-lembar-kerja-resmi .lk-environment-card h4,
+#area-lembar-kerja-resmi .lk-info-top-card:not(.lk-environment-card) h4,
+#area-lembar-kerja-resmi .lk-work-check-card h4,
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper > h4,
+#area-lembar-kerja-resmi .lk-pfa-head h4,
+#area-lembar-kerja-resmi .lk-reference-heading {
+  display:flex!important;
+  min-height:22px!important;
+  padding-top:3px!important;
+  padding-bottom:3px!important;
+}
+#area-lembar-kerja-resmi .lk-bhp-usage-card > div:first-child > div:first-child > div:first-child {
+  display:block!important;
+  width:100%!important;
+}
+@media print {
+  #area-lembar-kerja-resmi h3.text-xs,
+  #area-lembar-kerja-resmi h3.text-sm {font-size:16px!important}
+}
