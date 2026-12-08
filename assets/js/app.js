@@ -4288,8 +4288,6 @@ function renderMaintenanceHistory() {
             setValue('dlk-tgl', displayWorkTime);
             setChecked('input[name="dlk-jenis"]', record.jenisKerja || 'Inspection');
             setChecked('input[name="dlk-hasil-tunggal"]', record.hasilTunggal || 'Alat Berfungsi Dengan Baik');
-            clone.querySelector('.lk-final-result-card')?.classList.add('text-center');
-            clone.querySelector('.lk-final-result-options')?.classList.add('justify-center');
 
             const uraian = (record.keluhan !== undefined || record.penyebab !== undefined || record.pengecekan !== undefined || record.solusi !== undefined)
                 ? record : (typeof parseUraianLamaKeStruktur === 'function' ? parseUraianLamaKeStruktur(record.desc_kerja || '') : {});
