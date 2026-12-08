@@ -324,8 +324,8 @@ else pass('Field stok consumable, hasil maintenance, dan rekomendasi sudah dihap
 if (!lkPdfRenderer.includes("'dlk-maintenance-notes'") || !lkPdfRenderer.includes("record.pemeliharaanPreventif")) fail('Catatan teknisi tidak tersedia pada snapshot PDF LK');
 else pass('Catatan teknisi tetap tersinkron pada PDF LK');
 const lkPdfLayout = lkApp.slice(lkApp.indexOf('function medixCreateSavedLKPrintClone'), lkApp.indexOf('async function medixGenerateLkPdf'));
-const lkGridChecks = ['dlk-pfa-body','dlk-bhp-print-body','lk-signature-pad','lk-final-result-options','record.paramFisik','record.paramFungsi'];
-if (lkGridChecks.some((token) => !lkPdfLayout.includes(token)) || !pdfExporter.includes('format:[210,330]') || !pdfExporter.includes("pdf.addImage(pageArea.toDataURL('image/png'),'PNG',5.08,2.54,199.84,324.92")) fail('PDF LK belum memakai grid formulir rumah sakit, F4 portrait, satu halaman');
+const lkGridChecks = ['dlk-pfa-body','dlk-bhp-print-body','lk-signature-pad','record.paramFisik','record.paramFungsi'];
+if (lkGridChecks.some((token) => !lkPdfLayout.includes(token)) || !printCss.includes('.lk-final-result-options') || !printCss.includes('.lk-bhp-print-table td') || !pdfExporter.includes('format:[210,330]') || !pdfExporter.includes("pdf.addImage(pageArea.toDataURL('image/png'),'PNG',5.08,2.54,199.84,324.92")) fail('PDF LK belum memakai grid formulir rumah sakit, F4 portrait, satu halaman');
 else pass('PDF LK memakai grid formulir rumah sakit, F4 portrait, dan area satu halaman');
 pass('Validasi migrasi LK lama dinonaktifkan karena fitur telah dihapus sesuai permintaan pengguna');
 
