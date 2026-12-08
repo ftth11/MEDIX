@@ -4331,7 +4331,7 @@ function renderMaintenanceHistory() {
                 '<td>'+esc(row.nama||row.parameter||'-')+'</td><td>'+esc(row.satuan||row.unit||'-')+'</td>'+
                 '<td>'+esc(row.setting||row.nilaiSetting||'-')+'</td><td>'+esc(row.t1||row.nilaiTerukur1||'-')+'</td>'+
                 '<td>'+esc(row.t2||row.nilaiTerukur2||'-')+'</td><td>'+esc(row.t3||row.nilaiTerukur3||'-')+'</td>'+
-                '<td>'+esc(row.acuan||row.nilaiAcuan||'-')+'</td><td class="pfa-center">'+esc(row.status||row.hasil||'-')+'</td></tr>').join('')
+                '<td>'+esc(row.acuan||row.nilaiAcuan||'-')+'</td><td class="pfa-center"><span class="pfa-choice-group pfa-choice-static"><span>'+((row.status||row.hasil||'')==='Baik'?'☑':'☐')+' Baik</span><span>'+((row.status||row.hasil||'')==='Tidak'?'☑':'☐')+' Tidak</span></span></td></tr>').join('')
                 : '<tr><td colspan="8" class="lk-pfa-empty">Tidak ada data pemeriksaan kinerja.</td></tr>';
 
             const bhp=arr(record.bhpUsage);
@@ -5450,7 +5450,7 @@ function renderMaintenanceHistory() {
                 <td><input type="text" value="${medixEscPfa(r.t2||'')}" data-pfa-index="${i}" data-pfa-field="t2"></td>
                 <td><input type="text" value="${medixEscPfa(r.t3||'')}" data-pfa-index="${i}" data-pfa-field="t3"></td>
                 <td><input type="text" value="${medixEscPfa(r.acuan||'')}" data-pfa-index="${i}" data-pfa-field="acuan"></td>
-                <td class="pfa-center"><label title="Baik"><input type="radio" name="pfa-status-${i}" value="Baik" ${r.status==='Baik'?'checked':''} data-pfa-index="${i}" data-pfa-field="status"> Baik</label><label title="Tidak"><input type="radio" name="pfa-status-${i}" value="Tidak" ${r.status==='Tidak'?'checked':''} data-pfa-index="${i}" data-pfa-field="status"> Tidak</label></td>
+                <td class="pfa-center"><span class="pfa-choice-group"><label title="Baik"><input type="radio" name="pfa-status-${i}" value="Baik" ${r.status==='Baik'?'checked':''} data-pfa-index="${i}" data-pfa-field="status"><span>Baik</span></label><label title="Tidak"><input type="radio" name="pfa-status-${i}" value="Tidak" ${r.status==='Tidak'?'checked':''} data-pfa-index="${i}" data-pfa-field="status"><span>Tidak</span></label></span></td>
             </tr>`).join('');
             body.querySelectorAll('[data-pfa-index][data-pfa-field]').forEach(el=>{
                 const handler=()=>{const i=Number(el.dataset.pfaIndex),field=el.dataset.pfaField;if(!pemeriksaanKinerjaLK[i])return;pemeriksaanKinerjaLK[i][field]=el.type==='radio'?(el.checked?el.value:pemeriksaanKinerjaLK[i][field]):el.value;};
