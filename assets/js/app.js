@@ -4339,7 +4339,7 @@ function renderMaintenanceHistory() {
             const bhpCount=clone.querySelector('#dlk-bhp-print-count');
             if(bhpCount) bhpCount.textContent=bhp.length+' item';
             if(bhpBody) bhpBody.innerHTML=bhp.length
-                ? '<table class="lk-bhp-print-table"><thead><tr><th style="width:34%">BHP / Aksesoris</th><th style="width:28%">Alkes</th><th style="width:16%">Jenis</th><th style="width:10%">Qty</th><th style="width:12%">Satuan</th></tr></thead><tbody>'+
+                ? '<table class="lk-bhp-print-table"><thead><tr><th style="width:30%">BHP / Aksesoris</th><th style="width:28%">Alkes</th><th style="width:17%">Jenis</th><th style="width:9%">Qty</th><th style="width:16%">Satuan</th></tr></thead><tbody>'+
                     bhp.map(item=>'<tr><td><b>'+esc(item.namaItem||item.nama||'-')+'</b>'+(item.spesifikasi?'<br><span>'+esc(item.spesifikasi)+'</span>':'')+'</td><td>'+esc(item.namaAlkes||'-')+'</td><td>'+esc(item.jenisItem||'-')+'</td><td style="text-align:center">'+esc(item.qty)+'</td><td>'+esc(item.satuan||'-')+'</td></tr>').join('')+
                   '</tbody></table>'
                 : '<div class="lk-bhp-print-empty">Tidak ada BHP / aksesoris yang digunakan pada LK ini.</div>';
@@ -5970,7 +5970,7 @@ function renderMaintenanceHistory() {
                 body.innerHTML='<div class="lk-bhp-print-empty">Tidak ada BHP / aksesoris yang digunakan pada LK ini.</div>';
                 return;
             }
-            body.innerHTML=`<table class="lk-bhp-print-table"><thead><tr><th style="width:34%">BHP / Aksesoris</th><th style="width:28%">Alkes</th><th style="width:16%">Jenis</th><th style="width:10%">Qty</th><th style="width:12%">Satuan</th></tr></thead><tbody>${bhpUsageLK.map(u=>{
+            body.innerHTML=`<table class="lk-bhp-print-table"><thead><tr><th style="width:30%">BHP / Aksesoris</th><th style="width:28%">Alkes</th><th style="width:17%">Jenis</th><th style="width:9%">Qty</th><th style="width:16%">Satuan</th></tr></thead><tbody>${bhpUsageLK.map(u=>{
                 const item=dataBHPItems.find(x=>String(x.id)===String(u.itemId))||{};
                 return `<tr><td><b>${escBHP(u.namaItem||item.namaItem||'-')}</b>${(u.spesifikasi||item.spesifikasi)?`<br><span style="color:#64748b">${escBHP(u.spesifikasi||item.spesifikasi)}</span>`:''}</td><td>${escBHP(u.namaAlkes||item.namaAlkes||'-')}</td><td>${escBHP(u.jenisItem||item.jenisItem||'-')}</td><td style="text-align:center;font-weight:900">${angkaBHP(u.qty)}</td><td>${escBHP(u.satuan||item.satuan||'-')}</td></tr>`;
             }).join('')}</tbody></table>`;
