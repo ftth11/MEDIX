@@ -208,6 +208,10 @@
 #area-lembar-kerja-resmi .lk-pfa-table td.pfa-center label:before,#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center label:after{display:none!important;content:none!important}
 #area-lembar-kerja-resmi .lk-pfa-table td.pfa-center input[type=radio]{margin:0 2px 0 0!important;width:10px!important;height:10px!important}
 
+
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td.pfa-center .pfa-choice-group{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:auto!important;border:0!important;background:transparent!important;box-shadow:none!important;white-space:nowrap!important}
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-pfa-table td.pfa-center .pfa-choice-static span{display:inline-block!important;border:0!important;padding:0!important;margin:0!important}
+
 `;
     document.head.appendChild(style);return style;
   }
