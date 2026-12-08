@@ -5170,3 +5170,46 @@ body.dark-mode .placeholder-slate-500::placeholder {
 #area-lembar-kerja-resmi .lk-signature-name {margin:0!important;padding:0!important;line-height:1.1!important}
 
 #area-lembar-kerja-resmi [data-pdf-field="dlk-tgl"]{border:0!important;border-bottom:0!important;box-shadow:none!important;text-decoration:none!important}
+
+
+/* LK FINAL POLISH V148 */
+#area-lembar-kerja-resmi table th,
+#area-lembar-kerja-resmi table td {
+  vertical-align: middle !important;
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+  line-height: 1.25 !important;
+}
+#area-lembar-kerja-resmi .lk-data-table th,
+#area-lembar-kerja-resmi .lk-data-table td,
+#area-lembar-kerja-resmi .lk-data-table input,
+#area-lembar-kerja-resmi .lk-data-table select,
+#area-lembar-kerja-resmi .lk-data-table textarea { text-align:left !important; }
+#area-lembar-kerja-resmi .lk-environment-grid,
+#area-lembar-kerja-resmi .lk-environment-grid * { text-align:left !important; }
+#area-lembar-kerja-resmi .lk-work-check-card h4 { text-align:center !important; }
+#area-lembar-kerja-resmi .lk-work-check-card #box-list-alatkerja,
+#area-lembar-kerja-resmi .lk-work-check-card #box-list-fisik,
+#area-lembar-kerja-resmi .lk-work-check-card #box-list-fungsi,
+#area-lembar-kerja-resmi .lk-work-check-card #box-list-alatkerja *,
+#area-lembar-kerja-resmi .lk-work-check-card #box-list-fisik *,
+#area-lembar-kerja-resmi .lk-work-check-card #box-list-fungsi * { text-align:left !important; }
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper,
+#area-lembar-kerja-resmi .uraian-pekerjaan-wrapper * { text-align:left !important; }
+#area-lembar-kerja-resmi .lk-reference-card .lk-reference-grid,
+#area-lembar-kerja-resmi .lk-reference-card .lk-reference-grid *,
+#area-lembar-kerja-resmi .lk-reference-notes,
+#area-lembar-kerja-resmi .lk-reference-notes * { text-align:left !important; }
+#area-lembar-kerja-resmi .lk-reference-card { padding:2px 4px !important; }
+#area-lembar-kerja-resmi .lk-reference-check-grid { gap:1px !important; grid-auto-rows:minmax(20px,auto) !important; }
+#area-lembar-kerja-resmi .lk-reference-notes textarea,
+#area-lembar-kerja-resmi [data-pdf-field="dlk-maintenance-notes"] { min-height:58px !important; }
+#area-lembar-kerja-resmi .lk-bhp-print-table td:first-child,
+#area-lembar-kerja-resmi .lk-bhp-print-table td:first-child * { text-align:left !important; }
+#area-lembar-kerja-resmi .lk-final-result-card { border:0 !important; border-left:1px solid #64748b !important; border-right:1px solid #64748b !important; margin:0 !important; padding:2px 4px !important; }
+#area-lembar-kerja-resmi .lk-final-result-title { border:0 !important; }
+#area-lembar-kerja-resmi .lk-signature-card { gap:0 !important; }
+#area-lembar-kerja-resmi .lk-signature-pad { height:28px !important; margin:0 !important; }
+#area-lembar-kerja-resmi .lk-signature-name { margin-top:-2px !important; padding:0 !important; line-height:1.1 !important; }
+#area-lembar-kerja-resmi [data-pdf-field="dlk-tgl"],
+#area-lembar-kerja-resmi #dlk-tgl { border:0 !important; border-bottom:0 !important; box-shadow:none !important; text-decoration:none !important; }
