@@ -71,11 +71,8 @@
       #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-usage-card{display:none!important}
       #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-only{display:block!important}
       #area-lembar-kerja-resmi.medix-lk-pdf-render #dlk-verification-panel,#area-lembar-kerja-resmi.medix-lk-pdf-render #dlk-audit-details{display:none!important}
-      #area-lembar-kerja-resmi.medix-lk-pdf-render,#area-lembar-kerja-resmi.medix-lk-pdf-render *{font-family:Arial,Helvetica,sans-serif!important;font-size:8px!important;letter-spacing:0!important}
-      #area-lembar-kerja-resmi.medix-lk-pdf-render h1{font-size:10px!important}
-      #area-lembar-kerja-resmi.medix-lk-pdf-render h2{font-size:11px!important}
-      #area-lembar-kerja-resmi.medix-lk-pdf-render h3{font-size:13px!important}
-      #area-lembar-kerja-resmi.medix-lk-pdf-render h4{font-size:9px!important}
+      #area-lembar-kerja-resmi.medix-lk-pdf-render{font-family:Arial,Helvetica,sans-serif!important;letter-spacing:0!important}
+      #area-lembar-kerja-resmi.medix-lk-pdf-render *{font-family:inherit!important;letter-spacing:inherit!important}
       #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-document-meta{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important;width:100%!important;margin:2px 0!important}
       #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-document-meta-item{display:flex!important;align-items:center!important;gap:4px!important;white-space:nowrap!important}
       #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-document-meta-item:first-child{justify-content:flex-start!important}
