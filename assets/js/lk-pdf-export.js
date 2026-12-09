@@ -76,11 +76,15 @@
       #area-lembar-kerja-resmi.medix-lk-pdf-render h2{font-size:11px!important}
       #area-lembar-kerja-resmi.medix-lk-pdf-render h3{font-size:13px!important}
       #area-lembar-kerja-resmi.medix-lk-pdf-render h4{font-size:9px!important}
-      #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-document-meta{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;width:100%!important;margin:2px 0!important}
+      #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-document-meta{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important;width:100%!important;margin:2px 0!important}
       #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-document-meta-item{display:flex!important;align-items:center!important;gap:4px!important;white-space:nowrap!important}
       #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-document-meta-item:first-child{justify-content:flex-start!important}
       #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-document-meta-item:last-child{justify-content:flex-end!important}
       #area-lembar-kerja-resmi.medix-lk-pdf-render [data-pdf-field="dlk-no"]{text-align:left!important;justify-content:flex-start!important}
+      #area-lembar-kerja-resmi.medix-lk-pdf-render [data-pdf-field="dlk-no"]{width:145px!important;max-width:145px!important;border-bottom:1px solid #475569!important}
+      #area-lembar-kerja-resmi.medix-lk-pdf-render [data-pdf-field="dlk-tgl"]{width:155px!important;max-width:155px!important;border-bottom:1px solid #475569!important}
+      #area-lembar-kerja-resmi.medix-lk-pdf-render th,#area-lembar-kerja-resmi.medix-lk-pdf-render td{vertical-align:middle!important;text-align:center!important;text-align-last:center!important}
+
       #area-lembar-kerja-resmi.medix-lk-pdf-render [data-pdf-field="dlk-tgl"]{text-align:right!important;justify-content:flex-end!important}
       #area-lembar-kerja-resmi.medix-lk-pdf-render table{width:100%!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;border-spacing:0!important;margin:0!important}
       #area-lembar-kerja-resmi.medix-lk-pdf-render table th,#area-lembar-kerja-resmi.medix-lk-pdf-render table td{border:1px solid #64748b!important;text-align:center!important;text-align-last:center!important;vertical-align:middle!important;padding:2px 3px!important;line-height:1.12!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;height:auto!important}
