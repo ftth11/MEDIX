@@ -90,12 +90,12 @@
       #area-lembar-kerja-resmi.medix-lk-document table{border-collapse:collapse!important;border-spacing:0!important}
       #area-lembar-kerja-resmi.medix-lk-document th,
       #area-lembar-kerja-resmi.medix-lk-document td{
-        vertical-align:middle!important;line-height:1.2!important;
+        vertical-align:middle!important;padding:4px 3px!important;line-height:1.25!important;
       }
       #area-lembar-kerja-resmi.medix-lk-document .medix-lk-pdf-field{
         display:flex!important;align-items:center!important;justify-content:center!important;
-        min-height:100%!important;height:auto!important;line-height:1.2!important;
-        padding:2px 3px!important;white-space:pre-wrap!important;
+        align-self:stretch!important;min-height:19px!important;height:100%!important;line-height:1.25!important;
+        margin:0!important;padding:2px 3px!important;box-sizing:border-box!important;position:relative!important;top:0!important;white-space:pre-wrap!important;
       }
       #area-lembar-kerja-resmi.medix-lk-document .lk-data-table .medix-lk-pdf-field,
       #area-lembar-kerja-resmi.medix-lk-document .lk-uraian-field .medix-lk-pdf-field{
