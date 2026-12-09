@@ -86,20 +86,23 @@
       #area-lembar-kerja-resmi.medix-lk-pdf-render #dlk-audit-details{display:none!important}
       #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-usage-card{display:none!important}
       #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-only{display:block!important}
-      /* PDF LK: vertically center every text element inside table cells. */
-      #area-lembar-kerja-resmi.medix-lk-pdf-render table{border-collapse:collapse!important;border-spacing:0!important}
-      #area-lembar-kerja-resmi.medix-lk-pdf-render th,
-      #area-lembar-kerja-resmi.medix-lk-pdf-render td{
-        vertical-align:middle!important;padding-top:4px!important;padding-bottom:4px!important;line-height:1.25!important;
+      /* Apply the same vertical text alignment used by the worksheet document layout. */
+      #area-lembar-kerja-resmi.medix-lk-document table{border-collapse:collapse!important;border-spacing:0!important}
+      #area-lembar-kerja-resmi.medix-lk-document th,
+      #area-lembar-kerja-resmi.medix-lk-document td{
+        vertical-align:middle!important;line-height:1.2!important;
       }
-      #area-lembar-kerja-resmi.medix-lk-pdf-render th *,
-      #area-lembar-kerja-resmi.medix-lk-pdf-render td *{line-height:1.25!important}
-      #area-lembar-kerja-resmi.medix-lk-pdf-render td>.medix-lk-pdf-field,
-      #area-lembar-kerja-resmi.medix-lk-pdf-render td>div:not(.pfa-choice-group):not(.pfa-choice-static){
-        display:flex!important;align-items:center!important;min-height:100%!important;
+      #area-lembar-kerja-resmi.medix-lk-document .medix-lk-pdf-field{
+        display:flex!important;align-items:center!important;justify-content:center!important;
+        min-height:100%!important;height:auto!important;line-height:1.2!important;
+        padding:2px 3px!important;white-space:pre-wrap!important;
       }
-      #area-lembar-kerja-resmi.medix-lk-pdf-render td p,
-      #area-lembar-kerja-resmi.medix-lk-pdf-render th p{margin-top:0!important;margin-bottom:0!important}
+      #area-lembar-kerja-resmi.medix-lk-document .lk-data-table .medix-lk-pdf-field,
+      #area-lembar-kerja-resmi.medix-lk-document .lk-uraian-field .medix-lk-pdf-field{
+        justify-content:flex-start!important;text-align:left!important;
+      }
+      #area-lembar-kerja-resmi.medix-lk-document th p,
+      #area-lembar-kerja-resmi.medix-lk-document td p{margin-top:0!important;margin-bottom:0!important}
     `;
     document.head.appendChild(style);
     return style;
@@ -186,7 +189,7 @@
         workTimeText.textContent=visibleWorkTime||'-';
         workTime.replaceWith(workTimeText);
       }
-      printClone.id='area-lembar-kerja-resmi';printClone.classList.remove('hidden');printClone.classList.add('medix-lk-print-ready');
+      printClone.id='area-lembar-kerja-resmi';printClone.classList.remove('hidden');printClone.classList.add('medix-lk-document','medix-lk-print-ready');
       printClone.querySelectorAll('.no-print,button,input[type="file"]').forEach(function(node){node.classList.add('medix-print-clone-hidden');});
       pendingPrintClone=printClone;document.body.appendChild(printClone);
       area.classList.add('hidden');document.body.classList.add('medix-lk-printing');
@@ -209,7 +212,7 @@
         '#area-lembar-kerja-resmi table.lk-pfa-table td.pfa-center{display:table-cell!important;text-align:center!important;vertical-align:middle!important;white-space:nowrap!important}',
         '#area-lembar-kerja-resmi table.lk-pfa-table td.pfa-center>input[type=radio]{display:inline-block!important;width:11px!important;min-width:11px!important;max-width:11px!important;height:11px!important;min-height:11px!important;margin:0 2px 0 0!important;padding:0!important;vertical-align:middle!important}',
         '#area-lembar-kerja-resmi table.lk-pfa-table td.pfa-center>.pfa-option-text{display:inline!important;width:auto!important;margin:0 8px 0 0!important;padding:0!important;border:0!important;background:transparent!important;vertical-align:middle!important;white-space:nowrap!important}',
-        '@media print{#area-lembar-kerja-resmi table{border-collapse:collapse!important;border-spacing:0!important}#area-lembar-kerja-resmi th,#area-lembar-kerja-resmi td{vertical-align:middle!important;padding-top:4px!important;padding-bottom:4px!important;line-height:1.25!important}#area-lembar-kerja-resmi th *,#area-lembar-kerja-resmi td *{line-height:1.25!important}#area-lembar-kerja-resmi td>.medix-lk-pdf-field,#area-lembar-kerja-resmi td>div:not(.pfa-choice-group):not(.pfa-choice-static){display:flex!important;align-items:center!important;min-height:100%!important}#area-lembar-kerja-resmi td p,#area-lembar-kerja-resmi th p{margin-top:0!important;margin-bottom:0!important}}',
+
     ].join('\n');document.head.appendChild(pageStyle);
       await waitForImages(printClone);
       printClone.style.removeProperty('zoom');
