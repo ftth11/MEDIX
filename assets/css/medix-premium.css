@@ -1466,3 +1466,36 @@ body.dark-mode .mx-ticket-filter-count{color:#afc4d4}
 #area-lembar-kerja-resmi.medix-lk-document .lk-bhp-print-table tbody td:first-child *{
   text-align:left!important;vertical-align:middle!important;line-height:1.12!important;
 }
+
+/* Baik/Tidak: the TD itself is the only table cell; option controls have no nested box. */
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center{
+  border:1px solid #87939c!important;border-radius:0!important;
+  background:#fff!important;box-shadow:none!important;outline:0!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center .pfa-choice-group,
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center .pfa-choice-static,
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center .pfa-choice-group label,
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center .pfa-choice-option,
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center .pfa-choice-option span{
+  border:0!important;border-top:0!important;border-right:0!important;
+  border-bottom:0!important;border-left:0!important;border-radius:0!important;
+  outline:0!important;box-shadow:none!important;background:transparent!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center .pfa-choice-group,
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center .pfa-choice-static{
+  display:inline-flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:center!important;gap:10px!important;width:auto!important;
+  min-width:0!important;max-width:100%!important;padding:0!important;margin:0 auto!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center .pfa-choice-group label,
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center .pfa-choice-option{
+  display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
+  justify-content:center!important;gap:3px!important;padding:0!important;margin:0!important;
+  white-space:nowrap!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center input[type="radio"]{
+  appearance:auto!important;-webkit-appearance:radio!important;
+  width:12px!important;height:12px!important;min-width:12px!important;
+  margin:0!important;padding:0!important;border:initial!important;
+  border-radius:50%!important;box-shadow:none!important;background:transparent!important;
+}
