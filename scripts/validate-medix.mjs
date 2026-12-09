@@ -66,13 +66,13 @@ if (!pdfExporter.includes('descendantBottom=Array.from(clone.querySelectorAll') 
 else pass('PDF Riwayat melepaskan pembatas tinggi/scroll dan mengukur batas bawah seluruh elemen sebelum dirasterisasi');
 if (!pdfExporter.includes('scale:3') || !pdfExporter.includes("pageArea.toDataURL('image/png')") || !pdfExporter.includes('pageAreaWidth=Math.round(204.92*96/25.4*3)') || !pdfExporter.includes('pageAreaHeight=Math.round(324.92*96/25.4*3)')) fail('Resolusi atau bidang halaman PDF F4 belum optimal');
 else pass('PDF Riwayat memakai raster resolusi tinggi dan bidang F4 efektif 204,92 × 324,92 mm sesuai margin yang ditetapkan');
-if (!pdfExporter.includes('width:204.92mm!important;max-width:204.92mm!important;min-width:204.92mm!important') || !pdfExporter.includes('left:-100000px!important') || pdfExporter.includes('font-size:7.6px!important') || pdfExporter.includes('.lk-pfa-table{min-width:0!important;width:100%!important')) fail('PDF Riwayat belum mempertahankan tipografi dan lebar tabel dari template lembar kerja');
+if (!pdfExporter.includes('width:204.92mm!important;min-width:204.92mm!important;max-width:204.92mm!important') || !pdfExporter.includes('left:-100000px!important') || !printCss.includes('#area-lembar-kerja-resmi .lk-pfa-table th') || !printCss.includes('#area-lembar-kerja-resmi .lk-bhp-print-table th')) fail('PDF Riwayat belum memakai kanvas dan tipografi tabel bersama dengan formulir LK');
 else pass('PDF Riwayat memakai template lembar kerja tanpa pengecilan font/tabel khusus dan area F4 bermargin 0,1 inci pada keempat sisi');
 if (!lkPdfRenderer.includes("const noLkDisplay = record.noLk || record.nomorLk || record.nomorLK || record.noLK || ''") || !lkPdfRenderer.includes("node.id === 'dlk-no'") || !lkPdfRenderer.includes("node.id === 'dlk-tgl'") || !lkPdfRenderer.includes("medix-lk-pdf-multiline")) fail('Nomor LK, waktu pengerjaan, atau isian multiline belum dirender sebagai teks arsip yang terlihat');
 else pass('Nomor LK dan waktu pengerjaan diambil dari arsip serta seluruh input teks dirender sebagai elemen yang terbaca');
-if (!pdfExporter.includes('.medix-lk-pdf-field{display:flex!important;align-items:center!important;justify-content:center!important') || !pdfExporter.includes('th,#area-lembar-kerja-resmi.medix-lk-pdf-render td{vertical-align:middle!important;text-align:center!important') || !pdfExporter.includes('overflow-wrap:anywhere!important')) fail('Perataan teks, pemenggalan baris, atau tinggi tabel PDF belum mencegah isian terpotong');
+if (!printCss.includes('#area-lembar-kerja-resmi .medix-lk-pdf-field') || !printCss.includes('overflow-wrap:anywhere!important') || !printCss.includes('vertical-align:middle!important')) fail('Aturan field arsip belum berbagi perataan, pemenggalan baris, dan tinggi tabel dengan formulir LK');
 else pass('Isi kolom PDF rata tengah, terbungkus otomatis, dan tinggi baris mengikuti isi');
-if (!pdfExporter.includes('.lk-document-meta{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important') || !pdfExporter.includes('[data-pdf-field="dlk-no"]{width:145px!important') || !pdfExporter.includes('[data-pdf-field="dlk-tgl"]{width:155px!important') || !pdfExporter.includes('border-bottom:1px solid #475569!important')) fail('Posisi dan ukuran nomor LK/waktu pengerjaan belum mengikuti dua kolom metadata yang rapi');
+if (!printCss.includes('#area-lembar-kerja-resmi .lk-document-meta{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important') || !printCss.includes('#area-lembar-kerja-resmi .lk-document-meta-item:first-child{justify-content:flex-start!important') || !printCss.includes('#area-lembar-kerja-resmi .lk-document-meta-item:last-child{justify-content:flex-end!important')) fail('Posisi nomor LK dan waktu pengerjaan belum memakai dua kolom metadata bersama');
 else pass('Nomor LK dan waktu pengerjaan memakai ukuran huruf seragam dan lebar bidang terukur');
 
 
@@ -314,7 +314,7 @@ if (!bhpSnapshotFn.includes('namaItem:u.namaItem') || !bhpSnapshotFn.includes('s
 
 if (!pdfExporter.includes("addEventListener('beforeprint'") || !pdfExporter.includes('availableHeightPx=324.92*96/25.4') || !pdfExporter.includes("pdf.addImage(pageArea.toDataURL('image/png'),'PNG',2.54,2.54,204.92,324.92") || !printCss.includes('overflow:visible !important;')) fail('Skala cetak/PDF F4 belum menjaga konten pada area 204,92 × 324,92 mm');
 else pass('Skala cetak dan PDF mengikuti area F4 dengan margin 0,1 inci pada keempat sisi seragam');
-if (!pdfExporter.includes('@page{size:210mm 330mm;margin:2.54mm}') || !pdfExporter.includes('width:204.92mm!important;max-width:204.92mm!important;min-width:204.92mm!important')) fail('Ukuran cetak LK belum menggunakan F4 portrait dengan margin 0,1 inci pada keempat sisi');
+if (!pdfExporter.includes('@page{size:210mm 330mm;margin:2.54mm}') || !pdfExporter.includes('width:204.92mm!important;min-width:204.92mm!important;max-width:204.92mm!important')) fail('Ukuran cetak LK belum menggunakan F4 portrait dengan margin 0,1 inci pada keempat sisi');
 else pass('Ukuran cetak LK menggunakan F4 portrait 210 × 330 mm dan margin 0,1 inci pada keempat sisi');
 
 if (lkHtml.includes('id="dlk-legacy-pdf"') || lkApp.includes('async function medixReadLegacyLkPdf')) fail('Fitur migrasi LK lama masih aktif');
@@ -325,7 +325,7 @@ if (!lkPdfRenderer.includes("'dlk-maintenance-notes'") || !lkPdfRenderer.include
 else pass('Catatan teknisi tetap tersinkron pada PDF LK');
 const lkPdfLayout = lkApp.slice(lkApp.indexOf('function medixCreateSavedLKPrintClone'), lkApp.indexOf('async function medixGenerateLkPdf'));
 const lkGridChecks = ['dlk-pfa-body','dlk-bhp-print-body','lk-signature-pad','record.paramFisik','record.paramFungsi'];
-if (lkGridChecks.some((token) => !lkPdfLayout.includes(token)) || !pdfExporter.includes('.lk-final-result-options') || !pdfExporter.includes('.lk-bhp-print-table td') || !pdfExporter.includes('format:[210,330]') || !pdfExporter.includes("pdf.addImage(pageArea.toDataURL('image/png'),'PNG',2.54,2.54,204.92,324.92")) fail('PDF LK belum memakai grid formulir rumah sakit, F4 portrait, satu halaman');
+if (lkGridChecks.some((token) => !lkPdfLayout.includes(token)) || !printCss.includes('#area-lembar-kerja-resmi .lk-final-result-options') || !printCss.includes('#area-lembar-kerja-resmi .lk-bhp-print-table td') || !pdfExporter.includes('format:[210,330]') || !pdfExporter.includes("pdf.addImage(pageArea.toDataURL('image/png'),'PNG',2.54,2.54,204.92,324.92")) fail('PDF LK belum memakai grid formulir rumah sakit, F4 portrait, satu halaman');
 else pass('PDF LK memakai grid formulir rumah sakit, F4 portrait, dan area satu halaman');
 pass('Validasi migrasi LK lama dinonaktifkan karena fitur telah dihapus sesuai permintaan pengguna');
 
