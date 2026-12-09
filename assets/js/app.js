@@ -4746,16 +4746,14 @@ function renderMaintenanceHistory() {
                 if (existingFirebaseId) {
                     lkRef = db.collection('lembarKerja').doc(existingFirebaseId);
                 } else {
-                    // Nomor LK tidak lagi membaca/menulis systemCounters. Pada project
-                    // MEDIX yang Security Rules-nya belum memberi akses ke koleksi tersebut,
-                    // pembacaan counter menghasilkan HTTP 403 sebelum proses PDF dimulai.
-                    // Gunakan nomor berbasis waktu + akhiran acak agar unik tanpa izin
-                    // tambahan, tanpa read-before-write, dan tetap mudah ditelusuri.
-                    const nowForLk = new Date();
-                    const ymd = [nowForLk.getFullYear(), String(nowForLk.getMonth()+1).padStart(2,'0'), String(nowForLk.getDate()).padStart(2,'0')].join('');
-                    const hms = [nowForLk.getHours(), nowForLk.getMinutes(), nowForLk.getSeconds()].map(v => String(v).padStart(2,'0')).join('');
-                    const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
-                    payload.noLk = `RSUDPG/IPSRS/LK-${ymd}-${hms}-${suffix}`;
+                    // Nomor LK berurutan dibuat saat formulir LK baru dibuka
+                    // (RSUDPG/IPSRS/LK-001, LK-002, dan seterusnya).
+                    // Pertahankan nomor dari formulir; jangan menimpanya dengan timestamp.
+                    const nomorLk = String(payload.noLk || '').trim();
+                    if (!/^RSUDPG\/IPSRS\/LK-\d{3,}$/i.test(nomorLk)) {
+                        throw new Error('Nomor LK belum terbentuk dengan benar. Tutup formulir lalu buka kembali LK baru.');
+                    }
+                    payload.noLk = nomorLk.toUpperCase();
                     payload.createdAt = firebase.firestore.FieldValue.serverTimestamp();
                     lkRef = db.collection('lembarKerja').doc();
                 }
