@@ -92,13 +92,15 @@
       #area-lembar-kerja-resmi.medix-lk-document td{
         vertical-align:middle!important;padding:4px 3px!important;line-height:1.25!important;
       }
-      /* Gunakan table-cell pada teks pengganti input agar browser menghitung
-         perataan vertikal di dalam sel tabel secara eksplisit saat html2canvas. */
+      /* Elemen teks arsip tetap inline-level agar vertical-align pada TD
+         benar-benar memusatkan seluruh kotak teks; jangan jadikan nested table-cell
+         dan jangan paksa height:100% karena itu menambatkan teks ke dasar sel. */
       #area-lembar-kerja-resmi.medix-lk-document td .medix-lk-pdf-field,
       #area-lembar-kerja-resmi.medix-lk-document td .medix-lk-pdf-value{
-        display:table-cell!important;vertical-align:middle!important;
+        display:inline-block!important;vertical-align:middle!important;
+        position:static!important;float:none!important;align-self:center!important;
         width:100%!important;min-width:0!important;max-width:100%!important;
-        height:100%!important;min-height:0!important;
+        height:auto!important;min-height:0!important;max-height:none!important;
         margin:0!important;padding:0 3px!important;box-sizing:border-box!important;
         line-height:1.25!important;white-space:pre-wrap!important;
         overflow-wrap:anywhere!important;word-break:normal!important;
