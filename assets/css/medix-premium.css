@@ -1499,3 +1499,29 @@ body.dark-mode .mx-ticket-filter-count{color:#afc4d4}
   margin:0!important;padding:0!important;border:initial!important;
   border-radius:50%!important;box-shadow:none!important;background:transparent!important;
 }
+
+/* LK: Baik/Tidak controls sit directly in the single result TD; no nested wrapper. */
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center{
+  border:1px solid #87939c!important;border-collapse:collapse!important;
+  text-align:center!important;vertical-align:middle!important;white-space:nowrap!important;
+  padding:3px 2px!important;background:#fff!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center > input[type="radio"]{
+  display:inline-block!important;appearance:auto!important;-webkit-appearance:radio!important;
+  width:12px!important;height:12px!important;min-width:12px!important;
+  margin:0 2px 0 0!important;padding:0!important;vertical-align:middle!important;
+  border:initial!important;box-shadow:none!important;background:transparent!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center > .pfa-option-text{
+  display:inline!important;border:0!important;padding:0!important;margin:0 7px 0 0!important;
+  background:transparent!important;box-shadow:none!important;outline:0!important;
+  vertical-align:middle!important;white-space:nowrap!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center > .pfa-mark{
+  display:inline-block!important;width:10px!important;height:10px!important;
+  margin:0 2px 0 0!important;vertical-align:middle!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center > .pfa-mark + .pfa-option-text{
+  display:inline!important;margin:0 7px 0 0!important;border:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
