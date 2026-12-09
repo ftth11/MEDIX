@@ -108,9 +108,9 @@
         text-align:center!important;
       }
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table.lk-data-table td .medix-lk-pdf-field,
-      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table.lk-uraian-field td .medix-lk-pdf-field,
-      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table.lk-uraian-field td .medix-lk-pdf-value,
-      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table.lk-data-table td .medix-lk-pdf-value{
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table.lk-data-table td .medix-lk-pdf-value,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .lk-uraian-structured .lk-uraian-field .medix-lk-pdf-field,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .lk-uraian-structured .lk-uraian-field .medix-lk-pdf-value{
         text-align:left!important;
       }
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table th p,
