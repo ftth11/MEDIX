@@ -340,6 +340,8 @@ const lkFinalCss = read('assets/css/medix-premium.css');
 const lkFinalCellRules = [
   '#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center .pfa-choice-group',
   'border-left:0!important;border-right:0!important;border-radius:0!important',
+  'Baik/Tidak: the TD itself is the only table cell; option controls have no nested box.',
+  'appearance:radio!important',
   '#area-lembar-kerja-resmi .lk-bhp-table-wrap',
   '#area-lembar-kerja-resmi .lk-bhp-entry-table tbody td',
   '#area-lembar-kerja-resmi.medix-lk-document .lk-bhp-print-table tbody td',
