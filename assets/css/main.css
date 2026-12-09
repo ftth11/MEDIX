@@ -4877,7 +4877,7 @@ body.dark-mode .placeholder-slate-500::placeholder {
 #area-lembar-kerja-resmi .lk-environment-card>div:last-child{margin-top:2px!important;padding:2px 3px!important;border-top:1px solid #d2d9df!important}
 #area-lembar-kerja-resmi .lk-environment-grid label{min-height:24px!important;padding:2px 5px!important}
 #area-lembar-kerja-resmi .lk-data-table th,#area-lembar-kerja-resmi .lk-data-table td{text-align:center!important;vertical-align:middle!important}
-#area-lembar-kerja-resmi .lk-data-table input,#area-lembar-kerja-resmi .lk-data-table select,#area-lembar-kerja-resmi .lk-data-table textarea,#area-lembar-kerja-resmi .lk-pfa-table input,#area-lembar-kerja-resmi .lk-pfa-table select,#area-lembar-kerja-resmi .lk-bhp-print-table input,#area-lembar-kerja-resmi .lk-bhp-print-table select{text-align:center!important;text-align-last:center!important;vertical-align:middle!important}
+#area-lembar-kerja-resmi .lk-data-table input,#area-lembar-kerja-resmi .lk-data-table select,#area-lembar-kerja-resmi .lk-data-table textarea,#area-lembar-kerja-resmi .lk-pfa-table input:not([type="radio"]),#area-lembar-kerja-resmi .lk-pfa-table select,#area-lembar-kerja-resmi .lk-bhp-print-table input,#area-lembar-kerja-resmi .lk-bhp-print-table select{text-align:center!important;text-align-last:center!important;vertical-align:middle!important}
 #area-lembar-kerja-resmi .lk-work-check-grid{gap:0!important;margin:0!important;align-items:stretch!important}
 #area-lembar-kerja-resmi .lk-work-check-card{padding:3px!important;margin:0!important;border-radius:0!important;box-shadow:none!important;min-height:0!important}
 #area-lembar-kerja-resmi .lk-work-check-card>div{margin:0!important}
@@ -4896,7 +4896,7 @@ body.dark-mode .placeholder-slate-500::placeholder {
  #area-lembar-kerja-resmi .lk-info-top-card{margin:0!important;padding:2px!important;justify-content:flex-start!important}
  #area-lembar-kerja-resmi .lk-work-check-card{padding:2px!important}
  #area-lembar-kerja-resmi .lk-signature-pad{height:44px!important}
- #area-lembar-kerja-resmi .lk-data-table th,#area-lembar-kerja-resmi .lk-data-table td,#area-lembar-kerja-resmi .lk-data-table input,#area-lembar-kerja-resmi .lk-pfa-table td,#area-lembar-kerja-resmi .lk-pfa-table input,#area-lembar-kerja-resmi .lk-bhp-print-table td{text-align:center!important;vertical-align:middle!important}
+ #area-lembar-kerja-resmi .lk-data-table th,#area-lembar-kerja-resmi .lk-data-table td,#area-lembar-kerja-resmi .lk-data-table input,#area-lembar-kerja-resmi .lk-pfa-table td,#area-lembar-kerja-resmi .lk-pfa-table input:not([type="radio"]),#area-lembar-kerja-resmi .lk-bhp-print-table td{text-align:center!important;vertical-align:middle!important}
 }
 
 /* LK: hasil akhir memakai bingkai tabel seragam; teks rata tengah. */
@@ -4968,7 +4968,7 @@ body.dark-mode .placeholder-slate-500::placeholder {
 #area-lembar-kerja-resmi .lk-data-table input,
 #area-lembar-kerja-resmi .lk-data-table select,
 #area-lembar-kerja-resmi .lk-data-table textarea,
-#area-lembar-kerja-resmi .lk-pfa-table input,
+#area-lembar-kerja-resmi .lk-pfa-table input:not([type="radio"]),
 #area-lembar-kerja-resmi .lk-pfa-table select,
 #area-lembar-kerja-resmi .lk-bhp-usage-card input,
 #area-lembar-kerja-resmi .lk-bhp-usage-card select {min-height:20px!important;height:20px!important;padding:1px 3px!important}
@@ -5223,7 +5223,7 @@ body.dark-mode .placeholder-slate-500::placeholder {
 #area-lembar-kerja-resmi .lk-data-table input,
 #area-lembar-kerja-resmi .lk-data-table select,
 #area-lembar-kerja-resmi .lk-data-table textarea,
-#area-lembar-kerja-resmi .lk-pfa-table input,
+#area-lembar-kerja-resmi .lk-pfa-table input:not([type="radio"]),
 #area-lembar-kerja-resmi .lk-bhp-print-table input {
   text-align:center!important;
   text-align-last:center!important;
@@ -5237,7 +5237,7 @@ body.dark-mode .placeholder-slate-500::placeholder {
   min-height:28px!important;
   box-sizing:border-box!important;
 }
-#area-lembar-kerja-resmi table td input,
+#area-lembar-kerja-resmi table td input:not([type="radio"]),
 #area-lembar-kerja-resmi table td select,
 #area-lembar-kerja-resmi table td textarea,
 #area-lembar-kerja-resmi table td .medix-lk-pdf-field {
@@ -5569,4 +5569,36 @@ body.dark-mode .placeholder-slate-500::placeholder {
 }
 #area-lembar-kerja-resmi .lk-data-table .medix-lk-pdf-field{
   justify-content:flex-start!important;text-align:left!important;
+}
+
+
+/* FIX FINAL LK: radio Baik/Tidak bukan field input penuh.
+   Kedua opsi harus tetap inline di dalam satu TD tanpa garis/petak tambahan. */
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center{
+  white-space:nowrap!important;text-align:center!important;vertical-align:middle!important;
+  border:1px solid #64748b!important;padding:3px 2px!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center > input[type="radio"]{
+  display:inline-block!important;position:static!important;float:none!important;flex:none!important;
+  appearance:auto!important;-webkit-appearance:radio!important;
+  width:11px!important;min-width:11px!important;max-width:11px!important;
+  height:11px!important;min-height:11px!important;max-height:11px!important;
+  margin:0 2px 0 0!important;padding:0!important;vertical-align:middle!important;
+  border:0!important;border-radius:50%!important;box-shadow:none!important;background:transparent!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center > .pfa-option-text{
+  display:inline!important;position:static!important;float:none!important;
+  width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;
+  margin:0 8px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;vertical-align:middle!important;white-space:nowrap!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center > .pfa-mark{
+  display:inline-block!important;position:static!important;float:none!important;flex:none!important;
+  width:10px!important;min-width:10px!important;max-width:10px!important;
+  height:10px!important;min-height:10px!important;max-height:10px!important;
+  margin:0 2px 0 0!important;padding:0!important;border:1px solid #111827!important;
+  border-radius:50%!important;background:#fff!important;box-shadow:none!important;vertical-align:middle!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center > .pfa-mark.is-checked{
+  background:radial-gradient(circle,#111827 0 2.5px,#fff 2.7px)!important;
 }
