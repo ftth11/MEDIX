@@ -106,8 +106,8 @@ if (!pdfExporter.includes('window.medixPrintLKFromForm=exportLKPdf') || !appLogi
 else pass('Cetak formulir dan PDF arsip memakai satu struktur HTML worksheet LK');
 if (!lkApp.includes('medixOpenLKPdf({ ...payload, id: lkRef.id })') || !lkApp.includes('await medixOpenLKPdf({ ...record, id: record.id || savedId })')) fail('Preview setelah simpan dan tombol Cetak belum memakai PDF arsip kanonis yang sama');
 else pass('Preview setelah simpan, tombol Cetak, dan Riwayat membuka PDF dari renderer arsip kanonis');
-if (!appLogic.includes("window.medixPrintLKFromForm().catch") || appLogic.includes("await medixOpenLKPdf({ id: lkRef.id, ...payload })")) fail('Preview cetak setelah penyimpanan LK belum berjalan nonblocking');
-else pass('Preview cetak berjalan nonblocking setelah penyimpanan LK selesai');
+if (!appLogic.includes("medixOpenLKPdf({ ...payload, id: lkRef.id }).catch") || !appLogic.includes("LK tersimpan, tetapi PDF arsip belum terbuka")) fail('Preview PDF setelah penyimpanan LK belum berjalan nonblocking melalui renderer arsip kanonis');
+else pass('Preview PDF berjalan nonblocking setelah penyimpanan dan memakai renderer arsip kanonis');
 if (!appLogic.includes('await medixOpenLKPdf({ ...record, id: record.id || id })')) fail('Riwayat LK belum membuka PDF viewer dari snapshot arsip');
 else pass('Riwayat LK membuka PDF viewer dari snapshot arsip');
 const lkPdfGenerator = appLogic.slice(appLogic.indexOf('async function medixGenerateLkPdf'), appLogic.indexOf('async function medixOpenLKPdf'));
