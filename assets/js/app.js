@@ -4855,13 +4855,12 @@ function renderMaintenanceHistory() {
                 showToast(`Lembar Kerja ${payload.noLk} berhasil disimpan sebagai PDF final dan masuk rekapan.${bhpSyncWarning}`, bhpSyncWarning ? 'warning' : 'success');
                 // Preview arsip adalah proses terpisah. Jangan menahan tombol Simpan
                 // menunggu Firebase Storage/iframe selesai memuat PDF.
-                if (typeof window.medixPrintLKFromForm === 'function') {
-                    window.medixPrintLKFromForm().catch(error => {
-                        console.warn('[MEDIX] LK tersimpan, tetapi preview cetak belum terbuka:', error);
-                    });
-                } else {
-                    showToast('LK tersimpan. Mesin cetak PDF belum siap; muat ulang untuk mencetak.', 'warning');
-                }
+                // Form setelah disimpan membuka renderer arsip yang sama dengan Riwayat Dokumen.
+                // Dengan demikian tidak ada jalur cetak kedua dengan ukuran/tabel berbeda.
+                medixOpenLKPdf({ ...payload, id: lkRef.id }).catch(error => {
+                    console.warn('[MEDIX] LK tersimpan, tetapi PDF arsip belum terbuka:', error);
+                    showToast('LK tersimpan, tetapi PDF belum dapat dibuka: ' + (error.message || error), 'warning');
+                });
                 jadwalkanRenderAll();
             } catch (error) {
                 if (uploadedPdfRef) {
@@ -5027,10 +5026,8 @@ function renderMaintenanceHistory() {
                     if (!snapshot.exists) throw new Error('Arsip LK tidak ditemukan di Firestore.');
                     record = { id: snapshot.id, ...snapshot.data() };
                 }
-                if (typeof window.medixPrintLKFromForm !== 'function') {
-                    throw new Error('Mesin cetak PDF belum siap. Muat ulang MEDIX.');
-                }
-                await window.medixPrintLKFromForm();
+                // Tombol Cetak pada form memakai renderer snapshot yang identik dengan Riwayat.
+                await medixOpenLKPdf({ ...record, id: record.id || savedId });
             } catch (error) {
                 console.error('[MEDIX] Preview LK dari formulir gagal:', error);
                 showToast('Preview LK gagal dibuka: ' + (error.message || error), 'error');
