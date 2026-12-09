@@ -88,16 +88,16 @@
       #area-lembar-kerja-resmi.medix-lk-pdf-render .lk-bhp-print-only{display:block!important}
       /* Apply the same vertical text alignment used by the worksheet document layout. */
       #area-lembar-kerja-resmi.medix-lk-document table{border-collapse:collapse!important;border-spacing:0!important}
-      #area-lembar-kerja-resmi.medix-lk-document th,
-      #area-lembar-kerja-resmi.medix-lk-document td{
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table th,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td{
         vertical-align:middle!important;padding:4px 3px!important;line-height:1.25!important;
       }
       /* Archive values remain inline-level inside the table cell. This lets
          the TD's native vertical-align:middle position the complete text block.
          A 100%-height flex child cannot resolve against an auto-height table row,
          which caused the archived PDF text to sit against the cell edge. */
-      #area-lembar-kerja-resmi.medix-lk-document td .medix-lk-pdf-field,
-      #area-lembar-kerja-resmi.medix-lk-document td .medix-lk-pdf-value{
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td .medix-lk-pdf-field,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td .medix-lk-pdf-value{
         display:inline-block!important;vertical-align:middle!important;
         position:static!important;top:auto!important;float:none!important;
         width:100%!important;min-width:0!important;max-width:100%!important;
@@ -107,14 +107,14 @@
         overflow-wrap:anywhere!important;word-break:normal!important;
         text-align:center!important;
       }
-      #area-lembar-kerja-resmi.medix-lk-document .lk-data-table td .medix-lk-pdf-field,
-      #area-lembar-kerja-resmi.medix-lk-document .lk-uraian-field td .medix-lk-pdf-field,
-      #area-lembar-kerja-resmi.medix-lk-document .lk-uraian-field td .medix-lk-pdf-value,
-      #area-lembar-kerja-resmi.medix-lk-document .lk-data-table td .medix-lk-pdf-value{
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table.lk-data-table td .medix-lk-pdf-field,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table.lk-uraian-field td .medix-lk-pdf-field,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table.lk-uraian-field td .medix-lk-pdf-value,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table.lk-data-table td .medix-lk-pdf-value{
         text-align:left!important;
       }
-      #area-lembar-kerja-resmi.medix-lk-document th p,
-      #area-lembar-kerja-resmi.medix-lk-document td p{margin-top:0!important;margin-bottom:0!important}
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table th p,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td p{margin-top:0!important;margin-bottom:0!important}
     `;
     document.head.appendChild(style);
     return style;
