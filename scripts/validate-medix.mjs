@@ -339,8 +339,8 @@ pass('Validasi migrasi LK lama dinonaktifkan karena fitur telah dihapus sesuai p
 
 const lkPfaCss = read('assets/css/main.css');
 const lkPfaPdfCss = read('assets/js/lk-pdf-export.js');
-if (!lkPfaCss.includes('table.lk-pfa-table td.pfa-center {\\n  display: table-cell !important;') ||
-    lkPfaCss.includes('table.lk-pfa-table .pfa-center,\\n#area-lembar-kerja-resmi table.lk-pfa-table .pfa-center label {\\n  display: flex')) {
+if (!lkPfaCss.includes('table.lk-pfa-table td.pfa-center {\n  display: table-cell !important;') ||
+    lkPfaCss.includes('table.lk-pfa-table .pfa-center,\n#area-lembar-kerja-resmi table.lk-pfa-table .pfa-center label {\n  display: flex')) {
   fail('Sel hasil Pemeriksaan Kinerja masih bukan table-cell biasa atau masih memakai flex pada TD');
 } else pass('Sel hasil Pemeriksaan Kinerja dipastikan tetap table-cell biasa');
 if (!lkPfaPdfCss.includes('table.lk-pfa-table td.pfa-center{display:table-cell!important;') ||
