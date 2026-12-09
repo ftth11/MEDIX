@@ -36,6 +36,7 @@ else pass('Script ekspor PDF LK terhubung di index.html');
 const lkHtml = read('index.html');
 const lkApp = read('assets/js/app.js');
 const printCss = read('assets/css/main.css');
+const lkSharedCss = read('assets/css/medix-premium.css');
 if (!lkHtml.includes('id="form-alat-inventaris"') || !lkHtml.includes('id="dlk-inventaris"') || !lkHtml.includes('No. Inventaris</th>')) fail('Kolom No. Inventaris belum tersedia di Master Aset dan LK');
 else pass('Kolom No. Inventaris tersedia pada Master Aset dan otomatis tampil di LK');
 if (!lkApp.includes('noInventaris: selectedAsset.noInventaris') || !lkApp.includes("document.getElementById('dlk-inventaris')")) fail('Snapshot No. Inventaris LK belum tersimpan');
@@ -66,8 +67,8 @@ if (!pdfExporter.includes('descendantBottom=Array.from(clone.querySelectorAll') 
 else pass('PDF Riwayat melepaskan pembatas tinggi/scroll dan mengukur batas bawah seluruh elemen sebelum dirasterisasi');
 if (!pdfExporter.includes('scale:3') || !pdfExporter.includes("pageArea.toDataURL('image/png')") || !pdfExporter.includes('pageAreaWidth=Math.round(204.92*96/25.4*3)') || !pdfExporter.includes('pageAreaHeight=Math.round(324.92*96/25.4*3)')) fail('Resolusi atau bidang halaman PDF F4 belum optimal');
 else pass('PDF Riwayat memakai raster resolusi tinggi dan bidang F4 efektif 204,92 × 324,92 mm sesuai margin yang ditetapkan');
-if (!pdfExporter.includes('width:204.92mm!important') || !pdfExporter.includes('max-width:204.92mm!important') || !pdfExporter.includes('min-width:204.92mm!important') || !pdfExporter.includes('left:-100000px!important') || !printCss.includes('#area-lembar-kerja-resmi .lk-pfa-table th') || !printCss.includes('#area-lembar-kerja-resmi .lk-bhp-print-table th')) fail('PDF Riwayat belum memakai kanvas dan tipografi tabel bersama dengan formulir LK');
-else pass('PDF Riwayat memakai template lembar kerja tanpa pengecilan font/tabel khusus dan area F4 bermargin 0,1 inci pada keempat sisi');
+if (!pdfExporter.includes('width:204.92mm!important') || !pdfExporter.includes('max-width:204.92mm!important') || !pdfExporter.includes('min-width:204.92mm!important') || !pdfExporter.includes('left:-100000px!important') || !lkSharedCss.includes('#area-lembar-kerja-resmi.medix-lk-document>div') || !lkSharedCss.includes('width:204.92mm!important') || !lkSharedCss.includes('.lk-pfa-table{') || !lkSharedCss.includes('min-width:0!important;max-width:100%!important;table-layout:fixed!important')) fail('Form dan PDF LK belum memakai satu kanvas F4 dan geometri tabel bersama');
+else pass('Form dan PDF LK memakai kanvas F4 yang sama serta tabel tanpa lebar minimum yang memotong halaman');
 if (!lkPdfRenderer.includes("const noLkDisplay = record.noLk || record.nomorLk || record.nomorLK || record.noLK || ''") || !lkPdfRenderer.includes("node.id === 'dlk-no'") || !lkPdfRenderer.includes("node.id === 'dlk-tgl'") || !lkPdfRenderer.includes("medix-lk-pdf-multiline")) fail('Nomor LK, waktu pengerjaan, atau isian multiline belum dirender sebagai teks arsip yang terlihat');
 else pass('Nomor LK dan waktu pengerjaan diambil dari arsip serta seluruh input teks dirender sebagai elemen yang terbaca');
 if (!printCss.includes('#area-lembar-kerja-resmi .medix-lk-pdf-field') || !printCss.includes('overflow-wrap:anywhere!important') || !printCss.includes('vertical-align:middle!important')) fail('Aturan field arsip belum berbagi perataan, pemenggalan baris, dan tinggi tabel dengan formulir LK');
@@ -103,6 +104,8 @@ if (saveLockAt < 0 || payloadReadyAt < 0 || saveLockAt < payloadReadyAt) fail('T
 else pass('Tombol Simpan LK baru dikunci setelah seluruh payload selesai disiapkan');
 if (!pdfExporter.includes('window.medixPrintLKFromForm=exportLKPdf') || !appLogic.includes('window.medixCreateSavedLKPrintClone = medixCreateSavedLKPrintClone')) fail('Cetak dan PDF arsip belum memakai template HTML LK yang sama');
 else pass('Cetak formulir dan PDF arsip memakai satu struktur HTML worksheet LK');
+if (!lkApp.includes('medixOpenLKPdf({ ...payload, id: lkRef.id })') || !lkApp.includes('await medixOpenLKPdf({ ...record, id: record.id || savedId })')) fail('Preview setelah simpan dan tombol Cetak belum memakai PDF arsip kanonis yang sama');
+else pass('Preview setelah simpan, tombol Cetak, dan Riwayat membuka PDF dari renderer arsip kanonis');
 if (!appLogic.includes("window.medixPrintLKFromForm().catch") || appLogic.includes("await medixOpenLKPdf({ id: lkRef.id, ...payload })")) fail('Preview cetak setelah penyimpanan LK belum berjalan nonblocking');
 else pass('Preview cetak berjalan nonblocking setelah penyimpanan LK selesai');
 if (!appLogic.includes('await medixOpenLKPdf({ ...record, id: record.id || id })')) fail('Riwayat LK belum membuka PDF viewer dari snapshot arsip');
