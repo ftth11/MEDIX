@@ -92,17 +92,16 @@
       #area-lembar-kerja-resmi.medix-lk-document td{
         vertical-align:middle!important;padding:4px 3px!important;line-height:1.25!important;
       }
-      /* PDF archive fields are flex containers so the text itself is centered
-         vertically inside the table-cell box during html2canvas rasterization.
-         The minimum line-box height prevents short rows from collapsing. */
+      /* Archive values remain inline-level inside the table cell. This lets
+         the TD's native vertical-align:middle position the complete text block.
+         A 100%-height flex child cannot resolve against an auto-height table row,
+         which caused the archived PDF text to sit against the cell edge. */
       #area-lembar-kerja-resmi.medix-lk-document td .medix-lk-pdf-field,
       #area-lembar-kerja-resmi.medix-lk-document td .medix-lk-pdf-value{
-        display:flex!important;flex-direction:column!important;
-        align-items:center!important;justify-content:center!important;
-        vertical-align:middle!important;position:relative!important;top:auto!important;
-        float:none!important;align-self:stretch!important;
+        display:inline-block!important;vertical-align:middle!important;
+        position:static!important;top:auto!important;float:none!important;
         width:100%!important;min-width:0!important;max-width:100%!important;
-        height:100%!important;min-height:24px!important;max-height:none!important;
+        height:auto!important;min-height:0!important;max-height:none!important;
         margin:0!important;padding:2px 3px!important;box-sizing:border-box!important;
         line-height:1.25!important;white-space:pre-wrap!important;
         overflow-wrap:anywhere!important;word-break:normal!important;
