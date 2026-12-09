@@ -362,12 +362,12 @@ if (!lkSingleCellPdf.includes('td.pfa-center>input[type=radio]') ||
 } else pass('Style cetak PDF mendukung kontrol langsung di dalam satu sel');
 
 const pdfVerticalAlignmentRules = [
-  'PDF LK: vertically center every text element inside table cells.',
-  'vertical-align:middle!important;padding-top:4px!important;padding-bottom:4px!important;line-height:1.25!important',
-  'align-items:center!important;min-height:100%!important'
+  "clone.classList.add('medix-lk-document', 'medix-lk-pdf-render')",
+  "printClone.classList.add('medix-lk-document','medix-lk-print-ready')",
+  'align-items:center!important;justify-content:center!important'
 ];
-if (pdfVerticalAlignmentRules.some(rule => !pdfExporter.includes(rule))) fail('PDF LK belum menerapkan perataan vertikal teks di seluruh cell tabel');
-else pass('Seluruh teks PDF LK dipusatkan secara vertikal di dalam cell tabel');
+if (pdfVerticalAlignmentRules.some(rule => !pdfExporter.includes(rule) && !app.includes(rule))) fail('PDF LK belum mengaktifkan layout dokumen dan perataan teks vertikal');
+else pass('PDF LK memakai layout dokumen dan perataan teks vertikal yang sama');
 
 const lkFinalCss = read('assets/css/medix-premium.css');
 const lkFinalCellRules = [
