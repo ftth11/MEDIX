@@ -4331,7 +4331,7 @@ function renderMaintenanceHistory() {
                 '<td>'+esc(row.nama||row.parameter||'-')+'</td><td>'+esc(row.satuan||row.unit||'-')+'</td>'+
                 '<td>'+esc(row.setting||row.nilaiSetting||'-')+'</td><td>'+esc(row.t1||row.nilaiTerukur1||'-')+'</td>'+
                 '<td>'+esc(row.t2||row.nilaiTerukur2||'-')+'</td><td>'+esc(row.t3||row.nilaiTerukur3||'-')+'</td>'+
-                '<td>'+esc(row.acuan||row.nilaiAcuan||'-')+'</td><td class="pfa-center"><span class="pfa-choice-group pfa-choice-static"><span>'+((row.status||row.hasil||'')==='Baik'?'☑':'☐')+' Baik</span><span>'+((row.status||row.hasil||'')==='Tidak'?'☑':'☐')+' Tidak</span></span></td></tr>').join('')
+                '<td>'+esc(row.acuan||row.nilaiAcuan||'-')+'</td>'<td class="pfa-center"><span class="pfa-choice-static"><span class="pfa-choice-option"><i class="pfa-mark '+((row.status||row.hasil||'')==='Baik'?'is-checked':'')+'"></i>Baik</span><span class="pfa-choice-option"><i class="pfa-mark '+((row.status||row.hasil||'')==='Tidak'?'is-checked':'')+'"></i>Tidak</span></span></td></tr>').join('')
                 : '<tr><td colspan="8" class="lk-pfa-empty">Tidak ada data pemeriksaan kinerja.</td></tr>';
 
             const bhp=arr(record.bhpUsage);
