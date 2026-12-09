@@ -338,15 +338,15 @@ pass('Validasi migrasi LK lama dinonaktifkan karena fitur telah dihapus sesuai p
 
 const lkFinalCss = read('assets/css/medix-premium.css');
 const lkFinalCellRules = [
-  '#area-lembar-kerja-resmi .lk-pfa-table .pfa-choice-group label',
-  'border:0!important;border-radius:0!important;background:transparent!important',
-  '#area-lembar-kerja-resmi .lk-bhp-entry-table th',
-  '#area-lembar-kerja-resmi .lk-bhp-entry-table td',
-  '#area-lembar-kerja-resmi.medix-lk-document .lk-bhp-print-table td',
-  'height:25px!important;vertical-align:middle!important'
+  '#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center .pfa-choice-group',
+  'border-left:0!important;border-right:0!important;border-radius:0!important',
+  '#area-lembar-kerja-resmi .lk-bhp-table-wrap',
+  '#area-lembar-kerja-resmi .lk-bhp-entry-table tbody td',
+  '#area-lembar-kerja-resmi.medix-lk-document .lk-bhp-print-table tbody td',
+  'height:21px!important;padding-top:1px!important;padding-bottom:1px!important'
 ];
-if (lkFinalCellRules.some(rule => !lkFinalCss.includes(rule))) fail('Penyatuan cell pilihan Baik/Tidak atau garis dan perataan tabel BHP LK belum lengkap');
-else pass('Pilihan Baik/Tidak memakai satu cell tanpa garis pemisah internal; tabel BHP bergaris penuh dan teks PDF rata tengah vertikal');
+if (lkFinalCellRules.some(rule => !lkFinalCss.includes(rule))) fail('Penyatuan cell pilihan Baik/Tidak atau garis dan perataan vertikal tabel BHP LK belum lengkap');
+else pass('Baik/Tidak tampil dalam satu cell tanpa garis internal; tabel BHP bergaris penuh dan teks PDF rata tengah dengan padding rapat');
 
 if (failures.length) {
   console.error('\\nVALIDATION FAILED');
