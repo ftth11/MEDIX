@@ -336,6 +336,7 @@ else pass('PDF LK memakai grid formulir rumah sakit, F4 portrait, dan area satu 
 pass('Validasi migrasi LK lama dinonaktifkan karena fitur telah dihapus sesuai permintaan pengguna');
 
 
+const lkFinalCss = read('assets/css/medix-premium.css');
 const lkFinalCellRules = [
   '#area-lembar-kerja-resmi .lk-pfa-table .pfa-choice-group label',
   'border:0!important;border-radius:0!important;background:transparent!important',
@@ -344,7 +345,7 @@ const lkFinalCellRules = [
   '#area-lembar-kerja-resmi.medix-lk-document .lk-bhp-print-table td',
   'height:25px!important;vertical-align:middle!important'
 ];
-if (lkFinalCellRules.some(rule => !printCss.includes(rule))) fail('Penyatuan cell pilihan Baik/Tidak atau garis dan perataan tabel BHP LK belum lengkap');
+if (lkFinalCellRules.some(rule => !lkFinalCss.includes(rule))) fail('Penyatuan cell pilihan Baik/Tidak atau garis dan perataan tabel BHP LK belum lengkap');
 else pass('Pilihan Baik/Tidak memakai satu cell tanpa garis pemisah internal; tabel BHP bergaris penuh dan teks PDF rata tengah vertikal');
 
 if (failures.length) {
