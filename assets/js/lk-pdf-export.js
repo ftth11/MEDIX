@@ -70,7 +70,7 @@
     style.textContent=`
       #area-lembar-kerja-resmi.medix-lk-pdf-render{
         display:block!important;position:absolute!important;left:-100000px!important;top:0!important;
-        width:204.92mm!important;min-width:204.92mm!important;max-width:204.92mm!important;
+        width:204.92mm!important;min-width:204.92mm!important;max-width:204.92mm!important;@page{size:210mm 330mm;margin:2.54mm}
         height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;
         background:#fff!important;color:#111827!important
       }
