@@ -5493,3 +5493,68 @@ body.dark-mode .placeholder-slate-500::placeholder {
  #area-lembar-kerja-resmi .lk-pfa-wrap{overflow:visible!important}
  #area-lembar-kerja-resmi .lk-pfa-table{width:100%!important;min-width:0!important}
 }
+
+
+/* MEDIX LK — satu kanvas dokumen untuk form dan arsip PDF.
+   Ukuran area isi F4: 204,92 × 324,92 mm (margin 2,54 mm/0,1 inci). */
+#area-lembar-kerja-resmi{
+  --lk-page-width:204.92mm;
+  --lk-page-padding:1mm;
+}
+#area-lembar-kerja-resmi:not(.medix-lk-pdf-render){
+  align-items:flex-start!important;
+  justify-content:center!important;
+  padding:2.54mm!important;
+}
+#area-lembar-kerja-resmi>div{
+  box-sizing:border-box!important;
+  width:var(--lk-page-width)!important;
+  min-width:var(--lk-page-width)!important;
+  max-width:var(--lk-page-width)!important;
+  margin:0 auto!important;
+  padding:var(--lk-page-padding)!important;
+  border:1px solid #334155!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:#fff!important;
+  color:#111827!important;
+  gap:2px!important;
+}
+#area-lembar-kerja-resmi>div>*{min-width:0!important}
+#area-lembar-kerja-resmi .lk-pfa-table,
+#area-lembar-kerja-resmi .lk-bhp-print-table,
+#area-lembar-kerja-resmi .lk-data-table{
+  width:100%!important;max-width:100%!important;
+  table-layout:fixed!important;border-collapse:collapse!important;border-spacing:0!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table th,
+#area-lembar-kerja-resmi .lk-pfa-table td,
+#area-lembar-kerja-resmi .lk-bhp-print-table th,
+#area-lembar-kerja-resmi .lk-bhp-print-table td,
+#area-lembar-kerja-resmi .lk-data-table th,
+#area-lembar-kerja-resmi .lk-data-table td{
+  box-sizing:border-box!important;vertical-align:middle!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table .pfa-choice-group,
+#area-lembar-kerja-resmi .lk-pfa-table .pfa-choice-static{
+  display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:center!important;gap:5px!important;
+  border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table .pfa-choice-group label,
+#area-lembar-kerja-resmi .lk-pfa-table .pfa-choice-static .pfa-choice-option{
+  display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
+  white-space:nowrap!important;border:0!important;outline:0!important;box-shadow:none!important;
+  background:transparent!important;padding:0!important;margin:0!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table .pfa-mark{
+  display:inline-block!important;width:10px!important;height:10px!important;flex:0 0 10px!important;
+  border:1px solid #111827!important;border-radius:50%!important;background:#fff!important;
+}
+#area-lembar-kerja-resmi .lk-pfa-table .pfa-mark.is-checked{
+  background:radial-gradient(circle,#111827 0 2.5px,#fff 2.7px)!important;
+}
+@media(max-width:820px){
+  #area-lembar-kerja-resmi:not(.medix-lk-pdf-render)>div{transform-origin:top center}
+  #area-lembar-kerja-resmi:not(.medix-lk-pdf-render){overflow:auto!important;align-items:flex-start!important}
+}
