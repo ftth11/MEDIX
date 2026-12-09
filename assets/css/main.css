@@ -5558,3 +5558,15 @@ body.dark-mode .placeholder-slate-500::placeholder {
   #area-lembar-kerja-resmi:not(.medix-lk-pdf-render)>div{transform-origin:top center}
   #area-lembar-kerja-resmi:not(.medix-lk-pdf-render){overflow:auto!important;align-items:flex-start!important}
 }
+
+
+/* MEDIX LK — gaya field arsip mengikuti form */
+#area-lembar-kerja-resmi .medix-lk-pdf-field{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-width:0!important;max-width:100%!important;height:auto!important;
+  padding:2px 3px!important;line-height:1.15!important;white-space:pre-wrap!important;
+  overflow-wrap:anywhere!important;word-break:break-word!important;
+}
+#area-lembar-kerja-resmi .lk-data-table .medix-lk-pdf-field{
+  justify-content:flex-start!important;text-align:left!important;
+}
