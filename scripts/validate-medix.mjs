@@ -361,6 +361,14 @@ if (!lkSingleCellPdf.includes('td.pfa-center>input[type=radio]') ||
   fail('Style cetak PDF untuk pilihan Baik/Tidak satu sel belum tersedia');
 } else pass('Style cetak PDF mendukung kontrol langsung di dalam satu sel');
 
+const pdfVerticalAlignmentRules = [
+  'PDF LK: vertically center every text element inside table cells.',
+  'vertical-align:middle!important;padding-top:4px!important;padding-bottom:4px!important;line-height:1.25!important',
+  'align-items:center!important;min-height:100%!important'
+];
+if (pdfVerticalAlignmentRules.some(rule => !pdfExporter.includes(rule))) fail('PDF LK belum menerapkan perataan vertikal teks di seluruh cell tabel');
+else pass('Seluruh teks PDF LK dipusatkan secara vertikal di dalam cell tabel');
+
 const lkFinalCss = read('assets/css/medix-premium.css');
 const lkFinalCellRules = [
   '#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center .pfa-choice-group',
