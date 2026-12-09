@@ -336,6 +336,20 @@ else pass('PDF LK memakai grid formulir rumah sakit, F4 portrait, dan area satu 
 pass('Validasi migrasi LK lama dinonaktifkan karena fitur telah dihapus sesuai permintaan pengguna');
 
 
+
+const lkSingleCellApp = read('assets/js/app.js');
+const lkSingleCellPdf = read('assets/js/lk-pdf-export.js');
+if (!lkSingleCellApp.includes('<td class="pfa-center"><input type="radio"') ||
+    !lkSingleCellApp.includes('<span class="pfa-option-text">Baik</span>') ||
+    lkSingleCellApp.includes('pfa-choice-group') ||
+    lkSingleCellApp.includes('pfa-choice-static')) {
+  fail('Pilihan Baik/Tidak masih menggunakan wrapper bertingkat, bukan elemen langsung di satu sel');
+} else pass('Buat Lembar Kerja dan PDF arsip memakai satu TD dengan pilihan Baik/Tidak tanpa wrapper bertingkat');
+if (!lkSingleCellPdf.includes('td.pfa-center>input[type=radio]') ||
+    !lkSingleCellPdf.includes('td.pfa-center>.pfa-option-text')) {
+  fail('Style cetak PDF untuk pilihan Baik/Tidak satu sel belum tersedia');
+} else pass('Style cetak PDF mendukung kontrol langsung di dalam satu sel');
+
 const lkFinalCss = read('assets/css/medix-premium.css');
 const lkFinalCellRules = [
   '#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center .pfa-choice-group',
