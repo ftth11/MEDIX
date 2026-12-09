@@ -5623,3 +5623,45 @@ body.dark-mode .placeholder-slate-500::placeholder {
 #area-lembar-kerja-resmi .lk-pfa-table td.pfa-center > .pfa-mark.is-checked{
   background:radial-gradient(circle,#111827 0 2.5px,#fff 2.7px)!important;
 }
+
+
+/* MEDIX LK PDF ALIGNMENT — aturan final pada stylesheet utama yang benar-benar dimuat aplikasi. */
+#area-lembar-kerja-resmi.medix-lk-pdf-render table th,
+#area-lembar-kerja-resmi.medix-lk-pdf-render table td,
+#area-lembar-kerja-resmi.medix-lk-print-ready table th,
+#area-lembar-kerja-resmi.medix-lk-print-ready table td {
+  vertical-align: middle !important;
+  padding-top: 3px !important;
+  padding-bottom: 3px !important;
+  line-height: 1.2 !important;
+}
+#area-lembar-kerja-resmi.medix-lk-pdf-render table td > .medix-lk-pdf-field,
+#area-lembar-kerja-resmi.medix-lk-print-ready table td > .medix-lk-pdf-field {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: stretch !important;
+  min-height: 24px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 3px !important;
+  line-height: 1.2 !important;
+  box-sizing: border-box !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+}
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-data-table td > .medix-lk-pdf-field,
+#area-lembar-kerja-resmi.medix-lk-pdf-render .lk-uraian-field td > .medix-lk-pdf-field,
+#area-lembar-kerja-resmi.medix-lk-print-ready .lk-data-table td > .medix-lk-pdf-field,
+#area-lembar-kerja-resmi.medix-lk-print-ready .lk-uraian-field td > .medix-lk-pdf-field {
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+/* Nomor LK tidak menggunakan garis bawah pada form maupun hasil PDF. */
+#area-lembar-kerja-resmi .lk-document-meta-item #dlk-no,
+#area-lembar-kerja-resmi .lk-document-meta-item [data-pdf-field="dlk-no"] {
+  border: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
