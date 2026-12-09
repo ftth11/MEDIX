@@ -92,19 +92,22 @@
       #area-lembar-kerja-resmi.medix-lk-document td{
         vertical-align:middle!important;padding:4px 3px!important;line-height:1.25!important;
       }
-      /* Isi field PDF harus menjadi inline-block agar vertical-align pada TD bekerja.
-         Flex pada DIV field membuat kotak field menempel ke bagian atas sel di renderer html2canvas. */
-      #area-lembar-kerja-resmi.medix-lk-document td .medix-lk-pdf-field{
-        display:inline-block!important;vertical-align:middle!important;
+      /* Gunakan table-cell pada teks pengganti input agar browser menghitung
+         perataan vertikal di dalam sel tabel secara eksplisit saat html2canvas. */
+      #area-lembar-kerja-resmi.medix-lk-document td .medix-lk-pdf-field,
+      #area-lembar-kerja-resmi.medix-lk-document td .medix-lk-pdf-value{
+        display:table-cell!important;vertical-align:middle!important;
         width:100%!important;min-width:0!important;max-width:100%!important;
-        height:auto!important;min-height:0!important;align-self:auto!important;
+        height:100%!important;min-height:0!important;
         margin:0!important;padding:0 3px!important;box-sizing:border-box!important;
         line-height:1.25!important;white-space:pre-wrap!important;
         overflow-wrap:anywhere!important;word-break:normal!important;
         text-align:center!important;
       }
       #area-lembar-kerja-resmi.medix-lk-document .lk-data-table td .medix-lk-pdf-field,
-      #area-lembar-kerja-resmi.medix-lk-document .lk-uraian-field td .medix-lk-pdf-field{
+      #area-lembar-kerja-resmi.medix-lk-document .lk-uraian-field td .medix-lk-pdf-field,
+      #area-lembar-kerja-resmi.medix-lk-document .lk-uraian-field td .medix-lk-pdf-value,
+      #area-lembar-kerja-resmi.medix-lk-document .lk-data-table td .medix-lk-pdf-value{
         text-align:left!important;
       }
       #area-lembar-kerja-resmi.medix-lk-document th p,
