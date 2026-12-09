@@ -335,6 +335,18 @@ if (lkGridChecks.some((token) => !lkPdfLayout.includes(token)) || !printCss.incl
 else pass('PDF LK memakai grid formulir rumah sakit, F4 portrait, dan area satu halaman');
 pass('Validasi migrasi LK lama dinonaktifkan karena fitur telah dihapus sesuai permintaan pengguna');
 
+
+const lkFinalCellRules = [
+  '#area-lembar-kerja-resmi .lk-pfa-table .pfa-choice-group label',
+  'border:0!important;border-radius:0!important;background:transparent!important',
+  '#area-lembar-kerja-resmi .lk-bhp-entry-table th',
+  '#area-lembar-kerja-resmi .lk-bhp-entry-table td',
+  '#area-lembar-kerja-resmi.medix-lk-document .lk-bhp-print-table td',
+  'height:25px!important;vertical-align:middle!important'
+];
+if (lkFinalCellRules.some(rule => !printCss.includes(rule))) fail('Penyatuan cell pilihan Baik/Tidak atau garis dan perataan tabel BHP LK belum lengkap');
+else pass('Pilihan Baik/Tidak memakai satu cell tanpa garis pemisah internal; tabel BHP bergaris penuh dan teks PDF rata tengah vertikal');
+
 if (failures.length) {
   console.error('\\nVALIDATION FAILED');
   for (const failure of failures) console.error('- ' + failure);
