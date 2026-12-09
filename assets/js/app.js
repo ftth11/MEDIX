@@ -4242,7 +4242,7 @@ function renderMaintenanceHistory() {
             if (!source) throw new Error('Template Lembar Kerja tidak ditemukan.');
             const clone = source.cloneNode(true);
             clone.classList.remove('hidden', 'medix-lk-locked', 'medix-lk-print-ready');
-            clone.classList.add('medix-lk-pdf-render');
+            clone.classList.add('medix-lk-document', 'medix-lk-pdf-render');
             clone.setAttribute('aria-hidden', 'true');
             const esc = value => String(value === undefined || value === null ? '' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
             const arr = value => {
