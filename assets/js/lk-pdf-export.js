@@ -113,6 +113,25 @@
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .lk-uraian-structured .lk-uraian-field .medix-lk-pdf-value{
         text-align:left!important;
       }
+      /* Non-table worksheet cells (environment, inspection cards and reference grids)
+         also contain converted inputs. Center these within their own grid/flex cell;
+         table-cell fields are handled separately above to avoid percentage-height loops. */
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .lk-environment-grid .medix-lk-pdf-field,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .lk-work-check-card .medix-lk-pdf-field,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .lk-reference-grid .medix-lk-pdf-field,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .lk-reference-check-grid .medix-lk-pdf-field,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .lk-final-result-options .medix-lk-pdf-field,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .lk-signature-card .medix-lk-pdf-field{
+        display:flex!important;align-items:center!important;justify-content:center!important;
+        align-self:stretch!important;width:100%!important;height:100%!important;
+        min-height:0!important;max-height:none!important;box-sizing:border-box!important;
+        margin:0!important;padding:2px 3px!important;line-height:1.25!important;
+        position:static!important;top:auto!important;float:none!important;
+      }
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .lk-uraian-structured .lk-uraian-field .medix-lk-pdf-field,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .lk-reference-notes .medix-lk-pdf-field{
+        justify-content:flex-start!important;text-align:left!important;
+      }
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table th p,
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td p{margin-top:0!important;margin-bottom:0!important}
     `;
