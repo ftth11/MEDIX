@@ -92,23 +92,18 @@
       #area-lembar-kerja-resmi.medix-lk-document table{border-collapse:collapse!important;border-spacing:0!important}
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table th,
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td{
-        vertical-align:middle!important;height:25px!important;padding:2px 3px!important;line-height:1.2!important;
+        vertical-align:middle!important;height:25px!important;min-height:25px!important;padding:2px 3px!important;line-height:1.2!important;
       }
-      /* Archive values remain inline-level inside the table cell. This lets
-         the TD's native vertical-align:middle position the complete text block.
-         A 100%-height flex child cannot resolve against an auto-height table row,
-         which caused the archived PDF text to sit against the cell edge. */
+      /* Fixed line box centers archived field text during html2canvas rasterization. */
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td .medix-lk-pdf-field,
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td .medix-lk-pdf-value{
-        /* Keep table-cell content inline: the TD, not a nested flex box,
-           owns vertical centering. This is stable in html2canvas rasterization. */
-        display:inline-block!important;vertical-align:middle!important;position:static!important;top:auto!important;float:none!important;
+        display:inline-flex!important;align-items:center!important;vertical-align:middle!important;
+        position:static!important;top:auto!important;float:none!important;
         width:auto!important;min-width:0!important;max-width:100%!important;
-        height:auto!important;min-height:0!important;max-height:none!important;
+        height:auto!important;min-height:19px!important;max-height:none!important;
         margin:0!important;padding:0!important;box-sizing:border-box!important;
         line-height:1.2!important;white-space:pre-wrap!important;
-        overflow-wrap:anywhere!important;word-break:normal!important;
-        vertical-align:middle!important;text-align:center!important;
+        overflow-wrap:anywhere!important;word-break:normal!important;text-align:center!important;
       }
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table.lk-data-table td .medix-lk-pdf-field,
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table.lk-data-table td .medix-lk-pdf-value,
