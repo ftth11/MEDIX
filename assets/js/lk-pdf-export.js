@@ -80,7 +80,18 @@
         height:auto!important;max-height:none!important;margin:0!important;padding:1mm!important;
         overflow:visible!important;background:#fff!important;box-sizing:border-box!important;
       }
-      #area-lembar-kerja-resmi.medix-lk-pdf-render *{box-sizing:border-box!important;max-height:none!important}
+      #area-lembar-kerja-resmi.medix-lk-pdf-render *{
+        box-sizing:border-box!important;max-height:none!important;
+        vertical-align:middle!important;
+        align-items:center!important;
+      }
+      /* Semua teks arsip: judul, identitas, isi, catatan, tabel, dan tanda tangan. */
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .medix-lk-pdf-field,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .medix-lk-pdf-value,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .medix-lk-pdf-name{
+        vertical-align:middle!important;
+        align-items:center!important;
+      }
       #area-lembar-kerja-resmi.medix-lk-pdf-render .no-print,
       #area-lembar-kerja-resmi.medix-lk-pdf-render button,
       #area-lembar-kerja-resmi.medix-lk-pdf-render input[type=file],
