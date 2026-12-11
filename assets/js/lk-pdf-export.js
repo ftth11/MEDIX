@@ -105,17 +105,12 @@
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td{
         vertical-align:middle!important;height:25px!important;min-height:25px!important;padding:2px 3px!important;line-height:1.2!important;
       }
-      /* Every table cell gets a real flex line box. vertical-align on TD alone
-         cannot center converted DIV/SPAN content consistently in html2canvas. */
-      #area-lembar-kerja-resmi.medix-lk-pdf-render .medix-lk-pdf-cell-content{
-        display:flex!important;flex-direction:column!important;justify-content:center!important;
-        align-items:stretch!important;width:100%!important;min-width:0!important;min-height:21px!important;
-        height:auto!important;margin:0!important;padding:0!important;box-sizing:border-box!important;
-        line-height:inherit!important;white-space:normal!important;overflow-wrap:anywhere!important;
-      }
-      #area-lembar-kerja-resmi.medix-lk-pdf-render td.pfa-center>.medix-lk-pdf-cell-content{
-        flex-direction:row!important;align-items:center!important;justify-content:center!important;
-        flex-wrap:nowrap!important;white-space:nowrap!important;
+      /* Pertahankan struktur asli sel tabel seperti pada formulir.
+         Jangan membungkus isi TD dengan flex: vertical-align:middle bekerja
+         langsung pada konten inline dan menjaga baseline teks tetap alami. */
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table th,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td{
+        vertical-align:middle!important;
       }
       #area-lembar-kerja-resmi.medix-lk-pdf-render .medix-lk-pdf-multiline{
         display:flex!important;align-items:center!important;justify-content:flex-start!important;
@@ -125,12 +120,11 @@
       /* Fixed line box centers archived field text during html2canvas rasterization. */
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td .medix-lk-pdf-field,
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td .medix-lk-pdf-value{
-        display:flex!important;align-items:center!important;justify-content:center!important;
-        position:static!important;top:auto!important;float:none!important;
-        flex:1 1 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;
+        display:inline!important;position:static!important;top:auto!important;float:none!important;
+        width:auto!important;min-width:0!important;max-width:100%!important;
         height:auto!important;min-height:0!important;max-height:none!important;
         margin:0!important;padding:0!important;box-sizing:border-box!important;
-        line-height:1.2!important;white-space:pre-wrap!important;
+        vertical-align:middle!important;line-height:inherit!important;white-space:pre-wrap!important;
         overflow-wrap:anywhere!important;word-break:normal!important;text-align:center!important;
       }
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table.lk-data-table td .medix-lk-pdf-field,
@@ -184,26 +178,14 @@
     document.head.appendChild(style);
     return style;
   }
-  function normalizePdfCellContent(root){
-    root.querySelectorAll('table th,table td').forEach(function(cell){
-      if(cell.querySelector(':scope > .medix-lk-pdf-cell-content'))return;
-      var wrapper=document.createElement('div');
-      wrapper.className='medix-lk-pdf-cell-content';
-      while(cell.firstChild)wrapper.appendChild(cell.firstChild);
-      cell.appendChild(wrapper);
-      // Jangan gunakan height:100% di dalam table-cell: persentase ini tidak
-      // memiliki containing block yang stabil pada layout tabel.
-      wrapper.style.setProperty('height','auto','important');
-      wrapper.style.setProperty('min-height','21px','important');
-    });
-  }
+  // Isi TH/TD sengaja tidak dinormalisasi atau dibungkus ulang.
+  // Struktur tabel asli dipertahankan agar posisi teks sama dengan formulir.
   window.medixGenerateCanonicalLkPdf=async function(record){
     if(!window.jspdf||!window.jspdf.jsPDF)throw new Error('Library PDF belum termuat.');
     if(typeof window.html2canvas!=='function')throw new Error('Library render LK belum termuat.');
     if(typeof window.medixCreateSavedLKPrintClone!=='function')throw new Error('Template arsip LK belum siap.');
     var clone=window.medixCreateSavedLKPrintClone(record||{}),style=printStyle();
     try{
-      normalizePdfCellContent(clone);
       document.body.appendChild(clone);
       await waitForImages(clone);
       await new Promise(function(resolve){requestAnimationFrame(function(){requestAnimationFrame(resolve);});});
