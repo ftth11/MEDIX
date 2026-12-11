@@ -98,16 +98,15 @@
          which caused the archived PDF text to sit against the cell edge. */
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td .medix-lk-pdf-field,
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td .medix-lk-pdf-value{
-        /* A converted input must retain a real line-box height. With auto-height
-           inline content, TD vertical-align has no spare cell height to center in. */
-        display:flex!important;align-items:center!important;justify-content:center!important;
-        position:static!important;top:auto!important;float:none!important;
-        width:100%!important;min-width:0!important;max-width:100%!important;
-        height:auto!important;min-height:24px!important;max-height:none!important;
-        margin:0!important;padding:2px 3px!important;box-sizing:border-box!important;
+        /* Keep table-cell content inline: the TD, not a nested flex box,
+           owns vertical centering. This is stable in html2canvas rasterization. */
+        display:inline!important;position:static!important;top:auto!important;float:none!important;
+        width:auto!important;min-width:0!important;max-width:100%!important;
+        height:auto!important;min-height:0!important;max-height:none!important;
+        margin:0!important;padding:0!important;box-sizing:border-box!important;
         line-height:1.25!important;white-space:pre-wrap!important;
         overflow-wrap:anywhere!important;word-break:normal!important;
-        text-align:center!important;
+        vertical-align:middle!important;text-align:center!important;
       }
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table.lk-data-table td .medix-lk-pdf-field,
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table.lk-data-table td .medix-lk-pdf-value,
