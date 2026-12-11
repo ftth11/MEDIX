@@ -4369,9 +4369,14 @@ function renderMaintenanceHistory() {
             clone.querySelector('#dlk-verification-panel')?.remove();
             clone.querySelector('#dlk-audit-details')?.remove();
             clone.querySelectorAll('.no-print,button,input[type="file"]').forEach(node=>node.remove());
+            const pdfTextClasses = node => Array.from(node.classList || []).filter(name =>
+                /^font-(bold|semibold|medium|normal|mono)$/.test(name) ||
+                /^text-(left|center|right|justify|[a-z]+-\\d{3}|\\[.*\\])$/.test(name) ||
+                name === 'uppercase' || name === 'tracking-wide'
+            ).join(' ');
             clone.querySelectorAll('select').forEach(node=>{
                 const span=document.createElement('span');
-                span.className='medix-lk-pdf-value';
+                span.className='medix-lk-pdf-value ' + pdfTextClasses(node);
                 span.textContent=node.options[node.selectedIndex]?.textContent||node.value||'-';
                 node.replaceWith(span);
             });
@@ -4399,14 +4404,18 @@ function renderMaintenanceHistory() {
                 // secara native; flex child dengan tinggi auto sebelumnya membuat
                 // teks terlihat turun di hasil raster html2canvas.
                 const display = document.createElement(node.closest('td') ? 'span' : 'div');
-                display.className = (node.className || '') + ' medix-lk-pdf-field';
+                // Jangan wariskan class kontrol (lk-data-input, tinggi, padding,
+                // border, flex, dan ukuran input) ke elemen teks hasil PDF.
+                // Hanya class tipografi yang aman dipertahankan.
+                display.className = 'medix-lk-pdf-field ' + pdfTextClasses(node);
                 display.textContent = value;
                 display.setAttribute('data-pdf-field', node.id || 'value');
                 node.replaceWith(display);
             });
             clone.querySelectorAll('textarea').forEach(node=>{
-                const display = document.createElement('div');
-                display.className = (node.className || '') + ' medix-lk-pdf-field medix-lk-pdf-multiline';
+                const display = document.createElement(node.closest('td') ? 'span' : 'div');
+                // Elemen arsip bukan lagi kontrol form; jangan bawa class ukuran textarea.
+                display.className = 'medix-lk-pdf-field medix-lk-pdf-multiline ' + pdfTextClasses(node);
                 display.textContent = node.value || node.textContent || '-';
                 display.setAttribute('data-pdf-field', node.id || 'textarea');
                 node.replaceWith(display);
