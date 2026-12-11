@@ -63,7 +63,9 @@
   }
   function printStyle(){
     var style=document.createElement('style');
-    style.id='medix-lk-f4-page-rule';
+    style.id='medix-lk-pdf-render-style';
+    var previousStyle=document.getElementById(style.id);
+    if(previousStyle)previousStyle.remove();
     style.textContent=`
       @page{size:210mm 330mm;margin:2.54mm}
       /* Rendering mechanics only. All document appearance lives in medix-premium.css. */
@@ -90,7 +92,7 @@
       #area-lembar-kerja-resmi.medix-lk-document table{border-collapse:collapse!important;border-spacing:0!important}
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table th,
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td{
-        vertical-align:middle!important;padding:4px 3px!important;line-height:1.25!important;
+        vertical-align:middle!important;height:25px!important;padding:2px 3px!important;line-height:1.2!important;
       }
       /* Archive values remain inline-level inside the table cell. This lets
          the TD's native vertical-align:middle position the complete text block.
@@ -100,11 +102,11 @@
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td .medix-lk-pdf-value{
         /* Keep table-cell content inline: the TD, not a nested flex box,
            owns vertical centering. This is stable in html2canvas rasterization. */
-        display:inline!important;position:static!important;top:auto!important;float:none!important;
+        display:inline-block!important;vertical-align:middle!important;position:static!important;top:auto!important;float:none!important;
         width:auto!important;min-width:0!important;max-width:100%!important;
         height:auto!important;min-height:0!important;max-height:none!important;
         margin:0!important;padding:0!important;box-sizing:border-box!important;
-        line-height:1.25!important;white-space:pre-wrap!important;
+        line-height:1.2!important;white-space:pre-wrap!important;
         overflow-wrap:anywhere!important;word-break:normal!important;
         vertical-align:middle!important;text-align:center!important;
       }
@@ -203,7 +205,7 @@
   function cleanupPrint(){
     if(pendingPrintClone&&pendingPrintClone.parentNode)pendingPrintClone.parentNode.removeChild(pendingPrintClone);
     pendingPrintClone=null;awaitingPrintReturn=false;document.body.classList.remove('medix-lk-printing');
-    var pageStyle=el('medix-lk-f4-page-rule');if(pageStyle)pageStyle.remove();busy=false;
+    var pageStyle=el('medix-lk-form-print-style');if(pageStyle)pageStyle.remove();busy=false;
   }
   async function exportLKPdf(){
     if(busy)return;
@@ -231,7 +233,7 @@
       printClone.querySelectorAll('.no-print,button,input[type="file"]').forEach(function(node){node.classList.add('medix-print-clone-hidden');});
       pendingPrintClone=printClone;document.body.appendChild(printClone);
       area.classList.add('hidden');document.body.classList.add('medix-lk-printing');
-      var pageStyle=document.createElement('style');pageStyle.id='medix-lk-f4-page-rule';      pageStyle.textContent=[
+      var pageStyle=document.createElement('style');pageStyle.id='medix-lk-form-print-style';      pageStyle.textContent=[
         '@media print{@page{size:210mm 330mm;margin:2.54mm}}',
         '#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center{border:1px solid #64748b!important;text-align:center!important;vertical-align:middle!important;white-space:nowrap!important;padding:3px 2px!important}',
         '#area-lembar-kerja-resmi .lk-pfa-table td.pfa-center>input[type=radio]{display:inline-block!important;appearance:auto!important;-webkit-appearance:radio!important;width:12px!important;height:12px!important;min-width:12px!important;margin:0 2px 0 0!important;padding:0!important;vertical-align:middle!important}',
