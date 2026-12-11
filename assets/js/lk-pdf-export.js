@@ -110,7 +110,7 @@
       #area-lembar-kerja-resmi.medix-lk-pdf-render .medix-lk-pdf-cell-content{
         display:flex!important;flex-direction:column!important;justify-content:center!important;
         align-items:stretch!important;width:100%!important;min-width:0!important;min-height:21px!important;
-        height:100%!important;margin:0!important;padding:0!important;box-sizing:border-box!important;
+        height:auto!important;margin:0!important;padding:0!important;box-sizing:border-box!important;
         line-height:inherit!important;white-space:normal!important;overflow-wrap:anywhere!important;
       }
       #area-lembar-kerja-resmi.medix-lk-pdf-render td.pfa-center>.medix-lk-pdf-cell-content{
@@ -125,16 +125,30 @@
       /* Fixed line box centers archived field text during html2canvas rasterization. */
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td .medix-lk-pdf-field,
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td .medix-lk-pdf-value{
-        display:inline-flex!important;align-items:center!important;vertical-align:middle!important;
+        display:flex!important;align-items:center!important;justify-content:center!important;
         position:static!important;top:auto!important;float:none!important;
-        width:auto!important;min-width:0!important;max-width:100%!important;
-        height:auto!important;min-height:19px!important;max-height:none!important;
+        flex:1 1 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;
+        height:auto!important;min-height:0!important;max-height:none!important;
         margin:0!important;padding:0!important;box-sizing:border-box!important;
         line-height:1.2!important;white-space:pre-wrap!important;
         overflow-wrap:anywhere!important;word-break:normal!important;text-align:center!important;
       }
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table.lk-data-table td .medix-lk-pdf-field,
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table.lk-data-table td .medix-lk-pdf-value,
+      /* General rule for every converted field outside tables. A real flex
+         formatting context is required; align-items on ordinary block elements
+         has no effect. Keep table cells on their dedicated line-box rule above. */
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .medix-lk-pdf-field,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .medix-lk-pdf-value,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .medix-lk-pdf-name{
+        display:flex!important;align-items:center!important;justify-content:center!important;
+        box-sizing:border-box!important;min-height:19px!important;height:auto!important;
+        margin-top:0!important;margin-bottom:0!important;line-height:1.25!important;
+      }
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td .medix-lk-pdf-field,
+      #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td .medix-lk-pdf-value{
+        min-height:0!important;
+      }
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .lk-uraian-structured .lk-uraian-field .medix-lk-pdf-field,
       #area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .lk-uraian-structured .lk-uraian-field .medix-lk-pdf-value{
         justify-content:flex-start!important;text-align:left!important;
@@ -177,6 +191,10 @@
       wrapper.className='medix-lk-pdf-cell-content';
       while(cell.firstChild)wrapper.appendChild(cell.firstChild);
       cell.appendChild(wrapper);
+      // Jangan gunakan height:100% di dalam table-cell: persentase ini tidak
+      // memiliki containing block yang stabil pada layout tabel.
+      wrapper.style.setProperty('height','auto','important');
+      wrapper.style.setProperty('min-height','21px','important');
     });
   }
   window.medixGenerateCanonicalLkPdf=async function(record){
