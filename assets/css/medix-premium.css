@@ -1334,37 +1334,7 @@ body.dark-mode .mx-ticket-filter-count{color:#afc4d4}
 #area-lembar-kerja-resmi.medix-lk-document .lk-reference-grid input,
 #area-lembar-kerja-resmi.medix-lk-document .lk-reference-grid select,
 #area-lembar-kerja-resmi.medix-lk-document .lk-reference-notes textarea{text-align:left!important}
-#area-lembar-kerja-resmi.medix-lk-document .medix-lk-pdf-field{
-  display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;
-  white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word!important;
-  min-width:0!important;max-width:100%!important;height:auto!important;line-height:1.15!important;padding:2px 3px!important;
-}
-#area-lembar-kerja-resmi.medix-lk-document .lk-data-table .medix-lk-pdf-field,
-#area-lembar-kerja-resmi.medix-lk-document .lk-uraian-field .medix-lk-pdf-field{
-  justify-content:flex-start!important;text-align:left!important;text-align-last:left!important;
-}
-#area-lembar-kerja-resmi.medix-lk-document>div>*+*{margin-top:1px!important}
-@media(max-width:767px){
-  #area-lembar-kerja-resmi.medix-lk-document>div{width:204.92mm!important;max-width:calc(100vw - 16px)!important}
-}
-
-
-/* PDF LK: give every converted field a stable line box so text is visually centered,
-   not baseline-aligned against the bottom border by the raster PDF renderer. */
-#area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table th,
-#area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render table td{
-  vertical-align:middle!important;padding:4px 3px!important;line-height:1.25!important;
-}
-#area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .medix-lk-pdf-field{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  align-self:stretch!important;min-height:19px!important;height:100%!important;
-  margin:0!important;padding:2px 3px!important;line-height:1.25!important;
-  box-sizing:border-box!important;position:relative!important;top:0!important;
-}
-#area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .lk-data-table .medix-lk-pdf-field,
-#area-lembar-kerja-resmi.medix-lk-document.medix-lk-pdf-render .lk-uraian-field .medix-lk-pdf-field{
-  justify-content:flex-start!important;text-align:left!important;
-}
+/* Aturan khusus hasil PDF dipusatkan di lk-pdf-export.js agar tidak bertumpuk dengan CSS form. */
 /* Final LK alignment: Baik/Tidak is one shared cell; BHP grid has complete borders
    and its text sits vertically centered in both editor and archived PDF. */
 #area-lembar-kerja-resmi .lk-pfa-table td.pfa-center{
