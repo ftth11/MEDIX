@@ -4394,7 +4394,11 @@ function renderMaintenanceHistory() {
             clone.querySelectorAll('input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"])').forEach(node=>{
                 const value = node.id === 'dlk-no' ? (noLkDisplay || node.value || '-') :
                     node.id === 'dlk-tgl' ? waktuDisplay : (node.value || '-');
-                const display = document.createElement('div');
+                // Di dalam sel tabel, pertahankan nilai sebagai elemen inline.
+                // Browser kemudian melakukan vertical-align:middle pada konten sel
+                // secara native; flex child dengan tinggi auto sebelumnya membuat
+                // teks terlihat turun di hasil raster html2canvas.
+                const display = document.createElement(node.closest('td') ? 'span' : 'div');
                 display.className = (node.className || '') + ' medix-lk-pdf-field';
                 display.textContent = value;
                 display.setAttribute('data-pdf-field', node.id || 'value');
