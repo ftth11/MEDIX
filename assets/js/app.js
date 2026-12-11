@@ -4371,7 +4371,7 @@ function renderMaintenanceHistory() {
             clone.querySelectorAll('.no-print,button,input[type="file"]').forEach(node=>node.remove());
             const pdfTextClasses = node => Array.from(node.classList || []).filter(name =>
                 /^font-(bold|semibold|medium|normal|mono)$/.test(name) ||
-                /^text-(left|center|right|justify|[a-z]+-\\d{3}|\\[.*\\])$/.test(name) ||
+                /^text-(left|center|right|justify|[a-z]+-\d{3}|\[.*\])$/.test(name) ||
                 name === 'uppercase' || name === 'tracking-wide'
             ).join(' ');
             clone.querySelectorAll('select').forEach(node=>{
